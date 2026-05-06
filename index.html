@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ragheb Mostafa — Data Analyst, AI Implementation Specialist, and MIS Graduate. Explore my portfolio, projects, and professional experience.">
+    <title>Ragheb Mostafa | Data Analyst &amp; AI Specialist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <button class="mobile-nav-toggle" id="mobileToggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <nav class="sidebar" id="sidebar">
+        <div class="profile-img-container">
+            <img src="profile.jpg" alt="Ragheb Mostafa"
+                onerror="this.src='https://via.placeholder.com/150/0a0a2e/00d2ff?text=RM'">
+        </div>
+        <h2 class="sidebar-name">Ragheb Mostafa</h2>
+        <p class="sidebar-role">Data Analyst | AI Specialist<br>MIS Graduate</p>
+        <ul class="nav-menu">
+            <li><a class="active" onclick="showPage('home', this)"><i class="fas fa-home"></i> Home</a></li>
+            <li><a onclick="showPage('about', this)"><i class="fas fa-user"></i> About Me</a></li>
+            <li><a onclick="showPage('resume', this)"><i class="fas fa-briefcase"></i> Experience</a></li>
+            <li><a onclick="showPage('portfolio', this)"><i class="fas fa-layer-group"></i> Projects</a></li>
+            <li><a onclick="showPage('contact', this)"><i class="fas fa-paper-plane"></i> Contact</a></li>
+        </ul>
+        <div class="sidebar-social">
+            <a href="https://www.linkedin.com/in/ragheb-mostafa" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://wa.me/201146880558" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="mailto:raghebmostafa99@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+
+        <!-- HOME -->
+        <section id="home" class="page-section active">
+            <p class="hero-greeting">Hello, I'm</p>
+            <h1 class="hero-name">Ragheb<br>Mostafa</h1>
+            <p class="hero-tagline">
+                <span class="typed-role" id="typedRole">Data Analyst</span>
+                <br><br>
+                Merging Operational Management with Data Analytics to deliver AI-powered business solutions and modern web architectures.
+            </p>
+
+            <div class="action-buttons">
+                <a href="https://wa.me/201146880558" target="_blank" class="btn-action btn-wa">
+                    <i class="fab fa-whatsapp"></i> WhatsApp Me
+                </a>
+                <a href="tel:01500029764" class="btn-action btn-call">
+                    <i class="fas fa-phone"></i> Direct Call
+                </a>
+                <a href="https://www.linkedin.com/in/ragheb-mostafa" target="_blank" class="btn-action btn-in">
+                    <i class="fab fa-linkedin"></i> LinkedIn Profile
+                </a>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="page-section">
+            <h2 class="section-title">About Me</h2>
+            <p class="about-text">
+                I am an ambitious Business Intelligence Specialist and Operations Manager with an academic background in
+                Management Information Systems (MIS). With over 3 years of leadership experience in Call Centers, I
+                excel at combining KPI insights with technical prowess to drive strategic decisions.
+                <br><br>
+                <span class="highlight">AI &amp; Web Development:</span> I am highly
+                proficient in leveraging Artificial Intelligence (AI) tools to design, develop, and deploy dynamic
+                websites and digital solutions. Clients benefit from rapid, high-quality production, fully acknowledging
+                the power of AI-assisted development under my strict architectural review and oversight.
+                <br><br>
+                Currently, I am expanding my technical stack by actively learning <strong>Python</strong> and
+                <strong>SQL Server</strong> to enhance my analytical and backend capabilities.
+            </p>
+            <div class="about-skills">
+                <span class="skill-pill">Excel & Power Query</span>
+                <span class="skill-pill">Data Analysis</span>
+                <span class="skill-pill">SQL Server</span>
+                <span class="skill-pill">Python</span>
+                <span class="skill-pill">AI Tools</span>
+                <span class="skill-pill">Web Development</span>
+                <span class="skill-pill">CRM Systems</span>
+                <span class="skill-pill">Business Intelligence</span>
+                <span class="skill-pill">Team Leadership</span>
+                <span class="skill-pill">KPI Reporting</span>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section id="resume" class="page-section">
+            <h2 class="section-title">Professional Experience</h2>
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <span class="timeline-date">Nov 2023 — Present</span>
+                    <h3 class="timeline-title">Call Center Manager — Diamond Group</h3>
+                    <p class="timeline-desc">
+                        Led a team of 10 agents, achieved sales targets, improved conversion rates
+                        through QA reporting, and managed CRM workflows. Implemented data-driven
+                        performance tracking that increased team efficiency.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-date">Nov 2021 — Oct 2023</span>
+                    <h3 class="timeline-title">Customer Service Specialist — Xceed</h3>
+                    <p class="timeline-desc">
+                        Maintained &gt;90% KPI adherence for two consecutive years and trained new hires
+                        based on strong performance. Recognized for consistent quality and reliability
+                        across multiple service metrics.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="portfolio" class="page-section">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+
+                <div class="project-card">
+                    <div class="project-media">
+                        <img src="ecomed.jpg" alt="Eco Med Group"
+                            onerror="this.src='https://via.placeholder.com/400x200/111525/00d2ff?text=Eco+Med+Group'">
+                    </div>
+                    <div class="project-info">
+                        <div>
+                            <h3 class="project-title">Eco Med Group Website</h3>
+                            <p class="project-desc">
+                                A commercial website for an environmental services company. Built utilizing
+                                advanced AI tools with comprehensive human oversight, code review, and
+                                dynamic API integration for lead generation.
+                            </p>
+                            <div class="project-tags">
+                                <span class="project-tag">AI-Assisted</span>
+                                <span class="project-tag">HTML/CSS/JS</span>
+                                <span class="project-tag">API Integration</span>
+                                <span class="project-tag">Netlify</span>
+                            </div>
+                        </div>
+                        <a href="https://eco-med-group.netlify.app/#contact" target="_blank" class="project-link">
+                            View Live <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-media">
+                        <img src="excel.jpg" alt="Sales Dashboard"
+                            onerror="this.src='https://via.placeholder.com/400x200/111525/00d2ff?text=Excel+Dashboard'">
+                    </div>
+                    <div class="project-info">
+                        <div>
+                            <h3 class="project-title">Sales &amp; Profitability Analysis</h3>
+                            <p class="project-desc">
+                                Analyzed a 10,000+ record dataset to identify negative profit trends and
+                                provide strategic pricing recommendations using Advanced Excel.
+                            </p>
+                            <div class="project-tags">
+                                <span class="project-tag">Power Query</span>
+                                <span class="project-tag">Pivot Tables</span>
+                                <span class="project-tag">Data Viz</span>
+                                <span class="project-tag">Excel</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-media">
+                        <video width="100%" height="100%" controls poster="video-cover.jpg">
+                            <source src="video.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="project-info">
+                        <div>
+                            <h3 class="project-title">Data Analysis Demo (OBS)</h3>
+                            <p class="project-desc">
+                                An explanatory video showcasing the extraction of reports and data
+                                storytelling techniques using Business Intelligence tools.
+                            </p>
+                            <div class="project-tags">
+                                <span class="project-tag">BI Tools</span>
+                                <span class="project-tag">Data Storytelling</span>
+                                <span class="project-tag">OBS Recording</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="page-section">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="contact-intro">Feel free to reach out for collaborations or inquiries. I'm always open to new opportunities.</p>
+            <div class="contact-grid">
+
+                <a href="mailto:raghebmostafa99@gmail.com" class="contact-card">
+                    <div class="contact-icon email"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <div class="contact-label">Email</div>
+                        <div class="contact-value">raghebmostafa99@gmail.com</div>
+                    </div>
+                </a>
+
+                <a href="tel:01500029764" class="contact-card">
+                    <div class="contact-icon phone"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <div class="contact-label">Phone</div>
+                        <div class="contact-value">01500029764</div>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/201146880558" target="_blank" class="contact-card">
+                    <div class="contact-icon whatsapp"><i class="fab fa-whatsapp"></i></div>
+                    <div>
+                        <div class="contact-label">WhatsApp</div>
+                        <div class="contact-value">01146880558</div>
+                    </div>
+                </a>
+
+                <div class="contact-card">
+                    <div class="contact-icon location"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <div class="contact-label">Location</div>
+                        <div class="contact-value">Giza, Egypt</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function showPage(pageId, element) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-menu a').forEach(link => link.classList.remove('active'));
+            element.classList.add('active');
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar.classList.contains('active')) {
+                sidebar.classList.remove('active');
+                document.querySelector('.mobile-nav-toggle i').classList.replace('fa-times', 'fa-bars');
+            }
+            window.scrollTo(0, 0);
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const icon = document.querySelector('.mobile-nav-toggle i');
+            sidebar.classList.toggle('active');
+            if (sidebar.classList.contains('active')) icon.classList.replace('fa-bars', 'fa-times');
+            else icon.classList.replace('fa-times', 'fa-bars');
+        }
+
+        // Typing animation for hero
+        const roles = ['Data Analyst', 'AI Specialist', 'BI Expert', 'Web Developer'];
+        let roleIndex = 0, charIndex = 0, isDeleting = false;
+        function typeRole() {
+            const el = document.getElementById('typedRole');
+            if (!el) return;
+            const current = roles[roleIndex];
+            if (isDeleting) {
+                el.textContent = current.substring(0, charIndex--);
+                if (charIndex < 0) { isDeleting = false; roleIndex = (roleIndex + 1) % roles.length; setTimeout(typeRole, 400); return; }
+            } else {
+                el.textContent = current.substring(0, charIndex++);
+                if (charIndex > current.length) { isDeleting = true; setTimeout(typeRole, 1800); return; }
+            }
+            setTimeout(typeRole, isDeleting ? 40 : 80);
+        }
+        typeRole();
+    </script>
+</body>
+
+</html>
