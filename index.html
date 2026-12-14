@@ -2,393 +2,281 @@
 <html lang="en" dir="ltr">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ragheb Mostafa — clinic systems and operations</title>
-  <meta name="description" content="I build the booking, records and reporting systems small clinics in Egypt run on. Two systems in daily use, and five years in call-center operations before that.">
-  <link rel="canonical" href="https://my-portfolio-lake-five-42.vercel.app/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ragheb Mostafa — Data Analyst, AI Implementation Specialist, and MIS Graduate. Explore my portfolio, projects, and professional experience.">
+    <title>Ragheb Mostafa | Data Analyst &amp; AI Specialist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="canonical" href="https://my-portfolio-lake-five-42.vercel.app/">
+    <meta name="theme-color" content="#080b14">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://my-portfolio-lake-five-42.vercel.app/">
+    <meta property="og:title" content="Ragheb Mostafa | Data Analyst &amp; AI Specialist">
+    <meta property="og:description" content="Data Analyst and AI Implementation Specialist, MIS graduate. Excel and Power Query analysis, AI-assisted web development and call-center operations experience.">
+    <meta property="og:image" content="https://my-portfolio-lake-five-42.vercel.app/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ragheb Mostafa | Data Analyst &amp; AI Specialist">
+    <meta name="twitter:description" content="Data Analyst and AI Implementation Specialist, MIS graduate. Excel and Power Query analysis, AI-assisted web development and call-center operations experience.">
+    <meta name="twitter:image" content="https://my-portfolio-lake-five-42.vercel.app/og-image.jpg">
 
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://my-portfolio-lake-five-42.vercel.app/">
-  <meta property="og:title" content="Ragheb Mostafa — clinic systems and operations">
-  <meta property="og:description" content="Booking, records and reporting systems two clinics in Egypt run on every morning, built and operated by one person.">
-  <meta property="og:image" content="https://my-portfolio-lake-five-42.vercel.app/og-image.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ragheb Mostafa — clinic systems and operations">
-  <meta name="twitter:description" content="Booking, records and reporting systems two clinics in Egypt run on every morning, built and operated by one person.">
-  <meta name="twitter:image" content="https://my-portfolio-lake-five-42.vercel.app/og-image.jpg">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="style.css">
-
-  <script>
-    (function () {
-      try {
-        var stored = localStorage.getItem('theme');
-        if (stored === 'light' || stored === 'dark') {
-          document.documentElement.setAttribute('data-theme', stored);
-        }
-      } catch (e) { }
-    })();
-  </script>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <a class="skip" href="#main">Skip to content</a>
+    <button class="mobile-nav-toggle" id="mobileToggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
 
-  <header class="topbar">
-    <a class="wordmark" href="#top">Ragheb Mostafa</a>
-
-    <nav class="nav" aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
+    <nav class="sidebar" id="sidebar">
+        <div class="profile-img-container">
+            <img src="profile.jpg" alt="Ragheb Mostafa" width="110" height="110"
+                onerror="this.src='https://via.placeholder.com/150/0a0a2e/00d2ff?text=RM'">
+        </div>
+        <h2 class="sidebar-name">Ragheb Mostafa</h2>
+        <p class="sidebar-role">Data Analyst | AI Specialist<br>MIS Graduate</p>
+        <ul class="nav-menu">
+            <li><a class="active" onclick="showPage('home', this)"><i class="fas fa-home"></i> Home</a></li>
+            <li><a onclick="showPage('about', this)"><i class="fas fa-user"></i> About Me</a></li>
+            <li><a onclick="showPage('resume', this)"><i class="fas fa-briefcase"></i> Experience</a></li>
+            <li><a onclick="showPage('portfolio', this)"><i class="fas fa-layer-group"></i> Projects</a></li>
+            <li><a onclick="showPage('contact', this)"><i class="fas fa-paper-plane"></i> Contact</a></li>
+        </ul>
+        <div class="sidebar-social">
+            <a href="https://www.linkedin.com/in/ragheb-mostafa-" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://wa.me/201146880558" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="mailto:raghebmostafa99@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+        </div>
     </nav>
 
-    <div class="topbar-end">
-      <a class="topbar-link mono" href="https://wa.me/201146880558" target="_blank" rel="noopener">WhatsApp 0114 688 0558</a>
+    <main class="main-content">
 
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
-        <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-        </svg>
-        <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-        </svg>
-      </button>
-    </div>
-  </header>
-
-  <main id="main">
-
-    <!-- HOME -->
-    <section class="hero" id="top">
-      <div class="hero-text">
-        <p class="eyebrow mono"><span class="dot"></span>running daily in two clinics</p>
-        <h1>Software that two clinics run on every morning</h1>
-        <p class="lede">
-          I build the booking, records and reporting systems small clinics in Egypt depend on, and run the
-          operations behind them. Five years in call centers, two of them leading a team of ten.
-        </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#projects">See the work</a>
-          <a class="btn btn-secondary" href="mailto:raghebmostafa99@gmail.com">Email me</a>
-        </div>
-      </div>
-
-      <div class="hero-panel">
-        <div class="screen" dir="rtl" lang="ar">
-          <div class="screen-bar">
-            <span class="screen-title">عيادة الأطفال — فرع المناشي</span>
-            <span class="screen-sub">الاستقبال</span>
-            <span class="live"><span class="dot"></span>مباشر</span>
-          </div>
-          <div class="queue">
-            <div class="queue-head">
-              <span>المريض</span>
-              <span>الموعد</span>
-              <span>الحالة</span>
-            </div>
-            <div class="queue-row row-done">
-              <span class="q-name">مريم أحمد سيد</span>
-              <span class="q-time"><bdi dir="ltr">9:00</bdi></span>
-              <span class="q-state">تم الكشف</span>
-            </div>
-            <div class="queue-row row-done">
-              <span class="q-name">يوسف سامي عبد الله</span>
-              <span class="q-time"><bdi dir="ltr">9:15</bdi></span>
-              <span class="q-state">تم الكشف</span>
-            </div>
-            <div class="queue-row row-now">
-              <span class="q-name">نور الدين مصطفى</span>
-              <span class="q-time"><bdi dir="ltr">9:30</bdi></span>
-              <span class="q-state">قيد الكشف</span>
-            </div>
-            <div class="queue-row">
-              <span class="q-name">حبيبة إبراهيم</span>
-              <span class="q-time"><bdi dir="ltr">9:45</bdi></span>
-              <span class="q-state">في الانتظار</span>
-            </div>
-            <div class="queue-row">
-              <span class="q-name">عمر خالد فتحي</span>
-              <span class="q-time"><bdi dir="ltr">10:00</bdi></span>
-              <span class="q-state">في الانتظار</span>
-            </div>
-          </div>
-          <div class="screen-foot">
-            <span>6 في الانتظار</span>
-            <span class="sep">·</span>
-            <span>18 محجوزًا اليوم</span>
-            <span class="sep">·</span>
-            <span>آخر تحديث 9:32</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section" id="about">
-      <div class="section-head">
-        <h2>About</h2>
-      </div>
-
-      <div class="about-grid">
-        <div class="prose">
-          <p>
-            I build software for clinics, and I run the operations around it. Two systems I wrote take bookings,
-            keep patient records, print prescriptions and close the day's expenses, in clinics that open every
-            morning. A third, the same system rebuilt as a product for any pediatrician, is in development.
-          </p>
-          <p>
-            Before that I spent nearly five years in call centers, two of them leading a team of ten: targets,
-            commission tracking, QA reporting and the daily numbers that kept conversion moving. The reporting
-            habit came from there, not from a course.
-          </p>
-          <p>
-            I studied Management Information Systems, and I work mostly in Arabic-first web apps: React,
-            TypeScript and Supabase, with offline sync, because clinic internet is not something you can count on.
-            I use AI tools to move quickly, and I review every line that ships.
-          </p>
-        </div>
-
-        <div class="tools">
-          <div class="tools-group">
-            <h3 class="mono">Build</h3>
-            <p>React · TypeScript · Vanilla JS · Supabase · PWA · offline-first sync</p>
-          </div>
-          <div class="tools-group">
-            <h3 class="mono">Analysis</h3>
-            <p>Excel · Power Query · SQL Server · Python, still learning</p>
-          </div>
-          <div class="tools-group">
-            <h3 class="mono">Operations</h3>
-            <p>CRM workflows · QA reporting · KPI tracking · leading ten agents</p>
-          </div>
-          <div class="tools-group">
-            <h3 class="mono">Arabic first</h3>
-            <p>Right-to-left interfaces · Arabic typography · printed clinic documents</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section class="section" id="experience">
-      <div class="section-head">
-        <h2>Experience</h2>
-        <span class="section-note mono">five years · three teams</span>
-      </div>
-
-      <ol class="timeline">
-        <li class="job">
-          <span class="job-date mono">Jun 2024 — Jun 2026</span>
-          <div class="job-body">
-            <h3>Team Leader <span class="job-org">Diamond Group</span></h3>
-            <p>
-              Led ten agents on sales targets: commission and target tracking, QA reporting and CRM
-              workflows, plus the daily numbers that kept conversion moving.
+        <!-- HOME -->
+        <section id="home" class="page-section active">
+            <p class="hero-greeting">Hello, I'm</p>
+            <h1 class="hero-name">Ragheb<br>Mostafa</h1>
+            <p class="hero-tagline">
+                <span class="typed-role" id="typedRole">Data Analyst</span>
+                <br><br>
+                Merging Operational Management with Data Analytics to deliver AI-powered business solutions and modern web architectures.
             </p>
-          </div>
-        </li>
-        <li class="job">
-          <span class="job-date mono">Nov 2023 — Apr 2024</span>
-          <div class="job-body">
-            <h3>Call Center Agent, then Pre-Mentor <span class="job-org">Vodafone Egypt</span></h3>
-            <p>
-              Handled customer calls, then mentored new agents through their first weeks on the floor.
+
+            <div class="action-buttons">
+                <a href="https://wa.me/201146880558" target="_blank" class="btn-action btn-wa">
+                    <i class="fab fa-whatsapp"></i> WhatsApp 0114 688 0558
+                </a>
+                <a href="tel:01500029764" class="btn-action btn-call">
+                    <i class="fas fa-phone"></i> Call 0150 002 9764
+                </a>
+                <a href="https://www.linkedin.com/in/ragheb-mostafa-" target="_blank" class="btn-action btn-in">
+                    <i class="fab fa-linkedin"></i> LinkedIn Profile
+                </a>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="page-section">
+            <h2 class="section-title">About Me</h2>
+            <p class="about-text">
+                I am an ambitious Business Intelligence Specialist and Operations Manager with an academic background in
+                Management Information Systems (MIS). I spent nearly five years in call centers, two of them leading a
+                team of ten, and I combine KPI insights with hands-on technical work to drive strategic decisions.
+                <br><br>
+                <span class="highlight">AI &amp; Web Development:</span> I am highly
+                proficient in leveraging Artificial Intelligence (AI) tools to design, develop, and deploy dynamic
+                websites and digital solutions. Clients benefit from rapid, high-quality production, fully acknowledging
+                the power of AI-assisted development under my strict architectural review and oversight.
+                <br><br>
+                Currently, I am expanding my technical stack by actively learning <strong>Python</strong> and
+                <strong>SQL Server</strong> to enhance my analytical and backend capabilities.
             </p>
-          </div>
-        </li>
-        <li class="job">
-          <span class="job-date mono">Nov 2021 — Oct 2023</span>
-          <div class="job-body">
-            <h3>Customer Service Specialist <span class="job-org">Xceed</span></h3>
-            <p>
-              Held above 90% KPI adherence for two consecutive years and trained new hires on the strength
-              of that record.
-            </p>
-          </div>
-        </li>
-      </ol>
-    </section>
+            <div class="about-skills">
+                <span class="skill-pill">Excel & Power Query</span>
+                <span class="skill-pill">Data Analysis</span>
+                <span class="skill-pill">SQL Server</span>
+                <span class="skill-pill">Python</span>
+                <span class="skill-pill">AI Tools</span>
+                <span class="skill-pill">Web Development</span>
+                <span class="skill-pill">CRM Systems</span>
+                <span class="skill-pill">Business Intelligence</span>
+                <span class="skill-pill">Team Leadership</span>
+                <span class="skill-pill">KPI Reporting</span>
+            </div>
+        </section>
 
-    <!-- PROJECTS -->
-    <section class="section" id="projects">
-      <div class="section-head">
-        <h2>Projects</h2>
-        <span class="section-note mono"><span class="dot"></span>six systems · two in daily use</span>
-      </div>
+        <!-- EXPERIENCE -->
+        <section id="resume" class="page-section">
+            <h2 class="section-title">Professional Experience</h2>
+            <div class="timeline">
 
-      <div class="cards">
+                <div class="timeline-item">
+                    <span class="timeline-date">Jun 2024 — Jun 2026</span>
+                    <h3 class="timeline-title">Team Leader — Diamond Group</h3>
+                    <p class="timeline-desc">
+                        Led a team of 10 agents on sales targets: commission and target tracking, QA
+                        reporting and CRM workflows, plus the daily numbers that kept conversion moving.
+                    </p>
+                </div>
 
-        <article class="card card-wide">
-          <div class="card-top">
-            <span class="card-index mono">01</span>
-            <h3>Telecom bundle merchants system</h3>
-            <span class="card-stack mono">React · TypeScript · Supabase</span>
-          </div>
-          <p>
-            Quotas, renewals and debts for the merchants who resell shares of a telecom bundle: a transfer
-            deducts from the Leader line immediately, so overselling is not possible.
-          </p>
-          <div class="card-foot">
-            <span class="status mono"><span class="dot"></span>in development · Arabic RTL · offline-first</span>
-          </div>
-        </article>
+                <div class="timeline-item">
+                    <span class="timeline-date">Nov 2023 — Apr 2024</span>
+                    <h3 class="timeline-title">Call Center Agent, then Pre-Mentor — Vodafone Egypt</h3>
+                    <p class="timeline-desc">
+                        Handled customer calls, then mentored new agents through their first weeks on
+                        the floor.
+                    </p>
+                </div>
 
-        <article class="card">
-          <div class="card-top">
-            <span class="card-index mono">02</span>
-            <h3>Pediatric clinic system</h3>
-          </div>
-          <p>The rebuild of the system I run today, this time as a product for any pediatrician.</p>
-          <div class="card-foot">
-            <span class="status mono"><span class="dot"></span>in development · multi-clinic · offline sync</span>
-          </div>
-        </article>
+                <div class="timeline-item">
+                    <span class="timeline-date">Nov 2021 — Oct 2023</span>
+                    <h3 class="timeline-title">Customer Service Specialist — Xceed</h3>
+                    <p class="timeline-desc">
+                        Maintained &gt;90% KPI adherence for two consecutive years and trained new hires
+                        based on strong performance. Recognized for consistent quality and reliability
+                        across multiple service metrics.
+                    </p>
+                </div>
 
-        <article class="card">
-          <div class="card-top">
-            <span class="card-index mono">03</span>
-            <h3>My Life, Android app</h3>
-          </div>
-          <p>Money, debts, savings circles and reminders in one app, with encrypted local data.</p>
-          <div class="card-foot">
-            <span class="status mono"><span class="dot"></span>live · 15 releases</span>
-            <a class="quiet" href="https://github.com/raghebmostafa99-eng/my-life-releases/releases" target="_blank" rel="noopener">Download the app</a>
-          </div>
-        </article>
+            </div>
+        </section>
 
-        <article class="card">
-          <div class="card-top">
-            <span class="card-index mono">04</span>
-            <h3>Eco Med Group website</h3>
-          </div>
-          <p>A commercial site for an environmental services company, with a lead form wired to the client.</p>
-          <div class="card-foot">
-            <span class="status mono"><span class="dot"></span>live · eco-med-group.netlify.app</span>
-            <a class="quiet" href="https://eco-med-group.netlify.app/" target="_blank" rel="noopener">View live</a>
-          </div>
-        </article>
+        <!-- PROJECTS -->
+        <section id="portfolio" class="page-section">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
 
-        <article class="card">
-          <div class="card-top">
-            <span class="card-index mono">05</span>
-            <h3>Pediatric clinic system, running daily</h3>
-          </div>
-          <p>Bookings, the doctor's screen with a live prescription preview, archive, expenses and reports.</p>
-          <div class="card-foot">
-            <span class="status mono"><span class="dot"></span>running daily · El-Manashi branch</span>
-          </div>
-        </article>
+                <div class="project-card">
+                    <div class="project-info">
+                        <div>
+                            <h3 class="project-title">Eco Med Group Website</h3>
+                            <p class="project-desc">
+                                A commercial website for an environmental services company. Built utilizing
+                                advanced AI tools with comprehensive human oversight, code review, and
+                                dynamic API integration for lead generation.
+                            </p>
+                            <div class="project-tags">
+                                <span class="project-tag">AI-Assisted</span>
+                                <span class="project-tag">HTML/CSS/JS</span>
+                                <span class="project-tag">API Integration</span>
+                                <span class="project-tag">Netlify</span>
+                            </div>
+                        </div>
+                        <a href="https://eco-med-group.netlify.app/#contact" target="_blank" class="project-link">
+                            View Live <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
 
-        <article class="card card-wide">
-          <div class="card-top">
-            <span class="card-index mono">06</span>
-            <h3>Neurosurgery clinic system, running daily</h3>
-            <span class="card-stack mono">Vanilla JS · Supabase · PWA</span>
-          </div>
-          <p>Reception, doctor notes, reports and expenses for two roles, printing on the clinic printer.</p>
-          <div class="card-foot">
-            <span class="status mono"><span class="dot"></span>running daily · installs as an app</span>
-          </div>
-        </article>
+                <div class="project-card">
+                    <div class="project-info">
+                        <div>
+                            <h3 class="project-title">Sales &amp; Profitability Analysis</h3>
+                            <p class="project-desc">
+                                Analyzed a 10,000+ record dataset to identify negative profit trends and
+                                provide strategic pricing recommendations using Advanced Excel.
+                            </p>
+                            <div class="project-tags">
+                                <span class="project-tag">Power Query</span>
+                                <span class="project-tag">Pivot Tables</span>
+                                <span class="project-tag">Data Viz</span>
+                                <span class="project-tag">Excel</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-      </div>
-    </section>
+            </div>
+        </section>
 
-    <!-- CONTACT -->
-    <section class="section" id="contact">
-      <div class="section-head">
-        <h2>Contact</h2>
-        <span class="section-note mono">Giza · UTC+2</span>
-      </div>
+        <!-- CONTACT -->
+        <section id="contact" class="page-section">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="contact-intro">Feel free to reach out for collaborations or inquiries. I'm always open to new opportunities.</p>
+            <div class="contact-grid">
 
-      <p class="contact-intro">
-        For clinic work, a build, or a role, WhatsApp is the fastest route. Email is fine for anything longer.
-      </p>
+                <a href="mailto:raghebmostafa99@gmail.com" class="contact-card">
+                    <div class="contact-icon email"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <div class="contact-label">Email</div>
+                        <div class="contact-value">raghebmostafa99@gmail.com</div>
+                    </div>
+                </a>
 
-      <ul class="contact-list">
-        <li>
-          <span class="c-label mono">WhatsApp</span>
-          <a href="https://wa.me/201146880558" target="_blank" rel="noopener">0114 688 0558</a>
-        </li>
-        <li>
-          <span class="c-label mono">Email</span>
-          <a href="mailto:raghebmostafa99@gmail.com">raghebmostafa99@gmail.com</a>
-        </li>
-        <li>
-          <span class="c-label mono">Call</span>
-          <a href="tel:01500029764">0150 002 9764</a>
-        </li>
-        <li>
-          <span class="c-label mono">LinkedIn</span>
-          <a href="https://www.linkedin.com/in/ragheb-mostafa-" target="_blank" rel="noopener">ragheb-mostafa</a>
-        </li>
-        <li>
-          <span class="c-label mono">Location</span>
-          <span>Giza, Egypt</span>
-        </li>
-      </ul>
-    </section>
+                <a href="tel:01500029764" class="contact-card">
+                    <div class="contact-icon phone"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <div class="contact-label">Call</div>
+                        <div class="contact-value">0150 002 9764</div>
+                    </div>
+                </a>
 
-  </main>
+                <a href="https://wa.me/201146880558" target="_blank" class="contact-card">
+                    <div class="contact-icon whatsapp"><i class="fab fa-whatsapp"></i></div>
+                    <div>
+                        <div class="contact-label">WhatsApp</div>
+                        <div class="contact-value">0114 688 0558</div>
+                    </div>
+                </a>
 
-  <footer class="foot">
-    <span class="mono">Ragheb Mostafa · Giza, Egypt</span>
-    <span class="foot-links mono">
-      <a href="https://www.linkedin.com/in/ragheb-mostafa-" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://wa.me/201146880558" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="mailto:raghebmostafa99@gmail.com">Email</a>
-    </span>
-  </footer>
+                <div class="contact-card">
+                    <div class="contact-icon location"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <div class="contact-label">Location</div>
+                        <div class="contact-value">Giza, Egypt</div>
+                    </div>
+                </div>
 
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var btn = document.getElementById('themeToggle');
-      if (!btn) return;
-      var media = window.matchMedia('(prefers-color-scheme: dark)');
+            </div>
+        </section>
 
-      function resolved() {
-        var set = root.getAttribute('data-theme');
-        if (set === 'light' || set === 'dark') return set;
-        return media.matches ? 'dark' : 'light';
-      }
+    </main>
 
-      function label() {
-        var next = resolved() === 'dark' ? 'light' : 'dark';
-        btn.setAttribute('aria-label', 'Switch to ' + next + ' theme');
-        btn.setAttribute('aria-pressed', resolved() === 'dark' ? 'true' : 'false');
-      }
+    <script>
+        function showPage(pageId, element) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-menu a').forEach(link => link.classList.remove('active'));
+            element.classList.add('active');
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar.classList.contains('active')) {
+                sidebar.classList.remove('active');
+                document.querySelector('.mobile-nav-toggle i').classList.replace('fa-times', 'fa-bars');
+            }
+            window.scrollTo(0, 0);
+        }
 
-      btn.addEventListener('click', function () {
-        var next = resolved() === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
-        try { localStorage.setItem('theme', next); } catch (e) { }
-        label();
-      });
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const icon = document.querySelector('.mobile-nav-toggle i');
+            sidebar.classList.toggle('active');
+            if (sidebar.classList.contains('active')) icon.classList.replace('fa-bars', 'fa-times');
+            else icon.classList.replace('fa-times', 'fa-bars');
+        }
 
-      media.addEventListener('change', label);
-      label();
-    })();
-  </script>
-
+        // Typing animation for hero
+        const roles = ['Data Analyst', 'AI Specialist', 'BI Expert', 'Web Developer'];
+        let roleIndex = 0, charIndex = 0, isDeleting = false;
+        function typeRole() {
+            const el = document.getElementById('typedRole');
+            if (!el) return;
+            const current = roles[roleIndex];
+            if (isDeleting) {
+                el.textContent = current.substring(0, charIndex--);
+                if (charIndex < 0) { isDeleting = false; roleIndex = (roleIndex + 1) % roles.length; setTimeout(typeRole, 400); return; }
+            } else {
+                el.textContent = current.substring(0, charIndex++);
+                if (charIndex > current.length) { isDeleting = true; setTimeout(typeRole, 1800); return; }
+            }
+            setTimeout(typeRole, isDeleting ? 40 : 80);
+        }
+        typeRole();
+    </script>
 </body>
 
 </html>
