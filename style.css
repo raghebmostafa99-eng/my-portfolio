@@ -53,9 +53,9 @@ body::after{bottom:-200px;inset-inline-end:-100px;width:500px;height:500px;backg
 
 /* Intro brighten: text starts very faint/dark, gradually brightens into view.
    Ends at full opacity/contrast; disabled for reduced motion. */
-.brighten{opacity:0;filter:brightness(.25) blur(3px);animation:brightenIn 2.2s ease forwards}
-.brighten-1{animation-delay:.15s}.brighten-2{animation-delay:.45s}.brighten-3{animation-delay:.85s}
-.brighten-4{animation-delay:1.2s}.brighten-5{animation-delay:1.55s}.brighten-6{animation-delay:1.85s}
+.brighten{opacity:0;filter:brightness(.25) blur(3px);animation:brightenIn 1.35s ease forwards}
+.brighten-1{animation-delay:.05s}.brighten-2{animation-delay:.18s}.brighten-3{animation-delay:.32s}
+.brighten-4{animation-delay:.46s}.brighten-5{animation-delay:.60s}.brighten-6{animation-delay:.74s}
 @keyframes brightenIn{
   0%{opacity:0;filter:brightness(.2) blur(4px);transform:translateY(14px)}
   55%{opacity:.45;filter:brightness(.65) blur(1.5px)}
