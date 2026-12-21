@@ -518,3 +518,11 @@ body.lightbox-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .gallery-track{transition:none}
 }
+
+.project-owner-media{
+  margin-top:1rem;width:100%;padding:11px 14px;border-radius:12px;
+  border:1px dashed var(--accent);background:var(--bg-soft);color:var(--accent);
+  font-family:inherit;font-size:.92rem;font-weight:900;cursor:pointer;transition:all .25s ease;
+}
+.project-owner-media:hover{background:var(--accent-gradient);color:#fff;border-color:transparent;box-shadow:var(--glow)}
+body.viewer-mode .project-owner-media{display:none!important}

@@ -12,7 +12,7 @@
       themeToLight: '☀ الوضع الفاتح', themeToDark: '☾ الوضع الليلي',
       themeLabel: 'تبديل الوضع الليلي والنهاري',
       langToggle: 'English', langLabel: 'Switch to English',
-      ownerEntry: 'إدارة المشاريع', adminBadge: 'وضع المالك', previewAsClient: 'معاينة كعميل', galleryPrev: 'الصورة السابقة', galleryNext: 'الصورة التالية', galleryOf: 'من', enlargeImage: 'تكبير الصورة', closeImage: 'إغلاق الصورة',
+      ownerEntry: 'إدارة المشاريع', addMedia: 'إضافة صور وفيديو لهذا المشروع', adminBadge: 'وضع المالك', previewAsClient: 'معاينة كعميل', galleryPrev: 'الصورة السابقة', galleryNext: 'الصورة التالية', galleryOf: 'من', enlargeImage: 'تكبير الصورة', closeImage: 'إغلاق الصورة',
       greeting: 'أهلًا، أنا', heroRole: 'مقدم أنظمة وحلول رقمية',
       heroTagline: 'أقدم أنظمة عملية تحل مشكلة حقيقية في الشغل اليومي، بمنطق واضح وأمان ودقة، وتكون جاهزة للاستخدام الفعلي مش مجرد شكل حلو.',
       roles: ['أنظمة عيادات وأعمال', 'بوتات Telegram وأتمتة', 'تطبيقات عملية وآمنة', 'تقارير ولوحات متابعة'],
@@ -102,7 +102,7 @@
       themeToLight: '☀ Light mode', themeToDark: '☾ Dark mode',
       themeLabel: 'Toggle dark and light mode',
       langToggle: 'العربية', langLabel: 'التبديل إلى العربية',
-      ownerEntry: 'Manage projects', adminBadge: 'Owner mode', previewAsClient: 'Preview as client', galleryPrev: 'Previous image', galleryNext: 'Next image', galleryOf: 'of', enlargeImage: 'Enlarge image', closeImage: 'Close image',
+      ownerEntry: 'Manage projects', addMedia: 'Add images & video to this project', adminBadge: 'Owner mode', previewAsClient: 'Preview as client', galleryPrev: 'Previous image', galleryNext: 'Next image', galleryOf: 'of', enlargeImage: 'Enlarge image', closeImage: 'Close image',
       greeting: "Hello, I'm", heroRole: 'Digital Systems & Solutions Provider',
       heroTagline: 'I deliver practical systems that solve a real problem in daily work — with clear logic, security, and accuracy — ready for real use, not just a nice-looking screen.',
       roles: ['Clinic & business systems', 'Telegram bots & automation', 'Practical, secure apps', 'Reports & dashboards'],
@@ -783,6 +783,19 @@
           details.appendChild(link);
         }
         info.appendChild(details);
+      }
+      if (isAdmin) {
+        var mediaBtn = el('button', 'project-owner-media', '＋ ' + t().addMedia);
+        mediaBtn.type = 'button';
+        mediaBtn.addEventListener('click', function () {
+          openOwner();
+          openForm(project);
+          setTimeout(function () {
+            var galleryField = document.querySelector('.gallery-field');
+            if (galleryField) galleryField.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 80);
+        });
+        info.appendChild(mediaBtn);
       }
       card.appendChild(info);
       grid.appendChild(card);
