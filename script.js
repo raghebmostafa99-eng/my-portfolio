@@ -1,0 +1,1450 @@
+(function () {
+  'use strict';
+
+  /* ================= Content (Arabic default / English) ================= */
+  var UI = {
+    ar: {
+      dir: 'rtl', title: 'Ragheb Mostafa | مقدم أنظمة وحلول رقمية',
+      meta: 'Ragheb Mostafa — مقدم أنظمة وحلول رقمية: أنظمة عيادات وأعمال، بوتات Telegram، تطبيقات، وتقارير ولوحات متابعة.',
+      sidebarRole: 'مقدم أنظمة وحلول رقمية\nأنظمة عيادات وأعمال · بوتات · تقارير',
+      nav: { home: 'الرئيسية', about: 'عني', services: 'خدماتي', projects: 'المشاريع', experience: 'الخبرة', process: 'طريقة الشغل', contact: 'تواصل معي' },
+      menuOpen: 'فتح القائمة', menuClose: 'إغلاق القائمة',
+      themeToLight: '☀ الوضع الفاتح', themeToDark: '☾ الوضع الليلي',
+      themeLabel: 'تبديل الوضع الليلي والنهاري',
+      langToggle: 'English', langLabel: 'Switch to English',
+      ownerEntry: 'إدارة المشاريع', adminBadge: 'وضع المالك', previewAsClient: 'معاينة كعميل', galleryPrev: 'الصورة السابقة', galleryNext: 'الصورة التالية', galleryOf: 'من', enlargeImage: 'تكبير الصورة', closeImage: 'إغلاق الصورة',
+      greeting: 'أهلًا، أنا', heroRole: 'مقدم أنظمة وحلول رقمية',
+      heroTagline: 'أقدم أنظمة عملية تحل مشكلة حقيقية في الشغل اليومي، بمنطق واضح وأمان ودقة، وتكون جاهزة للاستخدام الفعلي مش مجرد شكل حلو.',
+      roles: ['أنظمة عيادات وأعمال', 'بوتات Telegram وأتمتة', 'تطبيقات عملية وآمنة', 'تقارير ولوحات متابعة'],
+      whatsapp: 'واتساب', call: 'اتصال', viewProjects: 'شوف المشاريع',
+      heroPoints: [
+        ['منطق قبل الشكل', 'أبدأ من طريقة الشغل الحقيقية، وبعدين أبني النظام حواليها.'],
+        ['أمان ودقة', 'صلاحيات واضحة وحماية للبيانات وحسابات مدروسة.'],
+        ['جاهز للاستخدام', 'منتج عملي ينفع يتطور بعد التسليم من غير ما يبدأ من الصفر.']
+      ],
+      aboutTitle: 'عني',
+      about: [
+        'أقدم أنظمة وحلولًا رقمية مبنية بلغات برمجة وتقنيات حديثة، مع اهتمام خاص بمنطق العمل والأمان والدقة وسهولة الاستخدام. هدفي إن النظام يخدم الشغل اليومي فعلًا: يقلل اللخبطة، يحفظ البيانات، ويخلي كل خطوة واضحة للي بيستخدمه.',
+        'أستعين بأدوات AI كمساعد لتسريع التنفيذ، بينما أتولى أنا فهم المشكلة وتصميم منطق النظام ومراجعة النتائج واختبارها، حتى يخرج المنتج قويًا وجاهزًا للاستخدام الحقيقي.',
+        'خلفيتي في إدارة العمليات وتحليل البيانات بتساعدني أفهم الشغل من ناحية صاحب العمل والمستخدم في نفس الوقت. درست جزءًا كبيرًا من دبلومة Data Analysis، وأعمل بـ Excel وPower Query وPower BI، ولدي معرفة بـ Tableau، وأطوّر مهاراتي في SQL وPython.',
+        'اشتغلت قرابة خمس سنين في مراكز الاتصال، منها سنتين في قيادة فريق من عشرة أفراد، وده علّمني أقرأ الأرقام ومؤشرات الأداء وأحوّلها لقرارات عملية داخل أي نظام أقدمه.'
+      ],
+      skillsTitle: 'مهارات وأدوات',
+      skills: ['تصميم منطق الأنظمة', 'أنظمة عيادات وأعمال', 'Telegram Bots', 'أتمتة وتنبيهات', 'Excel & Power Query', 'Power BI', 'Tableau', 'تحليل بيانات وتقارير', 'CRM Systems', 'قيادة فرق', 'KPI Reporting', 'أطوّر مهاراتي في SQL وPython'],
+      servicesTitle: 'خدماتي',
+      servicesIntro: 'كل خدمة تبدأ من فهم الشغل اليومي، وبعدين تتحول لنظام واضح يقدر فريقك يستخدمه بثقة.',
+      services: [
+        { icon: '✚', title: 'أنظمة إدارة للعيادات والأعمال', text: 'حجز وتنظيم انتظار وملفات وروشتات وتقارير ومصروفات، مع صلاحيات منفصلة لكل دور وحماية للبيانات. النظام يتصمم على طريقة شغلك، مش قالب جاهز يفرض عليك طريقة جديدة.', items: ['استقبال وحجز وقوائم انتظار', 'ملفات ومتابعة وتقارير', 'صلاحيات وحماية بيانات'] },
+        { icon: '➤', title: 'بوتات Telegram وأتمتة', text: 'بوتات بأزرار سهلة للمتابعة والتنبيهات والطلبات وخدمة العملاء، بدل الشغل اليدوي المتكرر. المنطق يتصمم على شرطك أنت: إمتى ينبه، وإمتى يسكت، وإيه اللي يعتبر نتيجة صحيحة.', items: ['مراقبة وتنبيهات ذكية', 'أزرار سهلة بدل الأوامر', 'تحكم في الفئات والحدود'] },
+        { icon: '▯', title: 'تطبيقات وأنظمة ويب عملية', text: 'منتج كامل بمنطق مدروس: حسابات وتنبيهات ونسخ احتياطي وحماية، وبنية تسمح بالتطوير وإضافة مزايا بعد كده من غير إعادة بناء من الصفر.', items: ['حسابات وتنبيهات دقيقة', 'نسخ احتياطي وحماية', 'قابلية تطوير مستمرة'] },
+        { icon: '▥', title: 'تقارير ولوحات متابعة Dashboard', text: 'تحويل البيانات المبعثرة لتقارير واضحة بـ Excel وPower BI تساعد صاحب الشغل يشوف الصورة ويقرر بسرعة، بدل جداول طويلة محدش بيقرأها.', items: ['تقارير مبيعات وربحية', 'مؤشرات أداء واضحة', 'لوحات متابعة دورية'] }
+      ],
+      projectsTitle: 'المشاريع',
+      projectsIntro: 'مشاريع حقيقية بمنطق مدروس. افتح «تفاصيل المشروع» تحت كل مشروع عشان تشوف المشكلة والحل ونقاط القوة.',
+      details: 'تفاصيل المشروع', problem: 'المشكلة', solution: 'الحل والمنطق', strengths: 'نقاط القوة',
+      techLabel: 'التقنيات', visit: 'زيارة المشروع', watchVideo: 'تشغيل الفيديو',
+      experienceTitle: 'الخبرة',
+      experienceIntro: 'خبرة العمليات وقيادة الفرق هي الأساس اللي ببني عليه منطق الأنظمة: أفهم الشغل اليومي والأرقام قبل ما أحوّلها لنظام.',
+      experience: [
+        { date: 'يونيو 2024 — يونيو 2026', title: 'قائد فريق — Diamond Group', text: 'قيادة فريق من عشرة أفراد على أهداف مبيعات: متابعة العمولات والأهداف وتقارير الجودة وسير العمل على أنظمة CRM، والأرقام اليومية اللي بتحرك نسبة التحويل.' },
+        { date: 'نوفمبر 2023 — أبريل 2024', title: 'خدمة عملاء ثم مرشد للجدد — Vodafone Egypt', text: 'التعامل مع مكالمات العملاء، ثم إرشاد الموظفين الجدد خلال أسابيعهم الأولى في الشغل.' },
+        { date: 'نوفمبر 2021 — أكتوبر 2023', title: 'أخصائي خدمة عملاء — Xceed', text: 'الحفاظ على التزام بمؤشرات الأداء أكثر من 90% لسنتين متتاليتين، وتدريب الموظفين الجدد اعتمادًا على أداء ثابت وجودة موثوقة عبر مؤشرات متعددة.' }
+      ],
+      educationTitle: 'التعليم والتطوير',
+      education: 'خلفية أكاديمية في نظم المعلومات الإدارية (MIS). درست جزءًا كبيرًا من دبلومة Data Analysis وتشمل Excel وPower BI ومعرفة بـ Tableau، وأطوّر مهاراتي في SQL وPython.',
+      processTitle: 'طريقة الشغل',
+      processIntro: 'أربع خطوات واضحة من أول كلامنا لحد ما النظام يبقى شغال في إيد فريقك.',
+      process: [
+        ['نفهم المشكلة', 'نسمع الشغل اليومي زي ما بيحصل فعلًا: مين بيعمل إيه، وإيه اللي بيضيع وقت أو بيسبب لخبطة.'],
+        ['نصمم المنطق', 'نرسم منطق النظام قبل الشكل: الخطوات والصلاحيات والحسابات والحالات الاستثنائية.'],
+        ['ننفذ ونختبر', 'التنفيذ بلغات برمجة وتقنيات حديثة، مع مراجعة واختبار على حالات حقيقية من شغلك.'],
+        ['نسلم ونطوّر', 'تستلم منتجًا جاهزًا للاستخدام، مبني بطريقة تسمح بإضافة مزايا وتطويره بعد كده.']
+      ],
+      contactTitle: 'تواصل معي',
+      contactIntro: 'عندك عيادة أو شغل محتاج نظام يرتبه؟ ابعتلي وصفًا بسيطًا للمشكلة، ونبدأ من فهم الشغل اليومي.',
+      contact: { whatsapp: 'واتساب', call: 'اتصال', email: 'البريد الإلكتروني', location: 'الموقع', locationValue: 'الجيزة، مصر' },
+      footer: 'Ragheb Mostafa — مقدم أنظمة وحلول رقمية',
+      owner: {
+        title: 'إدارة المشاريع (وضع المالك)',
+        notice: 'تنبيه مهم: التعديلات هنا بتتحفظ كمسودة في المتصفح ده بس، ومش بتتنشر لباقي الزوار. عشان تنشرها للكل، صدّر ملف JSON من هنا وابعه/ارفعه مع ملفات الصور والفيديو عشان يتحط في الموقع. الموقع الثابت على GitHub/Vercel ما يقدرش ينشر من المتصفح بأمان من غير خادم وتسجيل دخول. رابط ?admin=1 بيظهر أدوات التعديل المحلية بس؛ أي حد يعرف الرابط يقدر يفتح المحرر، لكن تعديلاته تفضل في متصفحه ومش بتتنشر للكل.',
+        add: '+ مشروع جديد', exportBtn: 'تصدير JSON', importBtn: 'استيراد JSON', reset: 'رجوع للمشاريع الأصلية',
+        listTitle: 'مشاريعك (رتّب بالأسهم)', edit: 'تعديل', del: 'حذف', up: '↑', down: '↓',
+        newTitle: 'مشروع جديد', editTitle: 'تعديل مشروع', save: 'حفظ المشروع', cancel: 'إلغاء',
+        saved: 'اتحفظت المسودة في المتصفح ده.', deleted: 'اتحذف المشروع من المسودة.',
+        exported: 'تم تصدير ملف JSON. ابعه عشان يتنشر للكل.',
+        imported: 'تم الاستيراد وحفظه كمسودة في المتصفح ده.',
+        importError: 'ملف الاستيراد مش صالح. اتأكد إنه ملف JSON صدّرته من هنا.',
+        resetDone: 'رجعنا للمشاريع الأصلية في المسودة.',
+        confirmDelete: 'تحذف المشروع ده من المسودة؟', confirmReset: 'ترجع للمشاريع الأصلية وتلغي تعديلات المسودة؟',
+        needTitle: 'اكتب عنوان المشروع بالعربي أو الإنجليزي على الأقل.',
+        badUrl: 'فيه رابط مش صالح. الروابط لازم تبدأ بـ https:// أو http://',
+        labels: {
+          kickerAr: 'تصنيف المشروع (عربي)', kickerEn: 'Project category (English)',
+          titleAr: 'عنوان المشروع (عربي) *', titleEn: 'Project title (English)',
+          descAr: 'وصف قصير (عربي)', descEn: 'Short description (English)',
+          problemAr: 'المشكلة (عربي)', problemEn: 'The problem (English)',
+          solutionAr: 'الحل والمنطق (عربي)', solutionEn: 'Solution & logic (English)',
+          strengthsAr: 'نقاط القوة (عربي — كل نقطة في سطر)', strengthsEn: 'Strengths (English — one per line)',
+          tags: 'وسوم (افصل بفاصلة)', tech: 'التقنيات / Technologies',
+          link: 'رابط المشروع أو التجربة (اختياري)',
+          gallery: 'معرض صور المشروع', galleryUpload: 'ارفع صورة أو أكثر من جهازك', galleryUrl: 'أو أضف صورة برابط', addGalleryUrl: 'إضافة الصورة', galleryHelp: 'اختار أكثر من صورة مرة واحدة، رتّبها بالأسهم، وحدد صورة الغلاف اللي هتظهر أول صورة للعميل. العميل يقدر يقلب بين الصور بالسحب أو الأسهم.', galleryEmpty: 'لسه مفيش صور في المعرض.', captionAr: 'تعليق الصورة (عربي)', captionEn: 'Image caption (English)', cover: 'الغلاف', setCover: 'تعيين كغلاف', removeImage: 'حذف الصورة', moveImageUp: 'تقديم الصورة', moveImageDown: 'تأخير الصورة',
+          video: 'فيديو المشروع', videoUrl: 'رابط فيديو: YouTube أو Vimeo أو MP4/WebM', videoUpload: 'أو ارفع فيديو MP4/WebM من جهازك',
+          featured: 'مشروع مميز', clearImage: 'حذف الصورة', clearVideo: 'حذف الفيديو'
+        }
+      }
+    },
+    en: {
+      dir: 'ltr', title: 'Ragheb Mostafa | Digital Systems & Solutions Provider',
+      meta: 'Ragheb Mostafa — Digital Systems & Solutions Provider: clinic and business systems, Telegram bots, apps, reports and dashboards.',
+      sidebarRole: 'Digital Systems & Solutions Provider\nClinic & business systems · Bots · Reports',
+      nav: { home: 'Home', about: 'About', services: 'Services', projects: 'Projects', experience: 'Experience', process: 'How I Work', contact: 'Contact' },
+      menuOpen: 'Open menu', menuClose: 'Close menu',
+      themeToLight: '☀ Light mode', themeToDark: '☾ Dark mode',
+      themeLabel: 'Toggle dark and light mode',
+      langToggle: 'العربية', langLabel: 'التبديل إلى العربية',
+      ownerEntry: 'Manage projects', adminBadge: 'Owner mode', previewAsClient: 'Preview as client', galleryPrev: 'Previous image', galleryNext: 'Next image', galleryOf: 'of', enlargeImage: 'Enlarge image', closeImage: 'Close image',
+      greeting: "Hello, I'm", heroRole: 'Digital Systems & Solutions Provider',
+      heroTagline: 'I deliver practical systems that solve a real problem in daily work — with clear logic, security, and accuracy — ready for real use, not just a nice-looking screen.',
+      roles: ['Clinic & business systems', 'Telegram bots & automation', 'Practical, secure apps', 'Reports & dashboards'],
+      whatsapp: 'WhatsApp', call: 'Call', viewProjects: 'View projects',
+      heroPoints: [
+        ['Logic before looks', 'I start from how the work actually happens, then build the system around it.'],
+        ['Security & accuracy', 'Clear permissions, protected data, and carefully designed calculations.'],
+        ['Ready to use', 'A practical product that can keep evolving after delivery instead of starting over.']
+      ],
+      aboutTitle: 'About',
+      about: [
+        'I deliver digital systems and solutions built with programming languages and modern technologies, with special attention to business logic, security, accuracy, and ease of use. My goal is a system that truly serves daily work: less confusion, protected data, and every step clear to the person using it.',
+        'I use AI tools as an assistant to speed up execution, while I personally own understanding the problem, designing the system logic, and reviewing and testing the results — so the product comes out strong and ready for real use.',
+        'My background in operations management and data analysis helps me see the work from both the owner’s and the user’s side. I completed a large part of a Data Analysis diploma, I work with Excel, Power Query, and Power BI, I have working knowledge of Tableau, and I am developing my SQL and Python skills.',
+        'I spent nearly five years in call centers, including two years leading a team of ten. That taught me to read numbers and performance indicators and turn them into practical decisions inside every system I deliver.'
+      ],
+      skillsTitle: 'Skills & Tools',
+      skills: ['System logic design', 'Clinic & business systems', 'Telegram Bots', 'Automation & alerts', 'Excel & Power Query', 'Power BI', 'Tableau', 'Data analysis & reporting', 'CRM Systems', 'Team leadership', 'KPI Reporting', 'Developing SQL & Python skills'],
+      servicesTitle: 'Services',
+      servicesIntro: 'Every service starts with understanding the daily work, then becomes a clear system your team can use with confidence.',
+      services: [
+        { icon: '✚', title: 'Clinic & Business Management Systems', text: 'Booking, waiting queues, files, prescriptions, reports, and expenses, with separate permissions for each role and protected data. The system is designed around how you work — not a ready-made template forcing a new way on you.', items: ['Reception, booking & waiting queues', 'Files, follow-up & reports', 'Permissions & data protection'] },
+        { icon: '➤', title: 'Telegram Bots & Automation', text: 'Bots with easy buttons for monitoring, alerts, requests, and customer service instead of repetitive manual work. The logic follows your rules: when to alert, when to stay silent, and what counts as a correct result.', items: ['Smart monitoring & alerts', 'Easy buttons instead of commands', 'Control over categories & limits'] },
+        { icon: '▯', title: 'Practical Apps & Web Systems', text: 'A complete product with well-designed logic: calculations, alerts, backups, and protection, on a foundation that allows new features later without rebuilding from scratch.', items: ['Accurate calculations & alerts', 'Backup & protection', 'Built to keep evolving'] },
+        { icon: '▥', title: 'Reports & Dashboards', text: 'Turning scattered data into clear reports with Excel and Power BI, so the business owner can see the picture and decide quickly instead of reading long tables nobody opens.', items: ['Sales & profitability reports', 'Clear performance indicators', 'Recurring follow-up dashboards'] }
+      ],
+      projectsTitle: 'Projects',
+      projectsIntro: 'Real projects with carefully designed logic. Open “Project details” under any project to see the problem, the solution, and its strengths.',
+      details: 'Project details', problem: 'The problem', solution: 'Solution & logic', strengths: 'Strengths',
+      techLabel: 'Technologies', visit: 'Visit project', watchVideo: 'Play video',
+      experienceTitle: 'Experience',
+      experienceIntro: 'Operations and team-leadership experience is the foundation I build system logic on: I understand the daily work and the numbers before turning them into a system.',
+      experience: [
+        { date: 'Jun 2024 — Jun 2026', title: 'Team Leader — Diamond Group', text: 'Led a team of ten on sales targets: commission and target tracking, QA reporting, and CRM workflows, plus the daily numbers that kept conversion moving.' },
+        { date: 'Nov 2023 — Apr 2024', title: 'Customer Service, then Pre-Mentor — Vodafone Egypt', text: 'Handled customer calls, then mentored new agents through their first weeks on the floor.' },
+        { date: 'Nov 2021 — Oct 2023', title: 'Customer Service Specialist — Xceed', text: 'Maintained over 90% KPI adherence for two consecutive years and trained new hires, recognized for consistent quality and reliability across multiple service metrics.' }
+      ],
+      educationTitle: 'Education & Development',
+      education: 'Academic background in Management Information Systems (MIS). I completed a large part of a Data Analysis diploma covering Excel and Power BI with working knowledge of Tableau, and I am developing my SQL and Python skills.',
+      processTitle: 'How I Work',
+      processIntro: 'Four clear steps, from our first conversation until the system is running in your team’s hands.',
+      process: [
+        ['Understand the problem', 'We look at the daily work as it really happens: who does what, and what wastes time or causes confusion.'],
+        ['Design the logic', 'We map the system logic before the look: steps, permissions, calculations, and edge cases.'],
+        ['Build & test', 'Built with programming languages and modern technologies, reviewed and tested on real cases from your work.'],
+        ['Deliver & evolve', 'You receive a product ready to use, built so new features can be added and developed later.']
+      ],
+      contactTitle: 'Contact',
+      contactIntro: 'Do you run a clinic or a business that needs a system to organize it? Send me a simple description of the problem, and we will start from the daily work.',
+      contact: { whatsapp: 'WhatsApp', call: 'Call', email: 'Email', location: 'Location', locationValue: 'Giza, Egypt' },
+      footer: 'Ragheb Mostafa — Digital Systems & Solutions Provider',
+      owner: {
+        title: 'Manage Projects (Owner Mode)',
+        notice: 'Important: edits here are saved as a draft in this browser only and are not published to other visitors. To publish them for everyone, export the JSON file here and send/commit it together with the image/video files so they can be added to the site. A static GitHub/Vercel site cannot securely publish from the browser without a backend and sign-in. The ?admin=1 link only reveals the local editor; anyone who knows it can open the editor, but their edits stay in their own browser and are not published for everyone.',
+        add: '+ New project', exportBtn: 'Export JSON', importBtn: 'Import JSON', reset: 'Reset to original projects',
+        listTitle: 'Your projects (reorder with arrows)', edit: 'Edit', del: 'Delete', up: '↑', down: '↓',
+        newTitle: 'New project', editTitle: 'Edit project', save: 'Save project', cancel: 'Cancel',
+        saved: 'Draft saved in this browser.', deleted: 'Project removed from the draft.',
+        exported: 'JSON exported. Send it to publish for everyone.',
+        imported: 'Imported and saved as a draft in this browser.',
+        importError: 'That import file is not valid. Make sure it is a JSON file exported from here.',
+        resetDone: 'Draft reset to the original projects.',
+        confirmDelete: 'Delete this project from the draft?', confirmReset: 'Reset to the original projects and discard draft edits?',
+        needTitle: 'Enter a project title in Arabic or English at least.',
+        badUrl: 'One of the links is not valid. Links must start with https:// or http://',
+        labels: {
+          kickerAr: 'Project category (Arabic)', kickerEn: 'Project category (English)',
+          titleAr: 'Project title (Arabic)', titleEn: 'Project title (English) *',
+          descAr: 'Short description (Arabic)', descEn: 'Short description (English)',
+          problemAr: 'The problem (Arabic)', problemEn: 'The problem (English)',
+          solutionAr: 'Solution & logic (Arabic)', solutionEn: 'Solution & logic (English)',
+          strengthsAr: 'Strengths (Arabic — one per line)', strengthsEn: 'Strengths (English — one per line)',
+          tags: 'Tags (comma-separated)', tech: 'Technologies',
+          link: 'Project or demo link (optional)',
+          gallery: 'Project image gallery', galleryUpload: 'Upload one or more images from your device', galleryUrl: 'Or add an image by URL', addGalleryUrl: 'Add image', galleryHelp: 'Choose several images at once, reorder them with the arrows, and choose the cover image clients see first. Clients can swipe or use arrows to move through the gallery.', galleryEmpty: 'No gallery images yet.', captionAr: 'Image caption (Arabic)', captionEn: 'Image caption (English)', cover: 'Cover', setCover: 'Set as cover', removeImage: 'Remove image', moveImageUp: 'Move image earlier', moveImageDown: 'Move image later',
+          video: 'Project video', videoUrl: 'Video link: YouTube, Vimeo, or MP4/WebM', videoUpload: 'Or upload an MP4/WebM video from your device',
+          featured: 'Featured project', clearImage: 'Remove image', clearVideo: 'Remove video'
+        }
+      }
+    }
+  };
+
+  function bi(ar, en) { return { ar: ar, en: en }; }
+  function proj(o) {
+    o.images = Array.isArray(o.images) ? o.images : (o.image ? [o.image] : []);
+    o.coverImageId = o.coverImageId || (o.images[0] && o.images[0].id) || '';
+    o.image = o.images.filter(function (img) { return img.id === o.coverImageId; })[0] || o.images[0] || null;
+    o.video = o.video || null; o.link = o.link || '';
+    o.featured = !!o.featured; return o;
+  }
+
+  var DEFAULT_PROJECTS = [
+    proj({
+      id: 'pediatric-clinic', featured: true, visual: 'clinic',
+      visualLabel: bi('عيادة أطفال · عربي · أوفلاين', 'Pediatric clinic · Arabic · Offline'),
+      kicker: bi('نظام إدارة عيادة', 'Clinic Management System'),
+      title: bi('سيستم إدارة عيادة أطفال', 'Pediatric Clinic Management System'),
+      desc: bi('نظام عربي كامل لعيادة أطفال: استقبال وحجز وانتظار وكشف وروشتة وحساب جرعات ونمو وتطعيمات وتقارير، ويشتغل حتى لو الإنترنت قطع.',
+               'A complete Arabic system for a pediatric clinic: reception, booking, waiting queue, examination, prescriptions, dose calculation, growth, vaccinations, and reports — and it keeps working even if the internet drops.'),
+      problem: bi('العيادة محتاجة نظام سريع بالعربي يشتغل حتى مع ضعف الإنترنت أو انقطاعه، من غير ما البيانات تضيع أو تختلط بين شغل الدكتور وشغل السكرتارية، ومن غير ما الروشتة أو المتابعة الطبية تبقى عبء إضافي.',
+                  'The clinic needs a fast Arabic system that works even with a weak or dropped internet connection, without losing data or mixing up the doctor’s work with the secretary’s, and without prescriptions or medical follow-up becoming an extra burden.'),
+      solution: bi('صممت النظام حوالين يوم العيادة الحقيقي: تسجيل وحجز داخل العيادة أو بالتليفون أو لموعد مستقبلي، قائمة انتظار واضحة، ثم شاشة كشف فيها العلامات والأعراض والتشخيص وتنبيه الحساسية قبل اختيار الدواء. حساب الجرعة مرتبط بوزن الطفل، والروشتة لها معاينة مباشرة وطباعة A5 وإمكانية إرسالها، مع ملاحظات خاصة بالدكتور لا تظهر في الروشتة. بعد الكشف، الملف بيكمل في الأرشيف مع النمو والتطعيمات والمصروفات والتقارير المالية والطبية.',
+                   'I designed the system around the real clinic day: registration and booking in-clinic, by phone, or for a future date, a clear waiting queue, then an examination screen with vitals, symptoms, diagnosis, and an allergy warning before choosing medication. Dose calculation is tied to the child’s weight, the prescription has a live preview with A5 printing and sending, and the doctor’s private notes never appear on the prescription. After the visit, the file continues in the archive with growth, vaccinations, expenses, and financial and clinical reports.'),
+      strengths: bi(['شغل أوفلاين مع مزامنة عند رجوع الإنترنت، فالعيادة ما تقفش.', 'صلاحيات منفصلة للدكتور والسكرتارية وحماية قوية للبيانات.', 'متابعة نمو وتطعيمات وحساب جرعات بمنطق طبي مدروس.', 'تصميم يناسب الموبايل واللابتوب ووضع ليلي.'],
+                    ['Works offline and syncs when the internet returns, so the clinic never stops.', 'Separate doctor/secretary permissions with strong data protection.', 'Growth and vaccination tracking with carefully designed dose logic.', 'Responsive design for mobile and laptop, with dark mode.']),
+      tags: ['Arabic RTL', 'Offline-first', 'Permissions & Security', 'A5 Prescription'],
+      tech: 'React · TypeScript · Supabase · PWA'
+    }),
+    proj({
+      id: 'neuro-clinic', featured: true, visual: 'neuro',
+      visualLabel: bi('مخ وأعصاب وعمود فقري · أكثر من فرع', 'Neurosurgery & spine · Multi-branch'),
+      kicker: bi('نظام إدارة عيادة تخصصية', 'Specialist Clinic System'),
+      title: bi('سيستم عيادة جراحة مخ وأعصاب وعمود فقري', 'Neurosurgery & Spine Clinic System'),
+      desc: bi('نظام لإدارة عيادة استشارية في جراحة المخ والأعصاب والعمود الفقري، بأكثر من فرع وملف موحد للمريض ومتابعة للزيارات والعمليات.',
+               'A system for managing a consultant neurosurgery and spine clinic across multiple branches, with one unified patient file and follow-up for visits and operations.'),
+      problem: bi('عيادة تخصصية شغالة في أكثر من فرع محتاجة المريض يبقى له ملف واحد مهما راح أي فرع، وفي نفس الوقت كل فرع يعرف حجوزاته وانتظاره وإيراده ومصروفاته من غير لخبطة بين الفروع.',
+                  'A specialist clinic operating across several branches needs each patient to have one file no matter which branch they visit, while each branch still knows its own bookings, queue, revenue, and expenses without branches getting mixed up.'),
+      solution: bi('المنطق الأساسي إن الحجز هو نقطة البداية اللي بتحدد الفرع، وكل خطوة بعدها — الانتظار والزيارة والعملية — ترث نفس الفرع تلقائيًا، فمفيش بيانات مكررة ولا تناقض. لكل مريض رقم ملف دائم واحد عبر كل الفروع، وترقيم الانتظار مستقل لكل فرع ولكل يوم عمل. شاشة الطبيب فيها التشخيص وملاحظات الفحص وتعليمات للمريض وملاحظات خاصة لا تظهر في الطباعة أو الرسائل، وروشتة إلكترونية وموعد استشارة، مع تسجيل العمليات وأدوية ما بعد العملية ومتابعتها.',
+                   'The core logic is that the appointment is the starting point that determines the branch, and every step after it — queue, visit, operation — inherits that same branch automatically, so there is no duplicated or contradictory data. Each patient has one permanent file number across all branches, and queue numbering is independent per branch and per working day. The doctor’s screen includes diagnosis, examination notes, patient instructions, private notes that never appear in printing or messages, an electronic prescription, and consultation booking, with operations, post-operation medication, and follow-up recorded.'),
+      strengths: bi(['ملف موحد للمريض عبر الفروع برقم دائم واحد.', 'منطق فروع صارم يمنع تكرار البيانات أو اختلاطها.', 'متابعة زيارات وعمليات واستشارات في مكان واحد.', 'تقارير ومصروفات وإعدادات منفصلة لكل فرع.'],
+                    ['One unified patient file across branches with a single permanent number.', 'Strict branch logic that prevents duplicated or mixed-up data.', 'Visits, operations, and consultations followed up in one place.', 'Separate reports, expenses, and settings per branch.']),
+      tags: ['Multi-branch', 'Unified Patient File', 'Operations & Follow-up', 'Reports & Expenses'],
+      tech: 'JavaScript · Supabase (PostgreSQL) · PWA'
+    }),
+    proj({
+      id: 'my-life', visual: 'life',
+      visualLabel: bi('My Life · الخصوصية أولًا', 'My Life · Privacy-first'),
+      kicker: bi('تطبيق موبايل', 'Mobile App'),
+      title: bi('My Life', 'My Life'),
+      desc: bi('تطبيق لتنظيم جوانب الحياة اليومية في مكان واحد، باهتمام كبير بالخصوصية والحماية والنسخ الاحتياطي.',
+               'An app for organizing daily life in one place, with serious attention to privacy, protection, and backup.'),
+      problem: bi('تنظيم جوانب الحياة اليومية — ومنها بيانات حساسة زي الأمور المالية والصور والتسجيلات — في مكان واحد من غير تعقيد، ومن غير ما الخصوصية تبقى هي التمن.',
+                  'Organizing daily life — including sensitive data such as finances, photos, and recordings — in one place without complexity, and without privacy being the price.'),
+      solution: bi('بنيت التطبيق بمنطق «الخصوصية أولًا»: قاعدة بيانات محلية مشفرة، تخزين آمن لجلسة الدخول، قفل للتطبيق، ونسخ احتياطي مشفر على Google Drive. الخدمات الخلفية ماشية عبر Supabase Edge Functions مع حدود استخدام وحماية للبيانات، فالمفاتيح الحساسة ما تعيشش جوه التطبيق نفسه.',
+                   'I built the app with a “privacy-first” logic: an encrypted local database, secure session storage, an app lock, and encrypted backup to Google Drive. Backend services run through Supabase Edge Functions with usage limits and data protection, so sensitive keys do not live inside the app itself.'),
+      strengths: bi(['تشفير وحماية على أكثر من مستوى، مش مجرد كلمة مرور.', 'نسخ احتياطي مشفر يقدر المستخدم يرجع له.', 'بنية تسمح بالتطوير وإضافة مزايا من غير إعادة بناء من الصفر.'],
+                    ['Encryption and protection on several levels, not just a password.', 'Encrypted backup the user can restore from.', 'An architecture that allows new features without rebuilding from scratch.']),
+      tags: ['Encryption & Protection', 'Encrypted Backup', 'App Lock', 'Flutter'],
+      tech: 'Flutter · Supabase'
+    }),
+    proj({
+      id: 'deals-bot', visual: 'bot',
+      visualLabel: bi('تنبيه خصم حقيقي · أزرار سهلة', 'Genuine-discount alerts · Easy buttons'),
+      kicker: bi('بوت وأتمتة', 'Bot & Automation'),
+      title: bi('بوت عروض Telegram', 'Telegram Deals Bot'),
+      desc: bi('بوت يراقب منتجات وأسعارًا يختارها المستخدم، وينبه فقط لما الخصم يكون حقيقيًا مقارنة بالسعر المعتاد في السوق.',
+               'A bot that watches products and prices the user chooses, and alerts only when the discount is genuinely real compared with the usual market price.'),
+      problem: bi('الخصومات المعلنة كتير، وجزء كبير منها وهمي لما تقارنه بالسعر المعتاد في السوق. المستخدم محتاج حد يراقب بداله وينبهه بس لما الفرصة تبقى حقيقية فعلًا.',
+                  'Advertised discounts are everywhere, and much of them is fake once compared with the usual market price. The user needs something watching on their behalf, alerting only when the opportunity is truly real.'),
+      solution: bi('المستخدم يحدد اللي يهمه بطريقتين: منتج بسعر مستهدف ينبهه البوت أول ما يوصل له، أو شرط عام زي كمية وخصم وبراند محترم من غير سعر محدد. الحكم على أي عرض مش بالرقم المعلن، لكن بمقارنة السعر الحالي بالسعر المعتاد في السوق، فالخصم الوهمي ما يعديش. التنبيه قصير وواضح بالعربي: المنتج والسعر والتوفير الحقيقي والكمية أو المقاسات والرابط، وبأزرار سهلة بدل الأوامر، مع تحكم في الفئات والحدود اليومية ومنع تكرار نفس التنبيه.',
+                   'The user defines what matters in two ways: a product with a target price, alerted the moment it is reached, or a general condition such as quantity, discount, and a respectable brand with no fixed price. Every deal is judged not by the advertised number but by comparing the current price with the usual market price, so fake discounts do not pass. Alerts are short and clear: product, price, genuine saving, quantity or sizes, and the link — with easy buttons instead of commands, control over categories and daily limits, and no repeated alerts.'),
+      strengths: bi(['حكم على التوفير الحقيقي، مش نسبة الخصم المعلنة.', 'مراقبة مرنة: سعر مستهدف أو شرط خصم وكمية وبراند.', 'تنبيهات عربية قصيرة وتحكم كامل في الفئات والحدود.'],
+                    ['Judges the genuine saving, not the advertised discount percentage.', 'Flexible watches: a target price, or discount/quantity/brand conditions.', 'Short, clear alerts with full control over categories and limits.']),
+      tags: ['Genuine Discounts', 'Target-Price Watches', 'Custom Conditions', 'Arabic Alerts'],
+      tech: 'Python · Telegram Bot API · SQLite'
+    }),
+    proj({
+      id: 'telecom-bundles', visual: 'telecom',
+      visualLabel: bi('تجار باقات · موبايل أولًا · أوفلاين', 'Bundle merchants · Mobile-first · Offline'),
+      kicker: bi('نظام أعمال', 'Business System'),
+      title: bi('نظام إدارة تجار الباقات', 'Telecom Bundle Merchant System'),
+      desc: bi('نظام عربي مصمم للموبايل أولًا لإدارة شغل تجار باقات الاتصالات في مصر، يشتغل أوفلاين ويزامن بعد كده.',
+               'An Arabic, mobile-first system for managing telecom bundle merchants’ work in Egypt, working offline and syncing afterwards.'),
+      problem: bi('تاجر الباقات شغله سريع ومتحرك وبيعتمد على الموبايل، والإنترنت مش مضمون طول الوقت. النظام لازم يبقى عربي وبسيط وسريع، وما يوقفش الشغل لو الاتصال قطع.',
+                  'A bundle merchant’s work is fast, mobile, and phone-based, and the internet is not guaranteed all the time. The system must be Arabic, simple, and fast, and must not stop the work if the connection drops.'),
+      solution: bi('صممت النظام كتطبيق ويب تقدمي PWA عربي بالكامل ومصمم للموبايل أولًا، بمنطق أوفلاين: الشغل يتحفظ محليًا الأول وبعدين يتزامن، مع فصل واضح بين بيانات كل تاجر وصلاحيات حسب الدور. البنية متقسمة طبقات واضحة بين منطق العمل والبيانات والواجهة، وفيه اختبارات آلية تحمي المنطق مع كل تطوير.',
+                   'I designed it as a fully Arabic, mobile-first progressive web app (PWA) with offline logic: work is saved locally first and synced afterwards, with clear separation between each merchant’s data and role-based permissions. The architecture is layered between business logic, data, and interface, with automated tests protecting the logic as it evolves.'),
+      strengths: bi(['يشتغل أوفلاين ومصمم لشغل الموبايل اليومي.', 'فصل بيانات وصلاحيات بين التجار والأدوار.', 'بنية منظمة واختبارات تسمح بالتطوير بأمان.'],
+                    ['Works offline, designed for daily mobile work.', 'Data and permission separation between merchants and roles.', 'Organized architecture and tests that allow safe development.']),
+      tags: ['Arabic RTL', 'Offline-first', 'Multi-merchant', 'PWA'],
+      tech: 'React · TypeScript · Supabase · PWA'
+    }),
+    proj({
+      id: 'eco-med', visual: 'eco',
+      visualLabel: bi('Eco Med · موقع شركة', 'Eco Med · Business Website'),
+      kicker: bi('موقع شركة', 'Business Website'),
+      title: bi('Eco Med Group Website', 'Eco Med Group Website'),
+      desc: bi('موقع تجاري لشركة خدمات بيئية، يعرض خدماتها ويحوّل الزائر لعميل محتمل يتواصل مع الشركة.',
+               'A commercial website for an environmental services company that presents its services and turns visitors into leads who contact the company.'),
+      problem: bi('شركة خدمات محتاجة حضورًا واضحًا على الإنترنت يشرح شغلها بسرعة ويخلي التواصل وطلب الخدمة خطوة سهلة، مش مجرد صفحة تعريفية.',
+                  'A services company needs a clear online presence that explains its work quickly and makes contacting it and requesting a service an easy step — not just an informational page.'),
+      solution: bi('بنيت موقعًا تجاريًا سريعًا ومتجاوبًا مع الموبايل، بترتيب محتوى يقود الزائر من فهم الخدمة لطلب التواصل، مع ربط لاستقبال طلبات العملاء المحتملين ومراجعة دقيقة للمحتوى والشكل قبل النشر.',
+                   'I built a fast, mobile-responsive commercial website with content ordered to lead the visitor from understanding the service to requesting contact, connected to receive customer leads, with careful review of content and presentation before publishing.'),
+      strengths: bi(['رسالة واضحة وطريق قصير لطلب الخدمة.', 'سريع ومتجاوب مع كل الشاشات.'],
+                    ['A clear message and a short path to requesting the service.', 'Fast and responsive on every screen.']),
+      tags: ['HTML/CSS/JS', 'Lead Requests', 'Netlify'],
+      tech: 'HTML · CSS · JavaScript · Netlify',
+      link: 'https://eco-med-group.netlify.app/#contact'
+    }),
+    proj({
+      id: 'sales-analysis', visual: 'data',
+      visualLabel: bi('مبيعات وربحية · قرارات تسعير', 'Sales & profitability · Pricing decisions'),
+      kicker: bi('تحليل بيانات', 'Data Analysis'),
+      title: bi('تحليل مبيعات وربحية', 'Sales & Profitability Analysis'),
+      desc: bi('تحليل بيانات مبيعات كبيرة لاكتشاف المنتجات والفترات اللي بتخسر، وتحويل النتيجة لتوصيات تسعير عملية.',
+               'Analyzing a large sales dataset to find which products and periods lose money, and turning the result into practical pricing recommendations.'),
+      problem: bi('بيانات مبيعات أكثر من عشرة آلاف سجل، والصورة مش واضحة: إيه اللي بيكسب فعلًا وإيه اللي بيخسر من غير ما يبان في الإجمالي.',
+                  'A sales dataset of more than ten thousand records, with an unclear picture: what actually makes money, and what loses money without showing in the total.'),
+      solution: bi('نظفت البيانات وجهزتها بـ Power Query، وبنيت جداول محورية ورسومًا توضح اتجاهات الربح السلبية حسب المنتج والفترة، وبعدين حولت النتائج لتوصيات تسعير محددة بدل أرقام معزولة.',
+                   'I cleaned and prepared the data with Power Query, built pivot tables and charts showing negative-profit trends by product and period, then turned the findings into specific pricing recommendations instead of isolated numbers.'),
+      strengths: bi(['من بيانات خام لقرار تسعير واضح.', 'تقارير يقدر صاحب الشغل يقرأها بسرعة.'],
+                    ['From raw data to a clear pricing decision.', 'Reports a business owner can read quickly.']),
+      tags: ['Excel', 'Power Query', 'Pivot Tables', 'Data Visualization'],
+      tech: 'Advanced Excel · Power Query · Pivot Tables'
+    })
+  ];
+
+  /* ================= State & storage ================= */
+  var LS_PROJECTS = 'portfolio-projects-v1';
+  var LS_LANG = 'portfolio-lang';
+  var LS_THEME = 'portfolio-theme';
+  var params = new URLSearchParams(window.location.search);
+  var lang = params.get('lang');
+  if (lang !== 'ar' && lang !== 'en') {
+    try { lang = localStorage.getItem(LS_LANG); } catch (e) { lang = null; }
+  }
+  if (lang !== 'ar' && lang !== 'en') lang = 'ar';
+  var isAdmin = params.get('admin') === '1';
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function t() { return UI[lang]; }
+  function pick(field) {
+    if (!field) return '';
+    if (typeof field === 'string') return field;
+    return field[lang] || field.ar || field.en || '';
+  }
+  function pickList(field) {
+    var v = pick(field);
+    if (Array.isArray(v)) return v;
+    return v ? String(v).split('\n').filter(Boolean) : [];
+  }
+  function uid() { return 'p-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8); }
+  function safeUrl(u) {
+    if (!u) return '';
+    try {
+      var parsed = new URL(String(u).trim(), window.location.href);
+      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.href;
+    } catch (e) { /* invalid */ }
+    return '';
+  }
+  function normalizeProject(p) {
+    if (!p || typeof p !== 'object') return null;
+    function field(v) {
+      if (v && typeof v === 'object' && !Array.isArray(v)) return bi(String(v.ar || ''), String(v.en || ''));
+      return bi(String(v || ''), '');
+    }
+    function listField(v) {
+      if (v && typeof v === 'object' && !Array.isArray(v)) {
+        return bi(Array.isArray(v.ar) ? v.ar.map(String) : String(v.ar || '').split('\n').filter(Boolean),
+                  Array.isArray(v.en) ? v.en.map(String) : String(v.en || '').split('\n').filter(Boolean));
+      }
+      return bi(Array.isArray(v) ? v.map(String) : [], []);
+    }
+    function media(m) {
+      if (!m || typeof m !== 'object') return null;
+      var out = { id: String(m.id || uid()), kind: m.kind === 'upload' ? 'upload' : 'url', url: safeUrl(m.url || ''), mediaId: String(m.mediaId || ''), name: String(m.name || ''), type: String(m.type || ''), caption: field(m.caption) };
+      if (m.mediaData) out.mediaData = String(m.mediaData);
+      if (out.kind === 'url' && !out.url) return null;
+      if (out.kind === 'upload' && !out.mediaId && !out.mediaData) return null;
+      return out;
+    }
+    var title = field(p.title);
+    if (!title.ar && !title.en) return null;
+    return proj({
+      id: String(p.id || uid()), featured: !!p.featured,
+      visual: String(p.visual || 'generic'),
+      visualLabel: field(p.visualLabel), kicker: field(p.kicker), title: title,
+      desc: field(p.desc), problem: field(p.problem), solution: field(p.solution),
+      strengths: listField(p.strengths),
+      tags: Array.isArray(p.tags) ? p.tags.map(String).filter(Boolean) : String(p.tags || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+      tech: String(p.tech || ''), link: safeUrl(p.link || ''),
+      images: (Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : [])).map(media).filter(Boolean),
+      coverImageId: String(p.coverImageId || ''),
+      video: media(p.video)
+    });
+  }
+  function loadProjects() {
+    try {
+      var raw = localStorage.getItem(LS_PROJECTS);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          var list = parsed.map(normalizeProject).filter(Boolean);
+          if (list.length) return list;
+        }
+      }
+    } catch (e) { /* fall through to defaults */ }
+    return clone(DEFAULT_PROJECTS);
+  }
+  var projects = loadProjects();
+  function saveProjects() {
+    try { localStorage.setItem(LS_PROJECTS, JSON.stringify(projects)); } catch (e) { /* storage full/private */ }
+  }
+
+  /* IndexedDB for uploaded image/video blobs */
+  var idbPromise = null;
+  function idb() {
+    if (!('indexedDB' in window)) return Promise.reject(new Error('IndexedDB unavailable'));
+    if (!idbPromise) {
+      idbPromise = new Promise(function (resolve, reject) {
+        var req = indexedDB.open('portfolio-owner-media', 1);
+        req.onupgradeneeded = function () { req.result.createObjectStore('media'); };
+        req.onsuccess = function () { resolve(req.result); };
+        req.onerror = function () { reject(req.error); };
+      });
+    }
+    return idbPromise;
+  }
+  function idbPut(key, blob) {
+    return idb().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction('media', 'readwrite');
+        tx.objectStore('media').put(blob, key);
+        tx.oncomplete = resolve; tx.onerror = function () { reject(tx.error); };
+      });
+    });
+  }
+  function idbGet(key) {
+    return idb().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var req = db.transaction('media', 'readonly').objectStore('media').get(key);
+        req.onsuccess = function () { resolve(req.result || null); };
+        req.onerror = function () { reject(req.error); };
+      });
+    }).catch(function () { return null; });
+  }
+  function idbDelete(key) {
+    return idb().then(function (db) {
+      return new Promise(function (resolve) {
+        var tx = db.transaction('media', 'readwrite');
+        tx.objectStore('media').delete(key);
+        tx.oncomplete = resolve; tx.onerror = resolve;
+      });
+    }).catch(function () { /* ignore */ });
+  }
+  var objectUrls = {};
+  function mediaObjectUrl(mediaId) {
+    if (!mediaId) return Promise.resolve('');
+    if (objectUrls[mediaId]) return Promise.resolve(objectUrls[mediaId]);
+    return idbGet(mediaId).then(function (blob) {
+      if (!blob) return '';
+      objectUrls[mediaId] = URL.createObjectURL(blob);
+      return objectUrls[mediaId];
+    });
+  }
+  function blobToDataUrl(blob) {
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { resolve(r.result); };
+      r.onerror = reject; r.readAsDataURL(blob);
+    });
+  }
+  function dataUrlToBlob(dataUrl) {
+    var parts = String(dataUrl).split(',');
+    var mime = (parts[0].match(/:(.*?);/) || [])[1] || 'application/octet-stream';
+    var bin = atob(parts[1] || '');
+    var arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  }
+
+  /* ================= DOM helpers ================= */
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function byId(id) { return document.getElementById(id); }
+  function clear(node) { while (node && node.firstChild) node.removeChild(node.firstChild); }
+
+  function videoEmbedUrl(url) {
+    var u = safeUrl(url); if (!u) return '';
+    var parsed; try { parsed = new URL(u); } catch (e) { return ''; }
+    var host = parsed.hostname.replace(/^www\./, '');
+    var id = '';
+    if (host === 'youtube.com' || host === 'm.youtube.com') {
+      if (parsed.pathname === '/watch') id = parsed.searchParams.get('v') || '';
+      else if (parsed.pathname.indexOf('/shorts/') === 0) id = parsed.pathname.split('/')[2] || '';
+      else if (parsed.pathname.indexOf('/embed/') === 0) id = parsed.pathname.split('/')[2] || '';
+      if (/^[\w-]{6,}$/.test(id)) return 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0';
+    }
+    if (host === 'youtu.be') {
+      id = parsed.pathname.slice(1).split('/')[0];
+      if (/^[\w-]{6,}$/.test(id)) return 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0';
+    }
+    if (host === 'vimeo.com' || host === 'player.vimeo.com') {
+      var m = parsed.pathname.match(/(\d{5,})/);
+      if (m) return 'https://player.vimeo.com/video/' + m[1];
+    }
+    return '';
+  }
+  function isDirectVideo(url) { return /\.(mp4|webm)(\?|#|$)/i.test(String(url || '')); }
+
+  function orderedImages(project) {
+    var images = (project.images || []).slice();
+    var coverIdx = images.findIndex(function (img) { return img.id === project.coverImageId; });
+    if (coverIdx > 0) images.unshift(images.splice(coverIdx, 1)[0]);
+    return images;
+  }
+  function imageSource(image, cb) {
+    if (!image) return cb('');
+    if (image.kind === 'upload') {
+      if (image.mediaData) return cb(image.mediaData);
+      return mediaObjectUrl(image.mediaId).then(cb);
+    }
+    cb(safeUrl(image.url));
+  }
+
+  /* Lightbox state */
+  var lightboxState = { images: [], index: 0, title: '' };
+  function showLightboxImage(index) {
+    var total = lightboxState.images.length;
+    if (!total) return;
+    lightboxState.index = (index + total) % total;
+    var image = lightboxState.images[lightboxState.index];
+    var img = byId('lightboxImage');
+    img.alt = pick(image.caption) || lightboxState.title;
+    imageSource(image, function (src) { if (src) img.src = src; });
+    byId('lightboxCaption').textContent = pick(image.caption) || lightboxState.title;
+    byId('lightboxCounter').dir = lang === 'ar' ? 'rtl' : 'ltr';
+    byId('lightboxCounter').textContent = (lightboxState.index + 1) + ' ' + t().galleryOf + ' ' + total;
+    byId('lightboxPrev').hidden = total < 2;
+    byId('lightboxNext').hidden = total < 2;
+  }
+  function openLightbox(images, index, title) {
+    lightboxState = { images: images, index: index, title: title || '' };
+    byId('lightbox').hidden = false;
+    document.body.classList.add('lightbox-open');
+    byId('lightboxClose').setAttribute('aria-label', t().closeImage);
+    byId('lightboxPrev').setAttribute('aria-label', t().galleryPrev);
+    byId('lightboxNext').setAttribute('aria-label', t().galleryNext);
+    showLightboxImage(index);
+    byId('lightboxClose').focus();
+  }
+  function closeLightbox() {
+    byId('lightbox').hidden = true;
+    document.body.classList.remove('lightbox-open');
+  }
+
+  function buildVideoSlide(project) {
+    var slide = el('div', 'gallery-slide gallery-slide-video');
+    var v = project.video;
+    var embed = v.kind === 'url' ? videoEmbedUrl(v.url) : '';
+    if (embed) {
+      var frame = el('iframe', 'project-video-embed');
+      frame.src = embed; frame.loading = 'lazy'; frame.title = pick(project.title) || t().watchVideo;
+      frame.setAttribute('allow', 'accelerometer; encrypted-media; picture-in-picture; fullscreen');
+      frame.setAttribute('allowfullscreen', ''); frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      slide.appendChild(frame);
+      return slide;
+    }
+    if (v.kind === 'upload' || isDirectVideo(v.url)) {
+      var video = el('video', 'project-video');
+      video.controls = true; video.preload = 'metadata'; video.playsInline = true;
+      var cover = orderedImages(project)[0];
+      if (cover) imageSource(cover, function (src) { if (src) video.poster = src; });
+      if (v.kind === 'upload') mediaObjectUrl(v.mediaId).then(function (src) { if (src) video.src = src; });
+      else video.src = safeUrl(v.url);
+      slide.appendChild(video);
+      return slide;
+    }
+    var linkWrap = el('div', 'gallery-video-link');
+    var link = el('a', 'project-link', '▶ ' + t().watchVideo);
+    link.href = safeUrl(v.url); link.target = '_blank'; link.rel = 'noopener';
+    linkWrap.appendChild(link); slide.appendChild(linkWrap);
+    return slide;
+  }
+
+  function buildMedia(project) {
+    var images = orderedImages(project);
+    var hasVideo = !!project.video;
+    if (!hasVideo && !images.length) return null;
+
+    // Single image and no video: keep the simple elegant cover, click to enlarge.
+    if (!hasVideo && images.length === 1) {
+      var singleWrap = el('div', 'project-media');
+      var singleBtn = el('button', 'gallery-single');
+      singleBtn.type = 'button';
+      singleBtn.setAttribute('aria-label', t().enlargeImage + ': ' + pick(project.title));
+      var singleImg = el('img', 'project-image');
+      singleImg.alt = pick(images[0].caption) || pick(project.title); singleImg.loading = 'lazy';
+      imageSource(images[0], function (src) { if (src) singleImg.src = src; });
+      singleBtn.appendChild(singleImg);
+      singleBtn.addEventListener('click', function () { openLightbox(images, 0, pick(project.title)); });
+      singleWrap.appendChild(singleBtn);
+      if (pick(images[0].caption)) singleWrap.appendChild(el('p', 'gallery-caption', pick(images[0].caption)));
+      return singleWrap;
+    }
+
+    var slides = [];
+    if (hasVideo) slides.push({ type: 'video' });
+    images.forEach(function (image, i) { slides.push({ type: 'image', image: image, imageIndex: i }); });
+
+    var wrap = el('div', 'project-media project-gallery');
+    wrap.tabIndex = 0;
+    wrap.setAttribute('role', 'region');
+    wrap.setAttribute('aria-roledescription', 'carousel');
+    wrap.setAttribute('aria-label', pick(project.title));
+    var viewport = el('div', 'gallery-viewport');
+    var track = el('div', 'gallery-track');
+    viewport.appendChild(track);
+    wrap.appendChild(viewport);
+
+    slides.forEach(function (slide) {
+      if (slide.type === 'video') { track.appendChild(buildVideoSlide(project)); return; }
+      var slideEl = el('div', 'gallery-slide');
+      var btn = el('button', 'gallery-image-btn');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', t().enlargeImage + ': ' + (pick(slide.image.caption) || pick(project.title)));
+      var img = el('img', 'project-image');
+      img.alt = pick(slide.image.caption) || pick(project.title); img.loading = 'lazy'; img.draggable = false;
+      imageSource(slide.image, function (src) { if (src) img.src = src; });
+      btn.appendChild(img);
+      (function (imageIndex) {
+        btn.addEventListener('click', function () { openLightbox(images, imageIndex, pick(project.title)); });
+      })(slide.imageIndex);
+      slideEl.appendChild(btn);
+      track.appendChild(slideEl);
+    });
+
+    var caption = el('p', 'gallery-caption');
+    var controls = el('div', 'gallery-controls');
+    var prev = el('button', 'gallery-arrow', lang === 'ar' ? '›' : '‹');
+    prev.type = 'button'; prev.setAttribute('aria-label', t().galleryPrev);
+    var next = el('button', 'gallery-arrow', lang === 'ar' ? '‹' : '›');
+    next.type = 'button'; next.setAttribute('aria-label', t().galleryNext);
+    var dots = el('div', 'gallery-dots');
+    var counter = el('span', 'gallery-counter'); counter.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    var thumbs = el('div', 'gallery-thumbs');
+
+    var index = 0;
+    function goTo(nextIndex) {
+      index = (nextIndex + slides.length) % slides.length;
+      track.style.transform = 'translateX(' + (-index * 100) + '%)';
+      Array.prototype.forEach.call(dots.children, function (dot, i) {
+        dot.classList.toggle('active', i === index);
+        dot.setAttribute('aria-current', i === index ? 'true' : 'false');
+      });
+      Array.prototype.forEach.call(thumbs.children, function (thumb, i) {
+        thumb.classList.toggle('active', i === index);
+      });
+      counter.textContent = (index + 1) + ' ' + t().galleryOf + ' ' + slides.length;
+      var current = slides[index];
+      caption.textContent = current.type === 'image' ? (pick(current.image.caption) || '') : '';
+      caption.hidden = !caption.textContent;
+    }
+    slides.forEach(function (slide, i) {
+      var dot = el('button', 'gallery-dot');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', (i + 1) + ' ' + t().galleryOf + ' ' + slides.length);
+      dot.addEventListener('click', function () { goTo(i); });
+      dots.appendChild(dot);
+
+      var thumb = el('button', 'gallery-thumb');
+      thumb.type = 'button';
+      thumb.setAttribute('aria-label', (i + 1) + ' ' + t().galleryOf + ' ' + slides.length);
+      if (slide.type === 'video') {
+        thumb.appendChild(el('span', 'gallery-thumb-video', '▶'));
+      } else {
+        var tImg = el('img'); tImg.alt = ''; tImg.loading = 'lazy'; tImg.draggable = false;
+        imageSource(slide.image, function (src) { if (src) tImg.src = src; });
+        thumb.appendChild(tImg);
+      }
+      thumb.addEventListener('click', function () { goTo(i); });
+      thumbs.appendChild(thumb);
+    });
+    prev.addEventListener('click', function () { goTo(index - 1); });
+    next.addEventListener('click', function () { goTo(index + 1); });
+    controls.appendChild(prev); controls.appendChild(dots); controls.appendChild(counter); controls.appendChild(next);
+    wrap.appendChild(caption);
+    if (slides.length > 1) { wrap.appendChild(controls); wrap.appendChild(thumbs); }
+
+    var startX = null, startY = null;
+    viewport.addEventListener('pointerdown', function (ev) { startX = ev.clientX; startY = ev.clientY; });
+    viewport.addEventListener('pointerup', function (ev) {
+      if (startX === null) return;
+      var dx = ev.clientX - startX, dy = ev.clientY - startY;
+      startX = null; startY = null;
+      if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy)) return;
+      // Physical swipe: dragging left reveals the next slide in LTR mechanics;
+      // in Arabic RTL the natural gesture is mirrored.
+      var forward = lang === 'ar' ? dx > 0 : dx < 0;
+      goTo(index + (forward ? 1 : -1));
+    });
+    wrap.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); goTo(index + (lang === 'ar' ? 1 : -1)); }
+      else if (ev.key === 'ArrowRight') { ev.preventDefault(); goTo(index + (lang === 'ar' ? -1 : 1)); }
+      else if (ev.key === 'Home') { ev.preventDefault(); goTo(0); }
+      else if (ev.key === 'End') { ev.preventDefault(); goTo(slides.length - 1); }
+    });
+    goTo(0);
+    wrap._galleryGoTo = goTo;
+    wrap._galleryIndex = function () { return index; };
+    return wrap;
+  }
+
+  function buildMock(project) {
+    var visual = el('div', 'project-visual visual-' + (project.visual || 'generic'));
+    visual.setAttribute('aria-hidden', 'true');
+    var kind = project.visual || 'generic';
+    function bars(parent, widths) { widths.forEach(function (w) { parent.appendChild(el('i', 'w' + w)); }); }
+    function row(parent, n) { var r = el('div', 'mock-row'); for (var i = 0; i < n; i++) r.appendChild(el('b')); parent.appendChild(r); }
+    if (kind === 'life' || kind === 'telecom') {
+      var phone = el('div', 'mock-phone'); phone.appendChild(el('div', 'mock-notch'));
+      bars(phone, [70, 45]); row(phone, kind === 'telecom' ? 3 : 2); bars(phone, [85, 60]);
+      visual.appendChild(phone);
+    } else if (kind === 'bot') {
+      var chat = el('div', 'mock-chat');
+      chat.appendChild(el('div', 'bubble bubble-in w70'));
+      chat.appendChild(el('div', 'bubble bubble-out w55'));
+      chat.appendChild(el('div', 'bubble bubble-in w80'));
+      row(chat, 3); visual.appendChild(chat);
+    } else if (kind === 'data') {
+      var chart = el('div', 'mock-chart');
+      [38, 62, 48, 82, 70].forEach(function (h) { var s = el('span'); s.style.height = h + '%'; chart.appendChild(s); });
+      visual.appendChild(chart);
+    } else {
+      var win = el('div', 'mock-window');
+      var bar = el('div', 'mock-bar'); bar.appendChild(el('span')); bar.appendChild(el('span')); bar.appendChild(el('span'));
+      win.appendChild(bar);
+      var body = el('div', 'mock-body');
+      if (kind !== 'eco') body.appendChild(el('div', 'mock-side'));
+      var main = el('div', 'mock-main'); bars(main, [70, 45]); row(main, 3); bars(main, [85, 60]);
+      body.appendChild(main); win.appendChild(body); visual.appendChild(win);
+    }
+    var label = pick(project.visualLabel);
+    if (label) visual.appendChild(el('span', 'visual-label', label));
+    return visual;
+  }
+
+  /* ================= Rendering ================= */
+  var NAV = [
+    ['home', '⌂'], ['about', '◉'], ['services', '▣'], ['projects', '▦'],
+    ['experience', '↗'], ['process', '☑'], ['contact', '➤']
+  ];
+  var currentPage = 'home';
+  var typeTimer = null;
+
+  function renderProjects() {
+    var grid = byId('projectsGrid'); clear(grid);
+    projects.forEach(function (project) {
+      var card = el('article', 'project-card' + (project.featured ? ' featured' : ''));
+      var media = buildMedia(project);
+      card.appendChild(media || buildMock(project));
+      var info = el('div', 'project-info');
+      if (pick(project.kicker)) info.appendChild(el('p', 'project-kicker', pick(project.kicker)));
+      var title = el('h3', 'project-title', pick(project.title));
+      if (/^[\x00-\x7F\s·&.-]+$/.test(pick(project.title))) { title.dir = 'ltr'; title.lang = 'en'; }
+      info.appendChild(title);
+      if (pick(project.desc)) info.appendChild(el('p', 'project-desc', pick(project.desc)));
+      if (project.tags && project.tags.length) {
+        var tags = el('div', 'project-tags');
+        project.tags.forEach(function (tag) { tags.appendChild(el('span', 'project-tag', tag)); });
+        info.appendChild(tags);
+      }
+      var hasDetails = pick(project.problem) || pick(project.solution) || pickList(project.strengths).length || project.tech || project.link;
+      if (hasDetails) {
+        var details = el('details', 'project-details');
+        details.appendChild(el('summary', '', t().details));
+        if (pick(project.problem)) { details.appendChild(el('h4', '', t().problem)); details.appendChild(el('p', '', pick(project.problem))); }
+        if (pick(project.solution)) { details.appendChild(el('h4', '', t().solution)); details.appendChild(el('p', '', pick(project.solution))); }
+        var strengths = pickList(project.strengths);
+        if (strengths.length) {
+          details.appendChild(el('h4', '', t().strengths));
+          var ul = el('ul');
+          strengths.forEach(function (s) { ul.appendChild(el('li', '', s)); });
+          details.appendChild(ul);
+        }
+        if (project.tech) {
+          var tech = el('p', 'project-tech', t().techLabel + ': ');
+          var techVal = el('span', '', project.tech); techVal.dir = 'ltr'; techVal.lang = 'en';
+          tech.appendChild(techVal); details.appendChild(tech);
+        }
+        if (project.link && safeUrl(project.link)) {
+          var link = el('a', 'project-link', t().visit + (lang === 'ar' ? ' ←' : ' →'));
+          link.href = safeUrl(project.link); link.target = '_blank'; link.rel = 'noopener';
+          details.appendChild(link);
+        }
+        info.appendChild(details);
+      }
+      card.appendChild(info);
+      grid.appendChild(card);
+    });
+  }
+
+  function renderAll() {
+    var u = t();
+    document.documentElement.lang = lang;
+    document.documentElement.dir = u.dir;
+    document.title = u.title;
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute('content', u.meta);
+    byId('sidebar').setAttribute('aria-label', lang === 'ar' ? 'التنقل الرئيسي' : 'Main navigation');
+    byId('sidebarRole').textContent = u.sidebarRole;
+    byId('sidebarRole').style.whiteSpace = 'pre-line';
+
+    var nav = byId('navMenu'); clear(nav);
+    NAV.forEach(function (item) {
+      var li = el('li');
+      var a = el('a', item[0] === currentPage ? 'active' : '');
+      a.href = '#' + item[0]; a.setAttribute('data-page', item[0]);
+      var icon = el('i', '', item[1]); icon.setAttribute('aria-hidden', 'true');
+      a.appendChild(icon); a.appendChild(document.createTextNode(' ' + u.nav[item[0]]));
+      a.addEventListener('click', function (ev) { ev.preventDefault(); showPage(item[0], true); });
+      li.appendChild(a); nav.appendChild(li);
+    });
+
+    document.querySelectorAll('[data-lang-toggle]').forEach(function (btn) {
+      btn.textContent = '🌐 ' + u.langToggle;
+      btn.setAttribute('aria-label', u.langLabel);
+    });
+    document.querySelectorAll('[data-owner-open]').forEach(function (btn) { btn.textContent = '✎ ' + u.ownerEntry; });
+    document.body.classList.toggle('admin-mode', isAdmin);
+    document.body.classList.toggle('viewer-mode', !isAdmin);
+    byId('adminBanner').hidden = !isAdmin;
+    byId('adminBadge').textContent = '● ' + u.adminBadge;
+    byId('previewAsClient').textContent = u.previewAsClient;
+    byId('ownerPreviewClient').textContent = u.previewAsClient;
+    syncThemeButtons();
+
+    byId('heroGreeting').textContent = u.greeting;
+    byId('heroRole').textContent = u.heroRole;
+    byId('heroTagline').textContent = u.heroTagline;
+    byId('typedRole').textContent = u.roles[0];
+
+    var actions = byId('heroActions'); clear(actions);
+    function action(href, cls, icon, label, page) {
+      var a = el('a', 'btn-action ' + cls);
+      a.href = href;
+      if (href.indexOf('http') === 0) { a.target = '_blank'; a.rel = 'noopener'; }
+      var i = el('i', '', icon); i.setAttribute('aria-hidden', 'true');
+      a.appendChild(i); a.appendChild(document.createTextNode(' ' + label));
+      if (page) a.addEventListener('click', function (ev) { ev.preventDefault(); showPage(page, true); });
+      actions.appendChild(a);
+    }
+    action('https://wa.me/201146880558', 'btn-wa', '✆', u.whatsapp);
+    action('tel:01500029764', 'btn-call', '☎', u.call);
+    action('#projects', 'btn-projects', '▦', u.viewProjects, 'projects');
+
+    var points = byId('heroPoints'); clear(points);
+    u.heroPoints.forEach(function (p) {
+      var d = el('div'); d.appendChild(el('strong', '', p[0])); d.appendChild(el('span', '', p[1]));
+      points.appendChild(d);
+    });
+
+    byId('about-title').textContent = u.aboutTitle;
+    var about = byId('aboutText'); clear(about);
+    u.about.forEach(function (p) { about.appendChild(el('p', '', p)); });
+    byId('skillsTitle').textContent = u.skillsTitle;
+    var skills = byId('skillsList'); clear(skills);
+    u.skills.forEach(function (s) { skills.appendChild(el('span', 'skill-pill', s)); });
+
+    byId('services-title').textContent = u.servicesTitle;
+    byId('servicesIntro').textContent = u.servicesIntro;
+    var sg = byId('servicesGrid'); clear(sg);
+    u.services.forEach(function (s) {
+      var card = el('article', 'service-card');
+      var iconWrap = el('div', 'service-icon'); var icon = el('i', '', s.icon); icon.setAttribute('aria-hidden', 'true');
+      iconWrap.appendChild(icon); card.appendChild(iconWrap);
+      card.appendChild(el('h3', '', s.title));
+      card.appendChild(el('p', '', s.text));
+      var ul = el('ul');
+      s.items.forEach(function (item) { ul.appendChild(el('li', '', item)); });
+      card.appendChild(ul); sg.appendChild(card);
+    });
+
+    byId('projects-title').textContent = u.projectsTitle;
+    byId('projectsIntro').textContent = u.projectsIntro;
+    renderProjects();
+
+    byId('experience-title').textContent = u.experienceTitle;
+    byId('experienceIntro').textContent = u.experienceIntro;
+    var exp = byId('experienceList'); clear(exp);
+    u.experience.forEach(function (job) {
+      var item = el('article', 'timeline-item');
+      item.appendChild(el('span', 'timeline-date', job.date));
+      item.appendChild(el('h3', 'timeline-title', job.title));
+      item.appendChild(el('p', 'timeline-desc', job.text));
+      exp.appendChild(item);
+    });
+    var edu = byId('educationCard'); clear(edu);
+    edu.appendChild(el('h3', '', u.educationTitle));
+    edu.appendChild(el('p', '', u.education));
+
+    byId('process-title').textContent = u.processTitle;
+    byId('processIntro').textContent = u.processIntro;
+    var pg = byId('processGrid'); clear(pg);
+    u.process.forEach(function (step, idx) {
+      var card = el('li', 'process-card');
+      card.appendChild(el('span', 'process-num', String(idx + 1)));
+      card.appendChild(el('h3', '', step[0]));
+      card.appendChild(el('p', '', step[1]));
+      pg.appendChild(card);
+    });
+
+    byId('contact-title').textContent = u.contactTitle;
+    byId('contactIntro').textContent = u.contactIntro;
+    var cg = byId('contactGrid'); clear(cg);
+    var contacts = [
+      { href: 'https://wa.me/201146880558', icon: '✆', cls: 'whatsapp', label: u.contact.whatsapp, value: '0114 688 0558', ltr: true },
+      { href: 'tel:01500029764', icon: '☎', cls: 'phone', label: u.contact.call, value: '0150 002 9764', ltr: true },
+      { href: 'mailto:raghebmostafa99@gmail.com', icon: '✉', cls: 'email', label: u.contact.email, value: 'raghebmostafa99@gmail.com', ltr: true },
+      { href: 'https://www.linkedin.com/in/ragheb-mostafa-', icon: 'in', cls: 'linkedin', label: 'LinkedIn', value: 'Ragheb Mostafa', ltr: true },
+      { href: '', icon: '⚲', cls: 'location', label: u.contact.location, value: u.contact.locationValue, ltr: false }
+    ];
+    contacts.forEach(function (c) {
+      var card = c.href ? el('a', 'contact-card') : el('div', 'contact-card');
+      if (c.href) { card.href = c.href; if (c.href.indexOf('http') === 0) { card.target = '_blank'; card.rel = 'noopener'; } }
+      var iconWrap = el('div', 'contact-icon ' + c.cls);
+      var icon = el('i', '', c.icon); icon.setAttribute('aria-hidden', 'true');
+      iconWrap.appendChild(icon); card.appendChild(iconWrap);
+      var body = el('div');
+      body.appendChild(el('div', 'contact-label', c.label));
+      var value = el('div', 'contact-value', c.value);
+      if (c.ltr) value.dir = 'ltr';
+      body.appendChild(value); card.appendChild(body);
+      cg.appendChild(card);
+    });
+    byId('footerText').textContent = u.footer;
+    renderOwnerTexts();
+    restartTyping();
+  }
+
+  function restartTyping() {
+    if (typeTimer) { clearTimeout(typeTimer); typeTimer = null; }
+    var roleEl = byId('typedRole');
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var roles = t().roles;
+    roleEl.textContent = roles[0];
+    if (reduced) return;
+    var roleIndex = 0, charIndex = roles[0].length, isDeleting = true;
+    function tick() {
+      var current = roles[roleIndex];
+      if (isDeleting) {
+        roleEl.textContent = current.substring(0, charIndex--);
+        if (charIndex < 0) { isDeleting = false; roleIndex = (roleIndex + 1) % roles.length; typeTimer = setTimeout(tick, 350); return; }
+      } else {
+        roleEl.textContent = current.substring(0, charIndex++);
+        if (charIndex > current.length) { isDeleting = true; typeTimer = setTimeout(tick, 1900); return; }
+      }
+      typeTimer = setTimeout(tick, isDeleting ? 35 : 75);
+    }
+    typeTimer = setTimeout(tick, 2600);
+  }
+
+  /* Navigation */
+  var sidebar = byId('sidebar');
+  var mobileToggle = byId('mobileToggle');
+  function closeSidebar() {
+    sidebar.classList.remove('active');
+    mobileToggle.setAttribute('aria-expanded', 'false');
+    mobileToggle.setAttribute('aria-label', t().menuOpen);
+    mobileToggle.querySelector('i').textContent = '☰';
+  }
+  function showPage(pageId, updateHash) {
+    var target = byId(pageId);
+    if (!target || !target.classList.contains('page-section')) return false;
+    currentPage = pageId;
+    document.querySelectorAll('.page-section').forEach(function (sec) { sec.classList.toggle('active', sec === target); });
+    document.querySelectorAll('.nav-menu a[data-page]').forEach(function (link) {
+      link.classList.toggle('active', link.getAttribute('data-page') === pageId);
+    });
+    closeSidebar();
+    window.scrollTo(0, 0);
+    if (updateHash && window.history && window.history.replaceState) {
+      var qs = window.location.search || '';
+      window.history.replaceState(null, '', qs + '#' + pageId);
+    }
+    return true;
+  }
+  mobileToggle.addEventListener('click', function () {
+    var open = sidebar.classList.toggle('active');
+    mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    mobileToggle.setAttribute('aria-label', open ? t().menuClose : t().menuOpen);
+    mobileToggle.querySelector('i').textContent = open ? '✕' : '☰';
+  });
+
+  /* Theme + language */
+  function currentTheme() { return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+  function syncThemeButtons() {
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+      btn.textContent = currentTheme() === 'light' ? t().themeToDark : t().themeToLight;
+      btn.setAttribute('aria-label', t().themeLabel);
+    });
+  }
+  document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = currentTheme() === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem(LS_THEME, next); } catch (e) { /* private mode */ }
+      syncThemeButtons();
+    });
+  });
+  document.querySelectorAll('[data-lang-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      try { localStorage.setItem(LS_LANG, lang); } catch (e) { /* private mode */ }
+      renderAll();
+      showPage(currentPage, false);
+      closeSidebar();
+    });
+  });
+
+  /* ================= Owner mode (local draft) ================= */
+  var overlay = byId('ownerOverlay');
+  var ownerForm = byId('ownerForm');
+  var editingId = null;
+  var formMedia = { video: null }; // current video while editing
+  var formImages = []; // gallery images while editing
+  var formCoverId = '';
+  var pendingImageFiles = {}; // temp image id -> File, saved to IndexedDB on submit
+  var pendingDeleteMediaIds = []; // uploaded media removed during this edit, deleted on save
+
+  function ownerStatus(msg) { byId('ownerStatus').textContent = msg || ''; }
+
+  function renderOwnerTexts() {
+    var o = t().owner;
+    byId('ownerTitle').textContent = o.title;
+    byId('ownerNotice').textContent = o.notice;
+    byId('ownerAdd').textContent = o.add;
+    byId('ownerExport').textContent = o.exportBtn;
+    byId('ownerImportLabel').textContent = o.importBtn;
+    byId('ownerReset').textContent = o.reset;
+    byId('ownerListTitle').textContent = o.listTitle;
+    byId('ownerSave').textContent = o.save;
+    byId('ownerCancel').textContent = o.cancel;
+    byId('galleryHelp').textContent = o.labels.galleryHelp;
+    byId('addGalleryUrl').textContent = o.labels.addGalleryUrl;
+    byId('galleryEmpty').textContent = o.labels.galleryEmpty;
+    byId('clearVideo').textContent = o.labels.clearVideo;
+    document.querySelectorAll('[data-label]').forEach(function (node) {
+      var key = node.getAttribute('data-label');
+      if (o.labels[key]) node.textContent = o.labels[key];
+    });
+    byId('ownerFormTitle').textContent = editingId ? o.editTitle : o.newTitle;
+    renderOwnerList();
+  }
+
+  function renderOwnerList() {
+    var list = byId('ownerList'); if (!list) return; clear(list);
+    var layout = document.querySelector('.owner-layout');
+    if (layout) layout.classList.toggle('form-hidden', ownerForm.hidden);
+    projects.forEach(function (project, idx) {
+      var row = el('div', 'owner-row' + (project.id === editingId ? ' editing' : ''));
+      row.appendChild(el('span', 'owner-row-title', (idx + 1) + '. ' + (pick(project.title) || project.id)));
+      var actions = el('span', 'owner-row-actions');
+      function btn(label, title, fn, cls) {
+        var b = el('button', 'owner-btn small ' + (cls || ''), label);
+        b.type = 'button'; b.title = title; b.setAttribute('aria-label', title);
+        b.addEventListener('click', fn); actions.appendChild(b);
+      }
+      btn(t().owner.up, t().owner.up, function () { moveProject(idx, -1); });
+      btn(t().owner.down, t().owner.down, function () { moveProject(idx, 1); });
+      btn(t().owner.edit, t().owner.edit, function () { openForm(project); });
+      btn(t().owner.del, t().owner.del, function () { deleteProject(project); }, 'danger-ghost');
+      row.appendChild(actions);
+      list.appendChild(row);
+    });
+  }
+
+  function moveProject(idx, delta) {
+    var next = idx + delta;
+    if (next < 0 || next >= projects.length) return;
+    var tmp = projects[idx]; projects[idx] = projects[next]; projects[next] = tmp;
+    saveProjects(); renderProjects(); renderOwnerList(); ownerStatus(t().owner.saved);
+  }
+
+  function deleteProject(project) {
+    if (!window.confirm(t().owner.confirmDelete)) return;
+    (project.images || []).concat([project.video]).forEach(function (m) {
+      if (m && m.kind === 'upload' && m.mediaId) idbDelete(m.mediaId);
+    });
+    projects = projects.filter(function (p) { return p.id !== project.id; });
+    if (editingId === project.id) { editingId = null; ownerForm.hidden = true; }
+    saveProjects(); renderProjects(); renderOwnerList(); ownerStatus(t().owner.deleted);
+  }
+
+  function setVal(id, v) { byId(id).value = v || ''; }
+  function getVal(id) { return byId(id).value.trim(); }
+  function lines(id) { return getVal(id).split('\n').map(function (s) { return s.trim(); }).filter(Boolean); }
+
+  function previewMedia(kind) {
+    if (kind !== 'video') return;
+    var box = byId('videoPreview');
+    clear(box);
+    var media = formMedia.video;
+    var urlInput = getVal('f-video-url');
+    var embed = media && media.kind === 'url' ? videoEmbedUrl(media.url) : videoEmbedUrl(urlInput);
+    if (embed) {
+      var frame = el('iframe', 'media-preview-frame');
+      frame.src = embed; frame.loading = 'lazy'; frame.title = t().watchVideo;
+      frame.setAttribute('allowfullscreen', '');
+      box.appendChild(frame); return;
+    }
+    var video = el('video', 'media-preview-video');
+    video.controls = true; video.preload = 'metadata'; video.playsInline = true;
+    if (media && media.kind === 'upload') mediaObjectUrl(media.mediaId).then(function (src) { if (src) video.src = src; });
+    else if (urlInput && isDirectVideo(urlInput) && safeUrl(urlInput)) video.src = safeUrl(urlInput);
+    else return;
+    box.appendChild(video);
+  }
+
+  function renderGalleryManager() {
+    var box = byId('galleryManager'); if (!box) return;
+    clear(box);
+    byId('galleryEmpty').hidden = formImages.length > 0;
+    var o = t().owner;
+    formImages.forEach(function (image, idx) {
+      var item = el('div', 'gallery-manager-item' + (image.id === formCoverId ? ' is-cover' : ''));
+      var thumbWrap = el('div', 'gallery-manager-thumb');
+      var img = el('img'); img.alt = pick(image.caption) || '';
+      if (pendingImageFiles[image.id]) img.src = URL.createObjectURL(pendingImageFiles[image.id]);
+      else imageSource(image, function (src) { if (src) img.src = src; });
+      thumbWrap.appendChild(img);
+      if (image.id === formCoverId) thumbWrap.appendChild(el('span', 'cover-badge', '★ ' + o.labels.cover));
+      item.appendChild(thumbWrap);
+
+      var fields = el('div', 'gallery-manager-fields');
+      function captionField(key, label) {
+        var labelEl = el('label');
+        labelEl.appendChild(el('span', '', label));
+        var input = el('input'); input.type = 'text'; input.value = image.caption[key] || '';
+        if (key === 'en') input.dir = 'ltr';
+        input.addEventListener('input', function () { image.caption[key] = input.value; });
+        labelEl.appendChild(input);
+        return labelEl;
+      }
+      fields.appendChild(captionField('ar', o.labels.captionAr));
+      fields.appendChild(captionField('en', o.labels.captionEn));
+      item.appendChild(fields);
+
+      var actions = el('div', 'gallery-manager-actions');
+      function actionBtn(label, title, fn, cls) {
+        var b = el('button', 'owner-btn small ' + (cls || ''), label);
+        b.type = 'button'; b.title = title; b.setAttribute('aria-label', title);
+        b.addEventListener('click', fn); actions.appendChild(b); return b;
+      }
+      actionBtn('↑', o.labels.moveImageUp, function () { moveGalleryImage(idx, -1); });
+      actionBtn('↓', o.labels.moveImageDown, function () { moveGalleryImage(idx, 1); });
+      if (image.id !== formCoverId) {
+        actionBtn('★ ' + o.labels.setCover, o.labels.setCover, function () {
+          formCoverId = image.id; renderGalleryManager();
+        });
+      }
+      actionBtn(o.labels.removeImage, o.labels.removeImage, function () { removeGalleryImage(idx); }, 'danger-ghost');
+      item.appendChild(actions);
+      box.appendChild(item);
+    });
+  }
+  function moveGalleryImage(idx, delta) {
+    var next = idx + delta;
+    if (next < 0 || next >= formImages.length) return;
+    var tmp = formImages[idx]; formImages[idx] = formImages[next]; formImages[next] = tmp;
+    renderGalleryManager();
+  }
+  function removeGalleryImage(idx) {
+    var removed = formImages.splice(idx, 1)[0];
+    if (removed) {
+      delete pendingImageFiles[removed.id];
+      if (removed.kind === 'upload' && removed.mediaId) pendingDeleteMediaIds.push(removed.mediaId);
+      if (formCoverId === removed.id) formCoverId = formImages[0] ? formImages[0].id : '';
+    }
+    renderGalleryManager();
+  }
+  function addGalleryFiles(files) {
+    Array.prototype.forEach.call(files || [], function (file) {
+      if (!/^image\//.test(file.type || '')) return;
+      var image = { id: 'img-' + uid(), kind: 'upload', mediaId: '', name: file.name, type: file.type, caption: bi('', '') };
+      pendingImageFiles[image.id] = file;
+      formImages.push(image);
+      if (!formCoverId) formCoverId = image.id;
+    });
+    renderGalleryManager();
+  }
+  function addGalleryUrl() {
+    var url = getVal('f-gallery-url');
+    if (!url || !safeUrl(url)) { ownerStatus(t().owner.badUrl); return; }
+    var image = { id: 'img-' + uid(), kind: 'url', url: safeUrl(url), caption: bi('', '') };
+    formImages.push(image);
+    if (!formCoverId) formCoverId = image.id;
+    setVal('f-gallery-url', '');
+    renderGalleryManager();
+  }
+  function resolveGalleryImages() {
+    return Promise.all(formImages.map(function (image) {
+      var file = pendingImageFiles[image.id];
+      if (!file) return Promise.resolve(clone(image));
+      var mediaId = image.mediaId || ('media-' + uid());
+      return idbPut(mediaId, file).then(function () {
+        var saved = clone(image);
+        saved.kind = 'upload'; saved.mediaId = mediaId; saved.name = file.name; saved.type = file.type;
+        delete saved.url;
+        return saved;
+      });
+    }));
+  }
+
+  function openForm(project) {
+    editingId = project ? project.id : null;
+    formMedia = { video: project && project.video ? clone(project.video) : null };
+    formImages = project ? clone(project.images || []) : [];
+    formCoverId = project ? (project.coverImageId || (formImages[0] && formImages[0].id) || '') : '';
+    pendingImageFiles = {};
+    pendingDeleteMediaIds = [];
+    setVal('f-id', project ? project.id : '');
+    setVal('f-kicker-ar', project ? project.kicker.ar : '');
+    setVal('f-kicker-en', project ? project.kicker.en : '');
+    setVal('f-title-ar', project ? project.title.ar : '');
+    setVal('f-title-en', project ? project.title.en : '');
+    setVal('f-desc-ar', project ? project.desc.ar : '');
+    setVal('f-desc-en', project ? project.desc.en : '');
+    setVal('f-problem-ar', project ? project.problem.ar : '');
+    setVal('f-problem-en', project ? project.problem.en : '');
+    setVal('f-solution-ar', project ? project.solution.ar : '');
+    setVal('f-solution-en', project ? project.solution.en : '');
+    setVal('f-strengths-ar', project ? (project.strengths.ar || []).join('\n') : '');
+    setVal('f-strengths-en', project ? (project.strengths.en || []).join('\n') : '');
+    setVal('f-tags', project ? project.tags.join(', ') : '');
+    setVal('f-tech', project ? project.tech : '');
+    setVal('f-link', project ? project.link : '');
+    setVal('f-gallery-url', '');
+    setVal('f-video-url', formMedia.video && formMedia.video.kind === 'url' ? formMedia.video.url : '');
+    byId('f-gallery-files').value = '';
+    byId('f-video-file').value = '';
+    byId('f-featured').checked = !!(project && project.featured);
+    ownerForm.hidden = false;
+    byId('ownerFormTitle').textContent = project ? t().owner.editTitle : t().owner.newTitle;
+    renderGalleryManager(); previewMedia('video');
+    renderOwnerList();
+    ownerForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function setAdminMode(enabled, push) {
+    isAdmin = !!enabled;
+    if (!isAdmin) closeOwner();
+    var url = new URL(window.location.href);
+    if (isAdmin) url.searchParams.set('admin', '1');
+    else url.searchParams.delete('admin');
+    if (window.history) {
+      var next = url.pathname + url.search + url.hash;
+      if (push) window.history.pushState(null, '', next);
+      else window.history.replaceState(null, '', next);
+    }
+    renderAll();
+    showPage(currentPage, false);
+  }
+  function previewAsClient() { setAdminMode(false, true); }
+
+  function openOwner() {
+    if (!isAdmin) return;
+    overlay.hidden = false;
+    document.body.classList.add('owner-open');
+    renderOwnerTexts();
+    byId('ownerClose').focus();
+  }
+  function closeOwner() {
+    overlay.hidden = true;
+    document.body.classList.remove('owner-open');
+  }
+  document.querySelectorAll('[data-owner-open]').forEach(function (btn) {
+    btn.addEventListener('click', openOwner);
+  });
+  byId('ownerClose').addEventListener('click', closeOwner);
+  overlay.addEventListener('click', function (ev) { if (ev.target === overlay) closeOwner(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !overlay.hidden) closeOwner(); });
+  byId('ownerAdd').addEventListener('click', function () { openForm(null); });
+  byId('ownerCancel').addEventListener('click', function () { editingId = null; ownerForm.hidden = true; renderOwnerList(); });
+  byId('f-video-url').addEventListener('input', function () { previewMedia('video'); });
+  byId('addGalleryUrl').addEventListener('click', addGalleryUrl);
+  byId('f-gallery-url').addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter') { ev.preventDefault(); addGalleryUrl(); }
+  });
+  byId('f-gallery-files').addEventListener('change', function (ev) {
+    addGalleryFiles(ev.target.files);
+    ev.target.value = '';
+  });
+  byId('previewAsClient').addEventListener('click', previewAsClient);
+  byId('ownerPreviewClient').addEventListener('click', previewAsClient);
+  byId('clearVideo').addEventListener('click', function () {
+    formMedia.video = null; setVal('f-video-url', ''); byId('f-video-file').value = ''; previewMedia('video');
+  });
+  byId('f-video-file').addEventListener('change', function (ev) {
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    var box = byId('videoPreview');
+    clear(box);
+    var v = el('video', 'media-preview-video');
+    v.controls = true; v.preload = 'metadata'; v.src = URL.createObjectURL(file);
+    box.appendChild(v);
+  });
+
+  function resolveMedia(kind) {
+    var fileInput = byId('f-' + kind + '-file');
+    var file = fileInput.files && fileInput.files[0];
+    var url = getVal('f-video-url');
+    if (file) {
+      var mediaId = 'media-' + uid();
+      return idbPut(mediaId, file).then(function () {
+        return { kind: 'upload', mediaId: mediaId, name: file.name, type: file.type };
+      });
+    }
+    if (url) {
+      if (!safeUrl(url)) return Promise.reject(new Error('bad-url'));
+      return Promise.resolve({ kind: 'url', url: safeUrl(url) });
+    }
+    // Keep existing upload if the owner did not clear/replace it.
+    if (formMedia[kind] && formMedia[kind].kind === 'upload') return Promise.resolve(formMedia[kind]);
+    return Promise.resolve(null);
+  }
+
+  ownerForm.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var titleAr = getVal('f-title-ar'), titleEn = getVal('f-title-en');
+    if (!titleAr && !titleEn) { ownerStatus(t().owner.needTitle); return; }
+    var link = getVal('f-link');
+    if (link && !safeUrl(link)) { ownerStatus(t().owner.badUrl); return; }
+    Promise.all([resolveGalleryImages(), resolveMedia('video')]).then(function (media) {
+      var existing = editingId ? projects.filter(function (p) { return p.id === editingId; })[0] : null;
+      var project = proj({
+        id: editingId || uid(),
+        featured: byId('f-featured').checked,
+        visual: existing ? existing.visual : 'generic',
+        visualLabel: existing ? existing.visualLabel : bi(titleAr, titleEn),
+        kicker: bi(getVal('f-kicker-ar'), getVal('f-kicker-en')),
+        title: bi(titleAr, titleEn),
+        desc: bi(getVal('f-desc-ar'), getVal('f-desc-en')),
+        problem: bi(getVal('f-problem-ar'), getVal('f-problem-en')),
+        solution: bi(getVal('f-solution-ar'), getVal('f-solution-en')),
+        strengths: bi(lines('f-strengths-ar'), lines('f-strengths-en')),
+        tags: getVal('f-tags').split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+        tech: getVal('f-tech'), link: link ? safeUrl(link) : '',
+        images: media[0], coverImageId: formCoverId, video: media[1]
+      });
+      if (existing) projects[projects.indexOf(existing)] = project;
+      else projects.push(project);
+      editingId = project.id;
+      formMedia = { video: project.video };
+      formImages = clone(project.images);
+      formCoverId = project.coverImageId;
+      pendingImageFiles = {};
+      pendingDeleteMediaIds.forEach(function (mediaId) { idbDelete(mediaId); });
+      pendingDeleteMediaIds = [];
+      renderGalleryManager();
+      saveProjects(); renderProjects(); renderOwnerList();
+      ownerStatus(t().owner.saved);
+    }).catch(function (err) {
+      ownerStatus(err && err.message === 'bad-url' ? t().owner.badUrl : String(err && err.message || err));
+    });
+  });
+
+  byId('ownerReset').addEventListener('click', function () {
+    if (!window.confirm(t().owner.confirmReset)) return;
+    projects = clone(DEFAULT_PROJECTS);
+    editingId = null; ownerForm.hidden = true;
+    try { localStorage.removeItem(LS_PROJECTS); } catch (e) { /* ignore */ }
+    renderProjects(); renderOwnerList(); ownerStatus(t().owner.resetDone);
+  });
+
+  function exportProjects() {
+    var copies = clone(projects);
+    var jobs = [];
+    copies.forEach(function (p) {
+      (p.images || []).concat([p.video]).forEach(function (m) {
+        if (m && m.kind === 'upload' && m.mediaId) {
+          jobs.push(idbGet(m.mediaId).then(function (blob) {
+            if (blob) return blobToDataUrl(blob).then(function (dataUrl) { m.mediaData = dataUrl; });
+          }));
+        }
+      });
+      // Keep a cover image alias for older importers; images[] is authoritative.
+      p.image = (p.images || []).filter(function (img) { return img.id === p.coverImageId; })[0] || (p.images || [])[0] || null;
+    });
+    Promise.all(jobs).then(function () {
+      var payload = { app: 'ragheb-portfolio', version: 2, exportedAt: new Date().toISOString(), projects: copies };
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      var a = el('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'portfolio-projects.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      ownerStatus(t().owner.exported);
+    });
+  }
+  byId('ownerExport').addEventListener('click', exportProjects);
+
+  byId('ownerImport').addEventListener('change', function (ev) {
+    var file = ev.target.files && ev.target.files[0];
+    ev.target.value = '';
+    if (!file) return;
+    file.text().then(function (text) {
+      var data = JSON.parse(text);
+      var list = Array.isArray(data) ? data : data.projects;
+      if (!Array.isArray(list)) throw new Error('bad-import');
+      var normalized = list.map(normalizeProject).filter(Boolean);
+      if (!normalized.length) throw new Error('bad-import');
+      var jobs = [];
+      normalized.forEach(function (p) {
+        (p.images || []).concat([p.video]).forEach(function (m) {
+          if (m && m.mediaData) {
+            if (!m.mediaId) m.mediaId = 'media-' + uid();
+            m.kind = 'upload';
+            var blob = dataUrlToBlob(m.mediaData);
+            delete m.mediaData;
+            jobs.push(idbPut(m.mediaId, blob));
+          }
+        });
+      });
+      return Promise.all(jobs).then(function () { return normalized; });
+    }).then(function (normalized) {
+      projects = normalized;
+      editingId = null; ownerForm.hidden = true;
+      saveProjects(); renderProjects(); renderOwnerList();
+      ownerStatus(t().owner.imported);
+    }).catch(function () { ownerStatus(t().owner.importError); });
+  });
+
+  /* Lightbox events */
+  byId('lightboxClose').addEventListener('click', closeLightbox);
+  byId('lightboxPrev').addEventListener('click', function () { showLightboxImage(lightboxState.index - 1); });
+  byId('lightboxNext').addEventListener('click', function () { showLightboxImage(lightboxState.index + 1); });
+  byId('lightbox').addEventListener('click', function (ev) { if (ev.target === byId('lightbox')) closeLightbox(); });
+  document.addEventListener('keydown', function (ev) {
+    if (byId('lightbox').hidden) return;
+    if (ev.key === 'Escape') closeLightbox();
+    else if (ev.key === 'ArrowLeft') showLightboxImage(lightboxState.index + (lang === 'ar' ? 1 : -1));
+    else if (ev.key === 'ArrowRight') showLightboxImage(lightboxState.index + (lang === 'ar' ? -1 : 1));
+  });
+  window.addEventListener('popstate', function () {
+    var nowAdmin = new URLSearchParams(window.location.search).get('admin') === '1';
+    if (nowAdmin !== isAdmin) setAdminMode(nowAdmin, false);
+  });
+
+  /* ================= Init ================= */
+  window.addEventListener('hashchange', function () {
+    var page = (window.location.hash || '').replace('#', '');
+    if (page && page !== currentPage) showPage(page, false);
+  });
+  renderAll();
+  var initial = (window.location.hash || '').replace('#', '');
+  if (initial && byId(initial)) showPage(initial, false);
+  else showPage('home', false);
+  if (isAdmin && params.get('open') === '1') openOwner();
+  if (isAdmin && params.get('edit') === '1' && projects.length) { openOwner(); openForm(projects[0]); }
+})();

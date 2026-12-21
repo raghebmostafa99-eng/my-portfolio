@@ -1,282 +1,223 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ragheb Mostafa — Data Analyst, AI Implementation Specialist, and MIS Graduate. Explore my portfolio, projects, and professional experience.">
-    <title>Ragheb Mostafa | Data Analyst &amp; AI Specialist</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="canonical" href="https://my-portfolio-lake-five-42.vercel.app/">
-    <meta name="theme-color" content="#080b14">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://my-portfolio-lake-five-42.vercel.app/">
-    <meta property="og:title" content="Ragheb Mostafa | Data Analyst &amp; AI Specialist">
-    <meta property="og:description" content="Data Analyst and AI Implementation Specialist, MIS graduate. Excel and Power Query analysis, AI-assisted web development and call-center operations experience.">
-    <meta property="og:image" content="https://my-portfolio-lake-five-42.vercel.app/og-image.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Ragheb Mostafa | Data Analyst &amp; AI Specialist">
-    <meta name="twitter:description" content="Data Analyst and AI Implementation Specialist, MIS graduate. Excel and Power Query analysis, AI-assisted web development and call-center operations experience.">
-    <meta name="twitter:image" content="https://my-portfolio-lake-five-42.vercel.app/og-image.jpg">
-
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ragheb Mostafa — مقدم أنظمة وحلول رقمية: أنظمة عيادات وأعمال، بوتات Telegram، تطبيقات، وتقارير ولوحات متابعة.">
+<title>Ragheb Mostafa | مقدم أنظمة وحلول رقمية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://my-portfolio-lake-five-42.vercel.app/">
+<meta name="theme-color" content="#080b14">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://my-portfolio-lake-five-42.vercel.app/">
+<meta property="og:title" content="Ragheb Mostafa | مقدم أنظمة وحلول رقمية">
+<meta property="og:description" content="أنظمة عيادات وأعمال، بوتات Telegram، تطبيقات، وتقارير ولوحات متابعة بمنطق واضح وأمان ودقة.">
+<meta property="og:image" content="https://my-portfolio-lake-five-42.vercel.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Apply saved theme/language before first paint to avoid a flash.
+  (function(){try{
+    var q=new URLSearchParams(window.location.search);
+    var t=q.get('theme'); if(t!=='light'&&t!=='dark') t=localStorage.getItem('portfolio-theme');
+    if(t==='light'||t==='dark') document.documentElement.setAttribute('data-theme',t);
+    var l=q.get('lang'); if(l!=='ar'&&l!=='en') l=localStorage.getItem('portfolio-lang');
+    if(l==='ar'||l==='en'){document.documentElement.setAttribute('lang',l);document.documentElement.setAttribute('dir',l==='ar'?'rtl':'ltr');}
+  }catch(e){}})();
+</script>
 </head>
+<body class="viewer-mode">
+<div class="admin-banner" id="adminBanner" hidden>
+  <span class="admin-badge" id="adminBadge"></span>
+  <button type="button" class="admin-banner-btn" data-owner-open></button>
+  <button type="button" class="admin-banner-btn primary" id="previewAsClient"></button>
+</div>
+<button class="mobile-nav-toggle" id="mobileToggle" type="button" aria-controls="sidebar" aria-expanded="false">
+  <i aria-hidden="true">☰</i>
+</button>
+<div class="mobile-controls" aria-label="Display controls">
+  <button class="control-toggle" type="button" data-lang-toggle></button>
+  <button class="control-toggle" type="button" data-theme-toggle></button>
+</div>
 
-<body>
+<nav class="sidebar" id="sidebar">
+  <div class="profile-img-container"><span class="profile-initials" dir="ltr" lang="en" aria-hidden="true">RM</span>
+    <img src="profile.jpg" alt="Ragheb Mostafa" width="110" height="110">
+  </div>
+  <h2 class="sidebar-name" dir="ltr" lang="en">Ragheb Mostafa</h2>
+  <p class="sidebar-role" id="sidebarRole"></p>
+  <ul class="nav-menu" id="navMenu"></ul>
+  <div class="sidebar-controls">
+    <button class="control-toggle" type="button" data-lang-toggle></button>
+    <button class="control-toggle" type="button" data-theme-toggle></button>
+  </div>
+  <button class="owner-entry" type="button" data-owner-open></button>
+  <div class="sidebar-social">
+    <a href="https://www.linkedin.com/in/ragheb-mostafa-" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i aria-hidden="true">in</i></a>
+    <a href="https://wa.me/201146880558" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><i aria-hidden="true">✆</i></a>
+    <a href="mailto:raghebmostafa99@gmail.com" title="Email" aria-label="Email"><i aria-hidden="true">✉</i></a>
+  </div>
+</nav>
 
-    <button class="mobile-nav-toggle" id="mobileToggle" onclick="toggleSidebar()">
-        <i class="fas fa-bars"></i>
-    </button>
+<main class="main-content">
+  <section id="home" class="page-section active" aria-labelledby="hero-name">
+    <p class="hero-greeting brighten brighten-1" id="heroGreeting"></p>
+    <h1 class="hero-name brighten brighten-2" id="hero-name" dir="ltr" lang="en">Ragheb<br>Mostafa</h1>
+    <p class="hero-role brighten brighten-3" id="heroRole"></p>
+    <p class="hero-tagline brighten brighten-4">
+      <span class="typed-role" id="typedRole"></span><br><br>
+      <span id="heroTagline"></span>
+    </p>
+    <div class="action-buttons brighten brighten-5" id="heroActions"></div>
+    <div class="hero-points brighten brighten-6" id="heroPoints"></div>
+  </section>
 
-    <nav class="sidebar" id="sidebar">
-        <div class="profile-img-container">
-            <img src="profile.jpg" alt="Ragheb Mostafa" width="110" height="110"
-                onerror="this.src='https://via.placeholder.com/150/0a0a2e/00d2ff?text=RM'">
+  <section id="about" class="page-section" aria-labelledby="about-title">
+    <h2 class="section-title" id="about-title"></h2>
+    <div class="about-text" id="aboutText"></div>
+    <h3 class="subsection-title" id="skillsTitle"></h3>
+    <div class="about-skills" id="skillsList"></div>
+  </section>
+
+  <section id="services" class="page-section" aria-labelledby="services-title">
+    <h2 class="section-title" id="services-title"></h2>
+    <p class="section-intro" id="servicesIntro"></p>
+    <div class="services-grid" id="servicesGrid"></div>
+  </section>
+
+  <section id="projects" class="page-section" aria-labelledby="projects-title">
+    <div class="section-head">
+      <h2 class="section-title" id="projects-title"></h2>
+      <button class="owner-entry owner-entry-inline" type="button" data-owner-open></button>
+    </div>
+    <p class="section-intro" id="projectsIntro"></p>
+    <div class="projects-grid" id="projectsGrid"></div>
+  </section>
+
+  <section id="experience" class="page-section" aria-labelledby="experience-title">
+    <h2 class="section-title" id="experience-title"></h2>
+    <p class="section-intro" id="experienceIntro"></p>
+    <div class="timeline" id="experienceList"></div>
+    <div class="education-card" id="educationCard"></div>
+  </section>
+
+  <section id="process" class="page-section" aria-labelledby="process-title">
+    <h2 class="section-title" id="process-title"></h2>
+    <p class="section-intro" id="processIntro"></p>
+    <ol class="process-grid" id="processGrid"></ol>
+  </section>
+
+  <section id="contact" class="page-section" aria-labelledby="contact-title">
+    <h2 class="section-title" id="contact-title"></h2>
+    <p class="contact-intro" id="contactIntro"></p>
+    <div class="contact-grid" id="contactGrid"></div>
+    <footer class="site-footer">
+      <span id="footerText"></span>
+      <button class="owner-entry owner-entry-footer" type="button" data-owner-open></button>
+    </footer>
+  </section>
+</main>
+
+<!-- Owner mode: local draft editor. Not a security gate; see notice inside. -->
+<div class="owner-overlay" id="ownerOverlay" hidden>
+  <div class="owner-panel" role="dialog" aria-modal="true" aria-labelledby="ownerTitle">
+    <div class="owner-head">
+      <div>
+        <h2 id="ownerTitle"></h2>
+        <p class="owner-notice" id="ownerNotice"></p>
+      </div>
+      <button class="owner-close" type="button" id="ownerClose" aria-label="Close">✕</button>
+    </div>
+
+    <div class="owner-toolbar">
+      <button type="button" class="owner-btn primary" id="ownerAdd"></button>
+      <button type="button" class="owner-btn" id="ownerExport"></button>
+      <label class="owner-btn owner-import-label">
+        <span id="ownerImportLabel"></span>
+        <input type="file" id="ownerImport" accept="application/json,.json" hidden>
+      </label>
+      <button type="button" class="owner-btn danger-ghost" id="ownerReset"></button>
+      <button type="button" class="owner-btn" id="ownerPreviewClient"></button>
+    </div>
+    <p class="owner-status" id="ownerStatus" role="status" aria-live="polite"></p>
+
+    <div class="owner-layout">
+      <div class="owner-list-wrap">
+        <h3 id="ownerListTitle"></h3>
+        <div class="owner-list" id="ownerList"></div>
+      </div>
+
+      <form class="owner-form" id="ownerForm" hidden>
+        <h3 id="ownerFormTitle"></h3>
+        <input type="hidden" id="f-id">
+        <div class="form-grid">
+          <label><span data-label="kickerAr"></span><input id="f-kicker-ar" type="text"></label>
+          <label><span data-label="kickerEn"></span><input id="f-kicker-en" type="text" dir="ltr"></label>
+          <label><span data-label="titleAr"></span><input id="f-title-ar" type="text" required></label>
+          <label><span data-label="titleEn"></span><input id="f-title-en" type="text" dir="ltr"></label>
+          <label class="full"><span data-label="descAr"></span><textarea id="f-desc-ar" rows="3"></textarea></label>
+          <label class="full"><span data-label="descEn"></span><textarea id="f-desc-en" rows="3" dir="ltr"></textarea></label>
+          <label class="full"><span data-label="problemAr"></span><textarea id="f-problem-ar" rows="3"></textarea></label>
+          <label class="full"><span data-label="problemEn"></span><textarea id="f-problem-en" rows="3" dir="ltr"></textarea></label>
+          <label class="full"><span data-label="solutionAr"></span><textarea id="f-solution-ar" rows="4"></textarea></label>
+          <label class="full"><span data-label="solutionEn"></span><textarea id="f-solution-en" rows="4" dir="ltr"></textarea></label>
+          <label class="full"><span data-label="strengthsAr"></span><textarea id="f-strengths-ar" rows="4"></textarea></label>
+          <label class="full"><span data-label="strengthsEn"></span><textarea id="f-strengths-en" rows="4" dir="ltr"></textarea></label>
+          <label><span data-label="tags"></span><input id="f-tags" type="text"></label>
+          <label><span data-label="tech"></span><input id="f-tech" type="text" dir="ltr"></label>
+          <label class="full"><span data-label="link"></span><input id="f-link" type="url" dir="ltr" placeholder="https://..."></label>
+
+          <fieldset class="full media-field gallery-field">
+            <legend data-label="gallery"></legend>
+            <p class="gallery-help" id="galleryHelp"></p>
+            <label><span data-label="galleryUpload"></span><input id="f-gallery-files" type="file" accept="image/*" multiple></label>
+            <div class="gallery-url-row">
+              <label><span data-label="galleryUrl"></span><input id="f-gallery-url" type="url" dir="ltr" placeholder="https://.../image.jpg"></label>
+              <button type="button" class="owner-btn" id="addGalleryUrl"></button>
+            </div>
+            <div class="gallery-manager" id="galleryManager"></div>
+            <p class="gallery-empty" id="galleryEmpty"></p>
+          </fieldset>
+
+          <fieldset class="full media-field">
+            <legend data-label="video"></legend>
+            <label><span data-label="videoUrl"></span><input id="f-video-url" type="url" dir="ltr" placeholder="YouTube / Vimeo / https://.../video.mp4"></label>
+            <label><span data-label="videoUpload"></span><input id="f-video-file" type="file" accept="video/mp4,video/webm,video/*"></label>
+            <div class="media-preview" id="videoPreview"></div>
+            <button type="button" class="owner-btn small danger-ghost" id="clearVideo"></button>
+          </fieldset>
+
+          <label class="check-label"><input id="f-featured" type="checkbox"> <span data-label="featured"></span></label>
         </div>
-        <h2 class="sidebar-name">Ragheb Mostafa</h2>
-        <p class="sidebar-role">Data Analyst | AI Specialist<br>MIS Graduate</p>
-        <ul class="nav-menu">
-            <li><a class="active" onclick="showPage('home', this)"><i class="fas fa-home"></i> Home</a></li>
-            <li><a onclick="showPage('about', this)"><i class="fas fa-user"></i> About Me</a></li>
-            <li><a onclick="showPage('resume', this)"><i class="fas fa-briefcase"></i> Experience</a></li>
-            <li><a onclick="showPage('portfolio', this)"><i class="fas fa-layer-group"></i> Projects</a></li>
-            <li><a onclick="showPage('contact', this)"><i class="fas fa-paper-plane"></i> Contact</a></li>
-        </ul>
-        <div class="sidebar-social">
-            <a href="https://www.linkedin.com/in/ragheb-mostafa-" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://wa.me/201146880558" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-            <a href="mailto:raghebmostafa99@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+        <div class="owner-form-actions">
+          <button type="submit" class="owner-btn primary" id="ownerSave"></button>
+          <button type="button" class="owner-btn" id="ownerCancel"></button>
         </div>
-    </nav>
+      </form>
+    </div>
+  </div>
+</div>
 
-    <main class="main-content">
+<!-- Image lightbox -->
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImage" alt="">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next">›</button>
+    <span class="lightbox-counter" id="lightboxCounter"></span>
+  </div>
+</div>
 
-        <!-- HOME -->
-        <section id="home" class="page-section active">
-            <p class="hero-greeting">Hello, I'm</p>
-            <h1 class="hero-name">Ragheb<br>Mostafa</h1>
-            <p class="hero-tagline">
-                <span class="typed-role" id="typedRole">Data Analyst</span>
-                <br><br>
-                Merging Operational Management with Data Analytics to deliver AI-powered business solutions and modern web architectures.
-            </p>
-
-            <div class="action-buttons">
-                <a href="https://wa.me/201146880558" target="_blank" class="btn-action btn-wa">
-                    <i class="fab fa-whatsapp"></i> WhatsApp 0114 688 0558
-                </a>
-                <a href="tel:01500029764" class="btn-action btn-call">
-                    <i class="fas fa-phone"></i> Call 0150 002 9764
-                </a>
-                <a href="https://www.linkedin.com/in/ragheb-mostafa-" target="_blank" class="btn-action btn-in">
-                    <i class="fab fa-linkedin"></i> LinkedIn Profile
-                </a>
-            </div>
-        </section>
-
-        <!-- ABOUT -->
-        <section id="about" class="page-section">
-            <h2 class="section-title">About Me</h2>
-            <p class="about-text">
-                I am an ambitious Business Intelligence Specialist and Operations Manager with an academic background in
-                Management Information Systems (MIS). I spent nearly five years in call centers, two of them leading a
-                team of ten, and I combine KPI insights with hands-on technical work to drive strategic decisions.
-                <br><br>
-                <span class="highlight">AI &amp; Web Development:</span> I am highly
-                proficient in leveraging Artificial Intelligence (AI) tools to design, develop, and deploy dynamic
-                websites and digital solutions. Clients benefit from rapid, high-quality production, fully acknowledging
-                the power of AI-assisted development under my strict architectural review and oversight.
-                <br><br>
-                Currently, I am expanding my technical stack by actively learning <strong>Python</strong> and
-                <strong>SQL Server</strong> to enhance my analytical and backend capabilities.
-            </p>
-            <div class="about-skills">
-                <span class="skill-pill">Excel & Power Query</span>
-                <span class="skill-pill">Data Analysis</span>
-                <span class="skill-pill">SQL Server</span>
-                <span class="skill-pill">Python</span>
-                <span class="skill-pill">AI Tools</span>
-                <span class="skill-pill">Web Development</span>
-                <span class="skill-pill">CRM Systems</span>
-                <span class="skill-pill">Business Intelligence</span>
-                <span class="skill-pill">Team Leadership</span>
-                <span class="skill-pill">KPI Reporting</span>
-            </div>
-        </section>
-
-        <!-- EXPERIENCE -->
-        <section id="resume" class="page-section">
-            <h2 class="section-title">Professional Experience</h2>
-            <div class="timeline">
-
-                <div class="timeline-item">
-                    <span class="timeline-date">Jun 2024 — Jun 2026</span>
-                    <h3 class="timeline-title">Team Leader — Diamond Group</h3>
-                    <p class="timeline-desc">
-                        Led a team of 10 agents on sales targets: commission and target tracking, QA
-                        reporting and CRM workflows, plus the daily numbers that kept conversion moving.
-                    </p>
-                </div>
-
-                <div class="timeline-item">
-                    <span class="timeline-date">Nov 2023 — Apr 2024</span>
-                    <h3 class="timeline-title">Call Center Agent, then Pre-Mentor — Vodafone Egypt</h3>
-                    <p class="timeline-desc">
-                        Handled customer calls, then mentored new agents through their first weeks on
-                        the floor.
-                    </p>
-                </div>
-
-                <div class="timeline-item">
-                    <span class="timeline-date">Nov 2021 — Oct 2023</span>
-                    <h3 class="timeline-title">Customer Service Specialist — Xceed</h3>
-                    <p class="timeline-desc">
-                        Maintained &gt;90% KPI adherence for two consecutive years and trained new hires
-                        based on strong performance. Recognized for consistent quality and reliability
-                        across multiple service metrics.
-                    </p>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- PROJECTS -->
-        <section id="portfolio" class="page-section">
-            <h2 class="section-title">Featured Projects</h2>
-            <div class="projects-grid">
-
-                <div class="project-card">
-                    <div class="project-info">
-                        <div>
-                            <h3 class="project-title">Eco Med Group Website</h3>
-                            <p class="project-desc">
-                                A commercial website for an environmental services company. Built utilizing
-                                advanced AI tools with comprehensive human oversight, code review, and
-                                dynamic API integration for lead generation.
-                            </p>
-                            <div class="project-tags">
-                                <span class="project-tag">AI-Assisted</span>
-                                <span class="project-tag">HTML/CSS/JS</span>
-                                <span class="project-tag">API Integration</span>
-                                <span class="project-tag">Netlify</span>
-                            </div>
-                        </div>
-                        <a href="https://eco-med-group.netlify.app/#contact" target="_blank" class="project-link">
-                            View Live <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-info">
-                        <div>
-                            <h3 class="project-title">Sales &amp; Profitability Analysis</h3>
-                            <p class="project-desc">
-                                Analyzed a 10,000+ record dataset to identify negative profit trends and
-                                provide strategic pricing recommendations using Advanced Excel.
-                            </p>
-                            <div class="project-tags">
-                                <span class="project-tag">Power Query</span>
-                                <span class="project-tag">Pivot Tables</span>
-                                <span class="project-tag">Data Viz</span>
-                                <span class="project-tag">Excel</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- CONTACT -->
-        <section id="contact" class="page-section">
-            <h2 class="section-title">Get In Touch</h2>
-            <p class="contact-intro">Feel free to reach out for collaborations or inquiries. I'm always open to new opportunities.</p>
-            <div class="contact-grid">
-
-                <a href="mailto:raghebmostafa99@gmail.com" class="contact-card">
-                    <div class="contact-icon email"><i class="fas fa-envelope"></i></div>
-                    <div>
-                        <div class="contact-label">Email</div>
-                        <div class="contact-value">raghebmostafa99@gmail.com</div>
-                    </div>
-                </a>
-
-                <a href="tel:01500029764" class="contact-card">
-                    <div class="contact-icon phone"><i class="fas fa-phone"></i></div>
-                    <div>
-                        <div class="contact-label">Call</div>
-                        <div class="contact-value">0150 002 9764</div>
-                    </div>
-                </a>
-
-                <a href="https://wa.me/201146880558" target="_blank" class="contact-card">
-                    <div class="contact-icon whatsapp"><i class="fab fa-whatsapp"></i></div>
-                    <div>
-                        <div class="contact-label">WhatsApp</div>
-                        <div class="contact-value">0114 688 0558</div>
-                    </div>
-                </a>
-
-                <div class="contact-card">
-                    <div class="contact-icon location"><i class="fas fa-map-marker-alt"></i></div>
-                    <div>
-                        <div class="contact-label">Location</div>
-                        <div class="contact-value">Giza, Egypt</div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-    </main>
-
-    <script>
-        function showPage(pageId, element) {
-            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
-            document.getElementById(pageId).classList.add('active');
-            document.querySelectorAll('.nav-menu a').forEach(link => link.classList.remove('active'));
-            element.classList.add('active');
-            const sidebar = document.getElementById('sidebar');
-            if (sidebar.classList.contains('active')) {
-                sidebar.classList.remove('active');
-                document.querySelector('.mobile-nav-toggle i').classList.replace('fa-times', 'fa-bars');
-            }
-            window.scrollTo(0, 0);
-        }
-
-        function toggleSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            const icon = document.querySelector('.mobile-nav-toggle i');
-            sidebar.classList.toggle('active');
-            if (sidebar.classList.contains('active')) icon.classList.replace('fa-bars', 'fa-times');
-            else icon.classList.replace('fa-times', 'fa-bars');
-        }
-
-        // Typing animation for hero
-        const roles = ['Data Analyst', 'AI Specialist', 'BI Expert', 'Web Developer'];
-        let roleIndex = 0, charIndex = 0, isDeleting = false;
-        function typeRole() {
-            const el = document.getElementById('typedRole');
-            if (!el) return;
-            const current = roles[roleIndex];
-            if (isDeleting) {
-                el.textContent = current.substring(0, charIndex--);
-                if (charIndex < 0) { isDeleting = false; roleIndex = (roleIndex + 1) % roles.length; setTimeout(typeRole, 400); return; }
-            } else {
-                el.textContent = current.substring(0, charIndex++);
-                if (charIndex > current.length) { isDeleting = true; setTimeout(typeRole, 1800); return; }
-            }
-            setTimeout(typeRole, isDeleting ? 40 : 80);
-        }
-        typeRole();
-    </script>
+<script src="script.js"></script>
 </body>
-
 </html>
