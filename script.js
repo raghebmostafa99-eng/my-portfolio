@@ -310,6 +310,51 @@
     })
   ];
 
+
+  function showcaseImage(id, file, ar, en) {
+    return { id: id, kind: 'url', url: 'assets/projects/' + file + '.svg', caption: bi(ar, en) };
+  }
+  var SHOWCASE_IMAGES = {
+    'pediatric-clinic': [
+      showcaseImage('pediatric-cover', 'pediatric-cover', 'شاشة الكشف وحاسبة الجرعات حسب الوزن', 'Examination screen and weight-based dose calculator'),
+      showcaseImage('pediatric-reception', 'pediatric-reception', 'الاستقبال وطابور يوم العيادة والحجوزات', 'Reception, clinic-day queue, and bookings'),
+      showcaseImage('pediatric-growth', 'pediatric-growth', 'النمو والتطعيمات وروشتة A5', 'Growth, vaccinations, and A5 prescription')
+    ],
+    'neuro-clinic': [
+      showcaseImage('neuro-cover', 'neuro-cover', 'استقبال العيادة والفروع وملف المريض الموحد', 'Clinic reception, branches, and unified patient file'),
+      showcaseImage('neuro-visit', 'neuro-visit', 'ملف المريض والزيارة والروشتة والملاحظات الخاصة', 'Patient file, visit, prescription, and private notes'),
+      showcaseImage('neuro-operations', 'neuro-operations', 'العمليات والمتابعة بعد العملية وتقارير الفروع', 'Operations, post-operation follow-up, and branch reports')
+    ],
+    'my-life': [
+      showcaseImage('my-life-cover', 'my-life-cover', 'الرئيسية والملخص المالي والتنبيهات', 'Home, financial summary, and notifications'),
+      showcaseImage('my-life-memories', 'my-life-memories', 'الذكريات والملاحظات بصورها وتفاصيلها', 'Memories and notes with photos and details'),
+      showcaseImage('my-life-reminders', 'my-life-reminders', 'التنبيهات ومركز التذكيرات والموجز اليومي', 'Notifications, reminder center, and daily digest'),
+      showcaseImage('my-life-ai', 'my-life-ai', 'مساعد حياتي الذكي والتأكيد قبل التنفيذ', 'Smart life assistant with confirmation before action')
+    ],
+    'deals-bot': [
+      showcaseImage('bot-cover', 'bot-cover', 'تنبيه خصم حقيقي بأزرار واضحة', 'Genuine-discount alert with clear buttons'),
+      showcaseImage('bot-watch', 'bot-watch', 'إنشاء مراقبة بشرطك أو بسعر مستهدف', 'Create a condition or target-price watch'),
+      showcaseImage('bot-status', 'bot-status', 'الحالة والإعدادات وقائمة المراقبات', 'Status, settings, and watch list')
+    ],
+    'telecom-bundles': [
+      showcaseImage('telecom-cover', 'telecom-cover', 'لوحة تحكم تجار الباقات من الموبايل', 'Bundle-merchant dashboard on mobile'),
+      showcaseImage('telecom-customers', 'telecom-customers', 'العملاء والخطوط الفرعية والتفعيلات', 'Customers, sub-lines, and activations'),
+      showcaseImage('telecom-renewal', 'telecom-renewal', 'توقعات التجديد والتسويات والمزامنة', 'Renewal forecasts, settlements, and sync')
+    ],
+    'eco-med': [
+      showcaseImage('eco-cover', 'eco-cover', 'الصفحة الرئيسية وخدمات Eco Med', 'Eco Med homepage and services'),
+      showcaseImage('eco-services', 'eco-services', 'تفاصيل الخدمة وطلب مباشر عبر واتساب', 'Service details and direct WhatsApp request')
+    ]
+  };
+  DEFAULT_PROJECTS.forEach(function (project) {
+    var images = SHOWCASE_IMAGES[project.id];
+    if (images && images.length) {
+      project.images = clone(images);
+      project.coverImageId = images[0].id;
+      project.image = clone(images[0]);
+    }
+  });
+
   /* ================= State & storage ================= */
   var LS_PROJECTS = 'portfolio-projects-v1';
   var LS_LANG = 'portfolio-lang';
@@ -386,6 +431,14 @@
         var parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
           var list = parsed.map(normalizeProject).filter(Boolean);
+          list.forEach(function (project) {
+            var defaults = DEFAULT_PROJECTS.filter(function (item) { return item.id === project.id; })[0];
+            if (defaults && (!project.images || !project.images.length) && defaults.images && defaults.images.length) {
+              project.images = clone(defaults.images);
+              project.coverImageId = defaults.coverImageId;
+              project.image = clone(defaults.image);
+            }
+          });
           if (list.length) return list;
         }
       }
