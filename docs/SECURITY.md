@@ -22,7 +22,7 @@ This repository is public and serves a static site. There is no server, no datab
 - External requests the page itself makes: Google Fonts (Cairo and Poppins CSS from `fonts.googleapis.com`, font files from `fonts.gstatic.com`). Google serves that CSS per user agent, so it cannot carry a stable SRI hash; the CSP below restricts styles and fonts to those two origins instead.
 - Project videos are YouTube lite embeds. A project with videos loads only the thumbnail image from `i.ytimg.com` up front; the player itself loads from `www.youtube-nocookie.com` only after the visitor clicks Play, and plays inside the page. Video IDs are validated (exactly 11 characters) before any URL is built. See `docs/README.md` for how to add a video.
 - Owner-mode drafts can additionally reference external image/video URLs or a Vimeo embed that Ragheb pastes in; those load only in that browser's draft. That is why the CSP allows `img-src`/`media-src` over `https:` and frames from `player.vimeo.com`, while scripts stay locked to this site.
-- All outbound links that open a new tab use `rel="noopener noreferrer"` with `target="_blank"`. That includes LinkedIn, WhatsApp, the YouTube channel (Vibe Coder, https://www.youtube.com/@vibecoder-h7g) and project links.
+- All outbound links that open a new tab use `rel="noopener noreferrer"` with `target="_blank"`. That includes LinkedIn, WhatsApp, the YouTube channel (Ragheb Systems, https://www.youtube.com/@RaghebSystems) and project links.
 - Contact details on the page are deliberately public. Do not add a home address, a national ID, a date of birth or a family member's number.
 
 ## Response headers

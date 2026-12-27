@@ -45,7 +45,7 @@
       techLabel: 'التقنيات', visit: 'زيارة المشروع', watchVideo: 'تشغيل الفيديو',
       videosTitle: 'فيديوهات المشروع', watchOnYouTube: 'شاهد على يوتيوب',
       videoTypes: { promo: 'فيديو تعريفي', explainer: 'شرح كامل', update: 'تحديث' },
-      youtubeChannel: 'قناة يوتيوب Vibe Coder',
+      youtubeChannel: 'قناة يوتيوب Ragheb Systems',
       experienceTitle: 'الخبرة',
       experienceIntro: 'خبرة العمليات وقيادة الفرق هي الأساس اللي ببني عليه منطق الأنظمة: أفهم الشغل اليومي والأرقام قبل ما أحوّلها لنظام.',
       experience: [
@@ -138,7 +138,7 @@
       techLabel: 'Technologies', visit: 'Visit project', watchVideo: 'Play video',
       videosTitle: 'Project videos', watchOnYouTube: 'Watch on YouTube',
       videoTypes: { promo: 'Promo video', explainer: 'Full explainer', update: 'Update' },
-      youtubeChannel: 'Vibe Coder on YouTube',
+      youtubeChannel: 'Ragheb Systems on YouTube',
       experienceTitle: 'Experience',
       experienceIntro: 'Operations and team-leadership experience is the foundation I build system logic on: I understand the daily work and the numbers before turning them into a system.',
       experience: [
@@ -354,7 +354,7 @@
   };
   /* ===== Project videos (YouTube) =====
      إزاي تضيف فيديو لمشروع:
-     1. ارفع الفيديو على قناة Vibe Coder (https://www.youtube.com/@vibecoder-h7g)
+     1. ارفع الفيديو على قناة Ragheb Systems (https://www.youtube.com/@RaghebSystems)
         وخلّيه Public أو Unlisted، وفعّل السماح بالتضمين (Allow embedding).
      2. انسخ الـ ID من رابط الفيديو: الجزء اللي بعد watch?v= أو بعد youtu.be/
         (11 حرف/رقم بالظبط).
@@ -1056,7 +1056,7 @@
     document.querySelectorAll('[data-owner-open]').forEach(function (btn) { btn.textContent = '✎ ' + u.ownerEntry; });
     document.querySelectorAll('[data-youtube-link]').forEach(function (link) {
       link.setAttribute('aria-label', u.youtubeChannel);
-      link.title = 'YouTube — Vibe Coder';
+      link.title = 'YouTube — Ragheb Systems';
     });
     document.body.classList.toggle('admin-mode', isAdmin);
     document.body.classList.toggle('viewer-mode', !isAdmin);
@@ -1149,7 +1149,7 @@
       { href: 'tel:01500029764', icon: '☎', cls: 'phone', label: u.contact.call, value: '0150 002 9764', ltr: true },
       { href: 'mailto:raghebmostafa99@gmail.com', icon: '✉', cls: 'email', label: u.contact.email, value: 'raghebmostafa99@gmail.com', ltr: true },
       { href: 'https://www.linkedin.com/in/ragheb-mostafa-', icon: 'in', cls: 'linkedin', label: 'LinkedIn', value: 'Ragheb Mostafa', ltr: true },
-      { href: 'https://www.youtube.com/@vibecoder-h7g', icon: '▶', cls: 'youtube', label: u.contact.youtube, value: 'Vibe Coder', ltr: true },
+      { href: 'https://www.youtube.com/@RaghebSystems', icon: '▶', cls: 'youtube', label: u.contact.youtube, value: 'Ragheb Systems', ltr: true },
       { href: '', icon: '⚲', cls: 'location', label: u.contact.location, value: u.contact.locationValue, ltr: false }
     ];
     contacts.forEach(function (c) {

@@ -44,7 +44,7 @@ Two designed themes. Light is warm paper, dark is the same ramp inverted.
 
 ## إضافة فيديو يوتيوب لمشروع — Adding a project video
 
-قناة يوتيوب: **Vibe Coder** — https://www.youtube.com/@vibecoder-h7g
+قناة يوتيوب: **Ragheb Systems** — https://www.youtube.com/@RaghebSystems
 
 كل مشروع يقدر يشيل فيديو واحد أو اتنين أو تلاتة أو أكتر (مثلًا فيديو تعريفي دقيقتين + شرح كامل ست دقايق). الفيديو بيشتغل جوه صفحة البورتفوليو نفسها بعد ما الزائر يدوس Play، ويوتيوب هو اللي بيخزّن الفيديو ويبثّه، فمفيش Backend ولا ملفات فيديو في الريبو.
 
