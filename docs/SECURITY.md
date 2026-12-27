@@ -10,22 +10,31 @@ This repository is public and serves a static site. There is no server, no datab
 
 ## Data
 
-- The reception screen in the hero is a mock. Every name in it is invented, and the counts are plausible, not real.
+- Project showcase images in `assets/projects/` are designed mock screens. Every name in them is invented, and the counts are plausible, not real.
 - No real patient data, appointment list, phone number or medical note may appear in this repository, in a screenshot, or in an image used for the link preview.
 - If a real screenshot is added later, patient names, phone numbers and notes are replaced or blurred before it is committed.
 
 ## The page itself
 
-- No analytics, no tracking pixels, no advertising scripts.
-- The only thing stored in the browser is the theme choice, in `localStorage` under `theme`. No cookies are set.
-- The only external requests are Google Fonts, for IBM Plex Sans, IBM Plex Sans Arabic and IBM Plex Mono.
-- All outbound links use `rel="noopener"` with `target="_blank"` where they open a new tab.
+- No analytics, no tracking pixels, no advertising scripts, and no third-party JavaScript. Icons are plain text glyphs; there is no icon-font or Font Awesome dependency.
+- The browser stores only display choices and the owner-mode local draft: `localStorage` keys `portfolio-theme`, `portfolio-lang` and `portfolio-projects-v1`, plus uploaded owner media blobs in the IndexedDB database `portfolio-owner-media`. The site itself sets no cookies.
+- Owner mode (`?admin=1`) is a local draft editor, not a security gate and not a publishing path: anyone who knows the link can open the editor, but their edits stay in their own browser and are never published to other visitors. Publishing still means committing files to this repository.
+- External requests the page itself makes: Google Fonts (Cairo and Poppins CSS from `fonts.googleapis.com`, font files from `fonts.gstatic.com`). Google serves that CSS per user agent, so it cannot carry a stable SRI hash; the CSP below restricts styles and fonts to those two origins instead.
+- Project videos are YouTube lite embeds. A project with videos loads only the thumbnail image from `i.ytimg.com` up front; the player itself loads from `www.youtube-nocookie.com` only after the visitor clicks Play, and plays inside the page. Video IDs are validated (exactly 11 characters) before any URL is built. See `docs/README.md` for how to add a video.
+- Owner-mode drafts can additionally reference external image/video URLs or a Vimeo embed that Ragheb pastes in; those load only in that browser's draft. That is why the CSP allows `img-src`/`media-src` over `https:` and frames from `player.vimeo.com`, while scripts stay locked to this site.
+- All outbound links that open a new tab use `rel="noopener noreferrer"` with `target="_blank"`. That includes LinkedIn, WhatsApp, the YouTube channel (Ragheb Systems, https://www.youtube.com/@RaghebSystems) and project links.
 - Contact details on the page are deliberately public. Do not add a home address, a national ID, a date of birth or a family member's number.
+
+## Response headers
+
+- `vercel.json` sets a Content-Security-Policy plus `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: SAMEORIGIN` and a restrictive `Permissions-Policy` (camera/microphone/geolocation/payment/USB off; autoplay/fullscreen/picture-in-picture allowed only for the YouTube/Vimeo players).
+- The CSP allows scripts only from this site, plus the small inline theme/language script in `index.html` by its SHA-256 hash. If that inline script ever changes, recompute the hash in `vercel.json` or the theme will flash before paint.
+- Before adding any new external origin (font, image host, embed), add it to the CSP deliberately and test both languages and both themes; do not widen `script-src`.
 
 ## Deploying
 
-- Changes go to `main`, and Vercel serves them directly. There is no staging branch, so the live page is the only environment: check the renders before pushing.
-- After a push, fetch the live HTML and CSS and compare them byte for byte with the committed files. A push that has not propagated is not a deploy.
+- Changes go on a branch and open a pull request; Vercel builds a preview deployment for the PR. Ragheb approves the preview before anything merges to `main`, and Vercel serves `main` as production.
+- After a merge, fetch the live HTML/CSS/JS and compare them with the committed files, and check the live response headers. A push that has not propagated is not a deploy.
 - Never paste a credential, a verification code or a private URL into a commit message, an issue or a screenshot.
 
 ## Reporting a problem

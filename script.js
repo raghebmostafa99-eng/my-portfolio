@@ -43,6 +43,9 @@
       projectsIntro: 'مشاريع حقيقية بمنطق مدروس. افتح «تفاصيل المشروع» تحت كل مشروع عشان تشوف المشكلة والحل ونقاط القوة.',
       details: 'تفاصيل المشروع', problem: 'المشكلة', solution: 'الحل والمنطق', strengths: 'نقاط القوة',
       techLabel: 'التقنيات', visit: 'زيارة المشروع', watchVideo: 'تشغيل الفيديو',
+      videosTitle: 'فيديوهات المشروع', watchOnYouTube: 'شاهد على يوتيوب',
+      videoTypes: { promo: 'فيديو تعريفي', explainer: 'شرح كامل', update: 'تحديث' },
+      youtubeChannel: 'قناة يوتيوب Ragheb Systems',
       experienceTitle: 'الخبرة',
       experienceIntro: 'خبرة العمليات وقيادة الفرق هي الأساس اللي ببني عليه منطق الأنظمة: أفهم الشغل اليومي والأرقام قبل ما أحوّلها لنظام.',
       experience: [
@@ -62,7 +65,7 @@
       ],
       contactTitle: 'تواصل معي',
       contactIntro: 'عندك عيادة أو شغل محتاج نظام يرتبه؟ ابعتلي وصفًا بسيطًا للمشكلة، ونبدأ من فهم الشغل اليومي.',
-      contact: { whatsapp: 'واتساب', call: 'اتصال', email: 'البريد الإلكتروني', location: 'الموقع', locationValue: 'الجيزة، مصر' },
+      contact: { whatsapp: 'واتساب', call: 'اتصال', email: 'البريد الإلكتروني', youtube: 'يوتيوب', location: 'الموقع', locationValue: 'الجيزة، مصر' },
       footer: 'Ragheb Mostafa — مقدم أنظمة وحلول رقمية',
       owner: {
         title: 'إدارة المشاريع (وضع المالك)',
@@ -133,6 +136,9 @@
       projectsIntro: 'Real projects with carefully designed logic. Open “Project details” under any project to see the problem, the solution, and its strengths.',
       details: 'Project details', problem: 'The problem', solution: 'Solution & logic', strengths: 'Strengths',
       techLabel: 'Technologies', visit: 'Visit project', watchVideo: 'Play video',
+      videosTitle: 'Project videos', watchOnYouTube: 'Watch on YouTube',
+      videoTypes: { promo: 'Promo video', explainer: 'Full explainer', update: 'Update' },
+      youtubeChannel: 'Ragheb Systems on YouTube',
       experienceTitle: 'Experience',
       experienceIntro: 'Operations and team-leadership experience is the foundation I build system logic on: I understand the daily work and the numbers before turning them into a system.',
       experience: [
@@ -152,7 +158,7 @@
       ],
       contactTitle: 'Contact',
       contactIntro: 'Do you run a clinic or a business that needs a system to organize it? Send me a simple description of the problem, and we will start from the daily work.',
-      contact: { whatsapp: 'WhatsApp', call: 'Call', email: 'Email', location: 'Location', locationValue: 'Giza, Egypt' },
+      contact: { whatsapp: 'WhatsApp', call: 'Call', email: 'Email', youtube: 'YouTube', location: 'Location', locationValue: 'Giza, Egypt' },
       footer: 'Ragheb Mostafa — Digital Systems & Solutions Provider',
       owner: {
         title: 'Manage Projects (Owner Mode)',
@@ -190,7 +196,7 @@
     o.images = Array.isArray(o.images) ? o.images : (o.image ? [o.image] : []);
     o.coverImageId = o.coverImageId || (o.images[0] && o.images[0].id) || '';
     o.image = o.images.filter(function (img) { return img.id === o.coverImageId; })[0] || o.images[0] || null;
-    o.video = o.video || null; o.link = o.link || '';
+    o.video = o.video || null; o.videos = Array.isArray(o.videos) ? o.videos : []; o.link = o.link || '';
     o.featured = !!o.featured; return o;
   }
 
@@ -346,7 +352,31 @@
       showcaseImage('eco-services', 'eco-services', 'تفاصيل الخدمة وطلب مباشر عبر واتساب', 'Service details and direct WhatsApp request')
     ]
   };
+  /* ===== Project videos (YouTube) =====
+     إزاي تضيف فيديو لمشروع:
+     1. ارفع الفيديو على قناة Ragheb Systems (https://www.youtube.com/@RaghebSystems)
+        وخلّيه Public أو Unlisted، وفعّل السماح بالتضمين (Allow embedding).
+     2. انسخ الـ ID من رابط الفيديو: الجزء اللي بعد watch?v= أو بعد youtu.be/
+        (11 حرف/رقم بالظبط).
+     3. حط سطر واحد جوه قائمة المشروع تحت، وكرر السطر لو فيه فيديو تاني وتالت:
+        { youtubeVideoId: 'VIDEO_ID_HERE', type: 'promo', duration: '2:00',
+          title: bi('عنوان الفيديو بالعربي', 'Video title in English') },
+        type واحدة من: 'promo' (تعريفي) أو 'explainer' (شرح كامل) أو 'update' (تحديث).
+        duration و title اختياريين.
+     القائمة الفاضية [] معناها إن المشروع ده مش هيظهر له أي قسم فيديو.
+     الفيديو بيشتغل جوه الصفحة بعد ما الزائر يدوس Play، من غير Backend. */
+  var PROJECT_VIDEOS = {
+    'pediatric-clinic': [],
+    'neuro-clinic': [],
+    'my-life': [],
+    'deals-bot': [],
+    'telecom-bundles': [],
+    'eco-med': [],
+    'sales-analysis': []
+  };
+
   DEFAULT_PROJECTS.forEach(function (project) {
+    project.videos = clone(PROJECT_VIDEOS[project.id] || []);
     var images = SHOWCASE_IMAGES[project.id];
     if (images && images.length) {
       project.images = clone(images);
@@ -421,7 +451,8 @@
       tech: String(p.tech || ''), link: safeUrl(p.link || ''),
       images: (Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : [])).map(media).filter(Boolean),
       coverImageId: String(p.coverImageId || ''),
-      video: media(p.video)
+      video: media(p.video),
+      videos: normalizeVideos(p.videos, field)
     });
   }
   function loadProjects() {
@@ -433,6 +464,9 @@
           var list = parsed.map(normalizeProject).filter(Boolean);
           list.forEach(function (project) {
             var defaults = DEFAULT_PROJECTS.filter(function (item) { return item.id === project.id; })[0];
+            if (defaults && (!project.videos || !project.videos.length) && defaults.videos && defaults.videos.length) {
+              project.videos = clone(defaults.videos);
+            }
             if (defaults && (!project.images || !project.images.length) && defaults.images && defaults.images.length) {
               project.images = clone(defaults.images);
               project.coverImageId = defaults.coverImageId;
@@ -527,26 +561,162 @@
   function byId(id) { return document.getElementById(id); }
   function clear(node) { while (node && node.firstChild) node.removeChild(node.firstChild); }
 
-  function videoEmbedUrl(url) {
+  /* YouTube video IDs are exactly 11 characters: letters, digits, - and _. */
+  function isValidYouTubeId(id) { return /^[A-Za-z0-9_-]{11}$/.test(String(id || '')); }
+  function youtubeIdFromUrl(url) {
     var u = safeUrl(url); if (!u) return '';
     var parsed; try { parsed = new URL(u); } catch (e) { return ''; }
-    var host = parsed.hostname.replace(/^www\./, '');
+    var host = parsed.hostname.replace(/^(www\.|m\.)/, '');
     var id = '';
-    if (host === 'youtube.com' || host === 'm.youtube.com') {
+    if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
       if (parsed.pathname === '/watch') id = parsed.searchParams.get('v') || '';
       else if (parsed.pathname.indexOf('/shorts/') === 0) id = parsed.pathname.split('/')[2] || '';
       else if (parsed.pathname.indexOf('/embed/') === 0) id = parsed.pathname.split('/')[2] || '';
-      if (/^[\w-]{6,}$/.test(id)) return 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0';
-    }
-    if (host === 'youtu.be') {
+      else if (parsed.pathname.indexOf('/live/') === 0) id = parsed.pathname.split('/')[2] || '';
+    } else if (host === 'youtu.be') {
       id = parsed.pathname.slice(1).split('/')[0];
-      if (/^[\w-]{6,}$/.test(id)) return 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0';
     }
+    return isValidYouTubeId(id) ? id : '';
+  }
+  function normalizeVideos(list, field) {
+    if (!Array.isArray(list)) return [];
+    return list.map(function (v) {
+      if (!v || typeof v !== 'object') return null;
+      var id = String(v.youtubeVideoId || v.videoId || v.youtubeId || '').trim();
+      if (!isValidYouTubeId(id)) id = youtubeIdFromUrl(v.url || '');
+      if (!isValidYouTubeId(id)) return null;
+      var type = ['promo', 'explainer', 'update'].indexOf(v.type) >= 0 ? v.type : '';
+      return {
+        youtubeVideoId: id,
+        type: type,
+        duration: String(v.duration || '').trim().slice(0, 12),
+        title: field(v.title)
+      };
+    }).filter(Boolean);
+  }
+  function videoEmbedUrl(url) {
+    var ytId = youtubeIdFromUrl(url);
+    if (ytId) return 'https://www.youtube-nocookie.com/embed/' + ytId + '?rel=0';
+    var u = safeUrl(url); if (!u) return '';
+    var parsed; try { parsed = new URL(u); } catch (e) { return ''; }
+    var host = parsed.hostname.replace(/^www\./, '');
     if (host === 'vimeo.com' || host === 'player.vimeo.com') {
       var m = parsed.pathname.match(/(\d{5,})/);
       if (m) return 'https://player.vimeo.com/video/' + m[1];
     }
     return '';
+  }
+
+  /* Multi-video YouTube section for a project card.
+     Renders nothing when the project has no valid videos. The player iframe
+     is created only after the visitor clicks the thumbnail facade. */
+  function buildProjectVideos(project) {
+    var videos = normalizeVideos(project.videos, function (v) {
+      if (v && typeof v === 'object' && !Array.isArray(v)) return bi(String(v.ar || ''), String(v.en || ''));
+      return bi(String(v || ''), '');
+    });
+    if (!videos.length) return null;
+
+    var section = el('section', 'project-videos');
+    section.setAttribute('aria-label', t().videosTitle + ': ' + pick(project.title));
+    var heading = el('h4', 'project-videos-title', '▶ ' + t().videosTitle);
+    section.appendChild(heading);
+
+    var selected = 0;
+    var playing = false;
+    var tabs = [];
+    var tabList = null;
+    if (videos.length > 1) {
+      tabList = el('div', 'project-video-tabs');
+      tabList.setAttribute('role', 'tablist');
+      tabList.setAttribute('aria-label', t().videosTitle);
+      section.appendChild(tabList);
+    }
+    var stage = el('div', 'project-video-stage');
+    section.appendChild(stage);
+    var footer = el('div', 'project-video-footer');
+    var fallback = el('a', 'project-video-fallback');
+    fallback.target = '_blank'; fallback.rel = 'noopener noreferrer';
+    footer.appendChild(fallback);
+    section.appendChild(footer);
+
+    function videoTitle(video) {
+      return pick(video.title) || (video.type && t().videoTypes[video.type]) || t().watchVideo;
+    }
+    function chipLabel(video) {
+      var label = (video.type && t().videoTypes[video.type]) || videoTitle(video);
+      return video.duration ? label + ' · ' + video.duration : label;
+    }
+    function renderStage() {
+      clear(stage);
+      var video = videos[selected];
+      var title = videoTitle(video);
+      fallback.href = 'https://www.youtube.com/watch?v=' + video.youtubeVideoId;
+      fallback.textContent = t().watchOnYouTube + (lang === 'ar' ? ' ←' : ' →');
+      fallback.setAttribute('aria-label', t().watchOnYouTube + ': ' + title);
+      tabs.forEach(function (tab, i) {
+        tab.classList.toggle('active', i === selected);
+        tab.setAttribute('aria-selected', i === selected ? 'true' : 'false');
+        tab.tabIndex = i === selected ? 0 : -1;
+      });
+      if (playing) {
+        var frame = el('iframe', 'project-video-embed project-video-player');
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + video.youtubeVideoId + '?autoplay=1&rel=0';
+        frame.title = title;
+        frame.setAttribute('allow', 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen');
+        frame.setAttribute('allowfullscreen', '');
+        frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        stage.appendChild(frame);
+        return;
+      }
+      var facade = el('button', 'project-video-facade');
+      facade.type = 'button';
+      facade.setAttribute('aria-label', t().watchVideo + ': ' + title);
+      var thumb = el('img', 'project-video-thumb');
+      thumb.alt = ''; thumb.loading = 'lazy'; thumb.draggable = false;
+      thumb.setAttribute('referrerpolicy', 'no-referrer');
+      thumb.addEventListener('error', function () { thumb.hidden = true; });
+      thumb.src = 'https://i.ytimg.com/vi/' + video.youtubeVideoId + '/hqdefault.jpg';
+      if (thumb.complete && !thumb.naturalWidth) thumb.hidden = true;
+      facade.appendChild(thumb);
+      var play = el('span', 'project-video-play', '▶');
+      play.setAttribute('aria-hidden', 'true');
+      facade.appendChild(play);
+      var meta = el('span', 'project-video-meta', video.duration ? title + ' · ' + video.duration : title);
+      facade.appendChild(meta);
+      facade.addEventListener('click', function () {
+        playing = true;
+        renderStage();
+        var frame = stage.querySelector('iframe');
+        if (frame) frame.focus();
+      });
+      stage.appendChild(facade);
+    }
+    videos.forEach(function (video, i) {
+      if (!tabList) return;
+      var tab = el('button', 'project-video-tab', chipLabel(video));
+      tab.type = 'button';
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-label', videoTitle(video));
+      tab.addEventListener('click', function () {
+        selected = i; playing = false; renderStage();
+      });
+      tab.addEventListener('keydown', function (ev) {
+        var next = null;
+        if (ev.key === 'ArrowRight') next = (i + (lang === 'ar' ? -1 : 1) + videos.length) % videos.length;
+        else if (ev.key === 'ArrowLeft') next = (i + (lang === 'ar' ? 1 : -1) + videos.length) % videos.length;
+        else if (ev.key === 'Home') next = 0;
+        else if (ev.key === 'End') next = videos.length - 1;
+        if (next === null) return;
+        ev.preventDefault();
+        selected = next; playing = false; renderStage();
+        if (tabs[next]) tabs[next].focus();
+      });
+      tabs.push(tab);
+      tabList.appendChild(tab);
+    });
+    renderStage();
+    return section;
   }
   function isDirectVideo(url) { return /\.(mp4|webm)(\?|#|$)/i.test(String(url || '')); }
 
@@ -620,7 +790,7 @@
     }
     var linkWrap = el('div', 'gallery-video-link');
     var link = el('a', 'project-link', '▶ ' + t().watchVideo);
-    link.href = safeUrl(v.url); link.target = '_blank'; link.rel = 'noopener';
+    link.href = safeUrl(v.url); link.target = '_blank'; link.rel = 'noopener noreferrer';
     linkWrap.appendChild(link); slide.appendChild(linkWrap);
     return slide;
   }
@@ -812,6 +982,8 @@
         project.tags.forEach(function (tag) { tags.appendChild(el('span', 'project-tag', tag)); });
         info.appendChild(tags);
       }
+      var videosSection = buildProjectVideos(project);
+      if (videosSection) info.appendChild(videosSection);
       var hasDetails = pick(project.problem) || pick(project.solution) || pickList(project.strengths).length || project.tech || project.link;
       if (hasDetails) {
         var details = el('details', 'project-details');
@@ -832,7 +1004,7 @@
         }
         if (project.link && safeUrl(project.link)) {
           var link = el('a', 'project-link', t().visit + (lang === 'ar' ? ' ←' : ' →'));
-          link.href = safeUrl(project.link); link.target = '_blank'; link.rel = 'noopener';
+          link.href = safeUrl(project.link); link.target = '_blank'; link.rel = 'noopener noreferrer';
           details.appendChild(link);
         }
         info.appendChild(details);
@@ -882,6 +1054,10 @@
       btn.setAttribute('aria-label', u.langLabel);
     });
     document.querySelectorAll('[data-owner-open]').forEach(function (btn) { btn.textContent = '✎ ' + u.ownerEntry; });
+    document.querySelectorAll('[data-youtube-link]').forEach(function (link) {
+      link.setAttribute('aria-label', u.youtubeChannel);
+      link.title = 'YouTube — Ragheb Systems';
+    });
     document.body.classList.toggle('admin-mode', isAdmin);
     document.body.classList.toggle('viewer-mode', !isAdmin);
     byId('adminBanner').hidden = !isAdmin;
@@ -899,7 +1075,7 @@
     function action(href, cls, icon, label, page) {
       var a = el('a', 'btn-action ' + cls);
       a.href = href;
-      if (href.indexOf('http') === 0) { a.target = '_blank'; a.rel = 'noopener'; }
+      if (href.indexOf('http') === 0) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
       var i = el('i', '', icon); i.setAttribute('aria-hidden', 'true');
       a.appendChild(i); a.appendChild(document.createTextNode(' ' + label));
       if (page) a.addEventListener('click', function (ev) { ev.preventDefault(); showPage(page, true); });
@@ -973,11 +1149,12 @@
       { href: 'tel:01500029764', icon: '☎', cls: 'phone', label: u.contact.call, value: '0150 002 9764', ltr: true },
       { href: 'mailto:raghebmostafa99@gmail.com', icon: '✉', cls: 'email', label: u.contact.email, value: 'raghebmostafa99@gmail.com', ltr: true },
       { href: 'https://www.linkedin.com/in/ragheb-mostafa-', icon: 'in', cls: 'linkedin', label: 'LinkedIn', value: 'Ragheb Mostafa', ltr: true },
+      { href: 'https://www.youtube.com/@RaghebSystems', icon: '▶', cls: 'youtube', label: u.contact.youtube, value: 'Ragheb Systems', ltr: true },
       { href: '', icon: '⚲', cls: 'location', label: u.contact.location, value: u.contact.locationValue, ltr: false }
     ];
     contacts.forEach(function (c) {
       var card = c.href ? el('a', 'contact-card') : el('div', 'contact-card');
-      if (c.href) { card.href = c.href; if (c.href.indexOf('http') === 0) { card.target = '_blank'; card.rel = 'noopener'; } }
+      if (c.href) { card.href = c.href; if (c.href.indexOf('http') === 0) { card.target = '_blank'; card.rel = 'noopener noreferrer'; } }
       var iconWrap = el('div', 'contact-icon ' + c.cls);
       var icon = el('i', '', c.icon); icon.setAttribute('aria-hidden', 'true');
       iconWrap.appendChild(icon); card.appendChild(iconWrap);
@@ -1401,7 +1578,8 @@
         strengths: bi(lines('f-strengths-ar'), lines('f-strengths-en')),
         tags: getVal('f-tags').split(',').map(function (s) { return s.trim(); }).filter(Boolean),
         tech: getVal('f-tech'), link: link ? safeUrl(link) : '',
-        images: media[0], coverImageId: formCoverId, video: media[1]
+        images: media[0], coverImageId: formCoverId, video: media[1],
+        videos: existing ? clone(existing.videos || []) : []
       });
       if (existing) projects[projects.indexOf(existing)] = project;
       else projects.push(project);

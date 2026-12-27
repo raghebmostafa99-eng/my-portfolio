@@ -1,6 +1,6 @@
 # ragheb-mostafa-portfolio
 
-The one-page portfolio of Ragheb Mostafa, a single static HTML file and a single stylesheet, served by Vercel from `main`.
+The one-page portfolio of Ragheb Mostafa: static HTML, CSS and JavaScript with no build step and no backend, served by Vercel from `main`. Arabic (RTL) by default with an English toggle, dark/light themes, per-project image galleries, optional per-project YouTube videos, and a local owner-mode draft editor (`?admin=1`, browser-only, never publishes by itself).
 
 Live: https://my-portfolio-lake-five-42.vercel.app/
 
@@ -9,15 +9,18 @@ Live: https://my-portfolio-lake-five-42.vercel.app/
 1. Hero. One sentence about what he builds, two actions, and a coded Arabic reception screen that shows a real clinic queue.
 2. About. What he builds and runs, the call-center years, the stack, and a short tools list.
 3. Experience. Three roles with dates, newest first.
-4. Projects. Six systems, in a fixed order, each with one quiet status line.
+4. Projects. Seven systems, in a fixed order, each with a showcase gallery, details, and room for YouTube videos (promo, explainer, updates).
 5. Contact. WhatsApp, email, phone, LinkedIn, location.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `index.html` | All markup and copy. The only file to edit for content. |
+| `index.html` | Page structure and the small pre-paint theme/language script. |
+| `script.js` | All copy (Arabic/English), project data, rendering, galleries, project videos, owner mode. |
 | `style.css` | Every style, both themes, all breakpoints. Tokens at the top. |
+| `assets/projects/` | Designed showcase images for the project galleries (mock data only). |
+| `vercel.json` | Security response headers, including the Content-Security-Policy. |
 | `profile.jpg` | Portrait, kept for reuse. Not currently on the page. |
 | `og-image.jpg` | 1200x630 link preview, rendered from the live hero. |
 | `favicon.svg`, `apple-touch-icon.png` | Icons. |
@@ -25,7 +28,7 @@ Live: https://my-portfolio-lake-five-42.vercel.app/
 
 ## Editing
 
-- Content lives in `index.html`. Styling lives in `style.css`. There is no build step, no framework and no dependency to install.
+- Copy and project data live in `script.js` (the `UI` object and `DEFAULT_PROJECTS`). Structure lives in `index.html`, styling in `style.css`. There is no build step, no framework and no dependency to install.
 - Colours, type, spacing and radii are CSS custom properties at the top of `style.css`. Change them there, never inline.
 - Read `docs/DESIGN.md` before changing anything visual and `docs/CONTENT.md` before changing any words.
 - Read `docs/SECURITY.md` before adding a link, an image, or a new section.
@@ -35,9 +38,33 @@ Live: https://my-portfolio-lake-five-42.vercel.app/
 Two designed themes. Light is warm paper, dark is the same ramp inverted.
 
 - Automatic: `@media (prefers-color-scheme: dark)`.
-- Manual: the toggle in the header sets `data-theme` on `<html>` and stores the choice in `localStorage` under `theme`.
+- Manual: the toggle sets `data-theme` on `<html>` and stores the choice in `localStorage` under `portfolio-theme` (language under `portfolio-lang`).
 - The inline script in `<head>` applies a stored choice before paint, so there is no flash of the wrong theme.
 - Both dark blocks, the media query and the `[data-theme="dark"]` attribute, must stay identical. If you change one, change the other.
+
+## إضافة فيديو يوتيوب لمشروع — Adding a project video
+
+قناة يوتيوب: **Ragheb Systems** — https://www.youtube.com/@RaghebSystems
+
+كل مشروع يقدر يشيل فيديو واحد أو اتنين أو تلاتة أو أكتر (مثلًا فيديو تعريفي دقيقتين + شرح كامل ست دقايق). الفيديو بيشتغل جوه صفحة البورتفوليو نفسها بعد ما الزائر يدوس Play، ويوتيوب هو اللي بيخزّن الفيديو ويبثّه، فمفيش Backend ولا ملفات فيديو في الريبو.
+
+1. ارفع الفيديو على القناة وخلّيه **Public** أو **Unlisted** (مش Private)، وفعّل السماح بالتضمين **Allow embedding** من إعدادات الفيديو.
+2. انسخ الـ **ID** من رابط الفيديو: الجزء اللي بعد `watch?v=` أو بعد `youtu.be/` — 11 حرف/رقم بالظبط.
+3. افتح `script.js` ودور على `PROJECT_VIDEOS`، وحط سطر واحد جوه قائمة المشروع المطلوب:
+
+   ```js
+   'telecom-bundles': [
+     { youtubeVideoId: 'VIDEO_ID_HERE', type: 'promo', duration: '2:00',
+       title: bi('فيديو تعريفي بنظام تجار الباقات', 'Telecom bundle system promo') },
+     { youtubeVideoId: 'ANOTHER_ID_HERE', type: 'explainer', duration: '6:00',
+       title: bi('شرح كامل للنظام', 'Full system explainer') }
+   ],
+   ```
+
+4. `type` واحدة من `promo` (تعريفي) أو `explainer` (شرح كامل) أو `update` (تحديث)، و`duration` و`title` اختياريين. كرر السطر لكل فيديو إضافي.
+5. القائمة الفاضية `[]` معناها إن المشروع مش هيظهر له قسم فيديو خالص. لما يبقى فيه أكتر من فيديو، الزائر بيبدّل بينهم من أزرار صغيرة فوق المشغل.
+
+ملحوظة: تعديلات وضع المالك (`?admin=1`) مسودة محلية في المتصفح بس. إضافة فيديو للنشر الفعلي بتتعمل بتعديل `PROJECT_VIDEOS` في الكود زي ما هو موضح فوق.
 
 ## Local preview
 
@@ -49,9 +76,9 @@ Then open http://localhost:8000/. Opening `index.html` directly also works.
 
 ## Deploy
 
-Push to `main`. Vercel serves the files as they are; nothing is built.
+Work on a branch and open a pull request. Vercel builds a preview deployment for the PR; after Ragheb approves the preview, merge to `main` and Vercel serves production from `main`. Nothing is built; the files are served as they are.
 
-After every push, check the live page, not only the repository: fetch the live HTML and compare it with the file you committed, then look at 390, 768 and 1600 in both themes. A push is not a deploy until the live bytes match.
+After every merge, check the live page, not only the repository: fetch the live HTML/CSS/JS and compare them with the files you committed, check the security headers, then look at 390, 768 and 1600 in both themes and both languages. A push is not a deploy until the live bytes match.
 
 ## Attribution
 
