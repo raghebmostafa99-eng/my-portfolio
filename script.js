@@ -44,7 +44,8 @@
       details: 'تفاصيل المشروع', problem: 'المشكلة', solution: 'الحل والمنطق', strengths: 'نقاط القوة',
       techLabel: 'التقنيات', visit: 'زيارة المشروع', watchVideo: 'تشغيل الفيديو',
       videosTitle: 'فيديوهات المشروع', watchOnYouTube: 'شاهد على يوتيوب',
-      videoTypes: { promo: 'فيديو تعريفي', explainer: 'شرح كامل', update: 'تحديث' },
+      videoTypes: { promo: 'برومو', explainer: 'شرح كامل', update: 'تحديث' },
+      videoDescriptions: { promo: 'نظرة سريعة في دقيقتين', explainer: 'جولة كاملة في السيستم خطوة بخطوة', update: 'آخر تحديثات السيستم' },
       youtubeChannel: 'قناة يوتيوب Ragheb Systems',
       experienceTitle: 'الخبرة',
       experienceIntro: 'خبرة العمليات وقيادة الفرق هي الأساس اللي ببني عليه منطق الأنظمة: أفهم الشغل اليومي والأرقام قبل ما أحوّلها لنظام.',
@@ -137,7 +138,8 @@
       details: 'Project details', problem: 'The problem', solution: 'Solution & logic', strengths: 'Strengths',
       techLabel: 'Technologies', visit: 'Visit project', watchVideo: 'Play video',
       videosTitle: 'Project videos', watchOnYouTube: 'Watch on YouTube',
-      videoTypes: { promo: 'Promo video', explainer: 'Full explainer', update: 'Update' },
+      videoTypes: { promo: 'Promo', explainer: 'Full explainer', update: 'Update' },
+      videoDescriptions: { promo: 'A quick two-minute look', explainer: 'A complete step-by-step tour of the system', update: 'The latest system updates' },
       youtubeChannel: 'Ragheb Systems on YouTube',
       experienceTitle: 'Experience',
       experienceIntro: 'Operations and team-leadership experience is the foundation I build system logic on: I understand the daily work and the numbers before turning them into a system.',
@@ -372,7 +374,9 @@
     'deals-bot': [],
     'telecom-bundles': [
       { youtubeVideoId: 'BBljSCS89sA', type: 'promo', duration: '2:00',
-        title: bi('سيستم تجار باقات المحمول | ودّع الحسابات اليدوية', 'Mobile Bundle Merchant System | Promo') }
+        title: bi('سيستم تجار باقات المحمول | ودّع الحسابات اليدوية', 'Mobile Bundle Merchant System | Promo') },
+      { youtubeVideoId: '4Zsuw3xMJJQ', type: 'explainer', duration: '5:46',
+        title: bi('شرح كامل | سيستم تجار باقات المحمول — جولة خطوة بخطوة', 'Full Explainer | Mobile Bundle Merchant System') }
     ],
     'eco-med': [],
     'sales-analysis': []
@@ -638,6 +642,8 @@
     var stage = el('div', 'project-video-stage');
     section.appendChild(stage);
     var footer = el('div', 'project-video-footer');
+    var description = el('p', 'project-video-description');
+    footer.appendChild(description);
     var fallback = el('a', 'project-video-fallback');
     fallback.target = '_blank'; fallback.rel = 'noopener noreferrer';
     footer.appendChild(fallback);
@@ -657,6 +663,9 @@
       fallback.href = 'https://www.youtube.com/watch?v=' + video.youtubeVideoId;
       fallback.textContent = t().watchOnYouTube + (lang === 'ar' ? ' ←' : ' →');
       fallback.setAttribute('aria-label', t().watchOnYouTube + ': ' + title);
+      description.textContent = (video.type && t().videoDescriptions[video.type]) || '';
+      description.className = 'project-video-description' + (video.type ? ' is-' + video.type : '');
+      stage.className = 'project-video-stage' + (video.type ? ' is-' + video.type : '');
       tabs.forEach(function (tab, i) {
         tab.classList.toggle('active', i === selected);
         tab.setAttribute('aria-selected', i === selected ? 'true' : 'false');
@@ -697,7 +706,7 @@
     }
     videos.forEach(function (video, i) {
       if (!tabList) return;
-      var tab = el('button', 'project-video-tab', chipLabel(video));
+      var tab = el('button', 'project-video-tab' + (video.type ? ' is-' + video.type : ''), chipLabel(video));
       tab.type = 'button';
       tab.setAttribute('role', 'tab');
       tab.setAttribute('aria-label', videoTitle(video));
