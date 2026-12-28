@@ -370,7 +370,10 @@
     'neuro-clinic': [],
     'my-life': [],
     'deals-bot': [],
-    'telecom-bundles': [],
+    'telecom-bundles': [
+      { youtubeVideoId: 'BBljSCS89sA', type: 'promo', duration: '2:00',
+        title: bi('سيستم تجار باقات المحمول | ودّع الحسابات اليدوية', 'Mobile Bundle Merchant System | Promo') }
+    ],
     'eco-med': [],
     'sales-analysis': []
   };
