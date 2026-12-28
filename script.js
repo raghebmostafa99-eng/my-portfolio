@@ -368,7 +368,10 @@
      القائمة الفاضية [] معناها إن المشروع ده مش هيظهر له أي قسم فيديو.
      الفيديو بيشتغل جوه الصفحة بعد ما الزائر يدوس Play، من غير Backend. */
   var PROJECT_VIDEOS = {
-    'pediatric-clinic': [],
+    'pediatric-clinic': [
+      { youtubeVideoId: 'fnLME7VN1ps', type: 'promo', duration: '2:00',
+        title: bi('سيستم عيادة الأطفال | لسه ماشية بالورق؟', 'Pediatric Clinic System | Promo') }
+    ],
     'neuro-clinic': [],
     'my-life': [],
     'deals-bot': [],
