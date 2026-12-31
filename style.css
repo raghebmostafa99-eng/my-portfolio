@@ -609,3 +609,13 @@ body.viewer-mode .project-owner-media{display:none!important}
   .lightbox,.lightbox-panel{transition:none}
   .lightbox-panel{transform:none}
 }
+
+/* ===== Hero name slow gradient (GradientText idea, pure CSS) ===== */
+.hero-name{
+  background-size:200% 100%;background-position:0% 50%;
+  animation:brightenIn 1.35s ease .18s forwards,heroGradientShift 10s ease-in-out 1.8s infinite alternate;
+}
+@keyframes heroGradientShift{from{background-position:0% 50%}to{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){
+  .hero-name{animation:none;opacity:1;filter:none;background-position:0% 50%}
+}
