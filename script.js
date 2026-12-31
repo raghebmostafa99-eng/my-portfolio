@@ -768,17 +768,27 @@
   }
   function openLightbox(images, index, title) {
     lightboxState = { images: images, index: index, title: title || '' };
-    byId('lightbox').hidden = false;
+    var lb = byId('lightbox');
+    if (lightboxCloseTimer) { clearTimeout(lightboxCloseTimer); lightboxCloseTimer = null; }
+    lb.hidden = false;
     document.body.classList.add('lightbox-open');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { lb.classList.add('open'); }); });
     byId('lightboxClose').setAttribute('aria-label', t().closeImage);
     byId('lightboxPrev').setAttribute('aria-label', t().galleryPrev);
     byId('lightboxNext').setAttribute('aria-label', t().galleryNext);
     showLightboxImage(index);
     byId('lightboxClose').focus();
   }
+  var lightboxCloseTimer = null;
   function closeLightbox() {
-    byId('lightbox').hidden = true;
+    var lb = byId('lightbox');
+    if (lb.hidden) return;
+    lb.classList.remove('open');
     document.body.classList.remove('lightbox-open');
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) { lb.hidden = true; return; }
+    if (lightboxCloseTimer) clearTimeout(lightboxCloseTimer);
+    lightboxCloseTimer = setTimeout(function () { lb.hidden = true; lightboxCloseTimer = null; }, 230);
   }
 
   function buildVideoSlide(project) {
