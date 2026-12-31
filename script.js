@@ -14,6 +14,7 @@
       langToggle: 'English', langLabel: 'Switch to English',
       ownerEntry: 'إدارة المشاريع', addMedia: 'إضافة صور وفيديو لهذا المشروع', adminBadge: 'وضع المالك', previewAsClient: 'معاينة كعميل', galleryPrev: 'الصورة السابقة', galleryNext: 'الصورة التالية', galleryOf: 'من', enlargeImage: 'تكبير الصورة', closeImage: 'إغلاق الصورة',
       greeting: 'أهلًا، أنا', heroRole: 'مقدم أنظمة وحلول رقمية',
+      heroValue: 'سيستم يسهّل عليك شغلك', heroValueSub: 'ابني شغلك وموقعك بالطريقة اللي تريحك',
       heroTagline: 'أقدم أنظمة عملية تحل مشكلة حقيقية في الشغل اليومي، بمنطق واضح وأمان ودقة، وتكون جاهزة للاستخدام الفعلي مش مجرد شكل حلو.',
       roles: ['أنظمة عيادات وأعمال', 'بوتات Telegram وأتمتة', 'تطبيقات عملية وآمنة', 'تقارير ولوحات متابعة'],
       whatsapp: 'واتساب', call: 'اتصال', viewProjects: 'شوف المشاريع',
@@ -108,6 +109,7 @@
       langToggle: 'العربية', langLabel: 'التبديل إلى العربية',
       ownerEntry: 'Manage projects', addMedia: 'Add images & video to this project', adminBadge: 'Owner mode', previewAsClient: 'Preview as client', galleryPrev: 'Previous image', galleryNext: 'Next image', galleryOf: 'of', enlargeImage: 'Enlarge image', closeImage: 'Close image',
       greeting: "Hello, I'm", heroRole: 'Digital Systems & Solutions Provider',
+      heroValue: 'A system that makes your work easier', heroValueSub: 'Build your work and website the way that suits you',
       heroTagline: 'I deliver practical systems that solve a real problem in daily work — with clear logic, security, and accuracy — ready for real use, not just a nice-looking screen.',
       roles: ['Clinic & business systems', 'Telegram bots & automation', 'Practical, secure apps', 'Reports & dashboards'],
       whatsapp: 'WhatsApp', call: 'Call', viewProjects: 'View projects',
@@ -571,6 +573,21 @@
     return n;
   }
   function byId(id) { return document.getElementById(id); }
+  /* Real inline SVG icons (no icon font / external dependency) */
+  var PHONE_PATH = 'M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z';
+  function svgIcon(inner) {
+    return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">' + inner + '</svg>';
+  }
+  var ICONS = {
+    whatsapp: svgIcon('<path d="M12 2.2A9.8 9.8 0 0 0 3.6 17.3L2.2 21.8l4.6-1.3A9.8 9.8 0 1 0 12 2.2zm0 1.9a7.9 7.9 0 1 1-4 14.7l-.3-.2-2.7.8.8-2.6-.2-.3A7.9 7.9 0 0 1 12 4.1z"/><g transform="translate(6.4 6.4) scale(.47)"><path d="' + PHONE_PATH + '"/></g>'),
+    youtube: svgIcon('<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.5.4 7.8.4 7.8.4s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/>'),
+    phone: svgIcon('<path d="' + PHONE_PATH + '"/>'),
+    mail: svgIcon('<path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>'),
+    grid: svgIcon('<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>'),
+    linkedin: svgIcon('<path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/>'),
+    pin: svgIcon('<path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>')
+  };
+
   function clear(node) { while (node && node.firstChild) node.removeChild(node.firstChild); }
 
   /* YouTube video IDs are exactly 11 characters: letters, digits, - and _. */
@@ -1028,6 +1045,104 @@
     }
   }
 
+
+  /* About: lines start blurred and sharpen one by one while scrolling.
+     Progress follows each rendered line's viewport position, so scrolling
+     back up softly blurs the lower lines again. Reduced motion: all clear. */
+  var aboutReveal = { lines: [], current: new WeakMap(), target: new WeakMap(), raf: 0, snapped: false, bound: false };
+  function aboutClamp01(v) { return Math.max(0, Math.min(1, v)); }
+  function splitAboutParagraph(p) {
+    if (!p.getClientRects().length || !p.clientWidth) return false;
+    var original = p.dataset.aboutOriginal || p.textContent.replace(/\s+/g, ' ').trim();
+    if (!original) return false;
+    p.dataset.aboutOriginal = original;
+    p.setAttribute('aria-label', original);
+    p.textContent = '';
+    var words = original.split(' ');
+    var wordSpans = words.map(function (word, i) {
+      var span = document.createElement('span');
+      span.textContent = word;
+      p.appendChild(span);
+      if (i < words.length - 1) p.appendChild(document.createTextNode(' '));
+      return span;
+    });
+    var grouped = [], lastTop = null;
+    wordSpans.forEach(function (span, i) {
+      var top = span.offsetTop;
+      if (lastTop === null || Math.abs(top - lastTop) > 3) { grouped.push([]); lastTop = top; }
+      grouped[grouped.length - 1].push(words[i]);
+    });
+    p.textContent = '';
+    grouped.forEach(function (lineWords, i) {
+      var line = el('span', 'about-line', lineWords.join(' '));
+      line.setAttribute('aria-hidden', 'true');
+      p.appendChild(line);
+      if (i < grouped.length - 1) p.appendChild(document.createTextNode(' '));
+    });
+    p.dataset.aboutSplitWidth = String(p.clientWidth);
+    return true;
+  }
+  function paintAboutLines() {
+    aboutReveal.raf = 0;
+    var moving = false;
+    aboutReveal.lines.forEach(function (line) {
+      var t = aboutReveal.target.get(line) || 0;
+      var c = aboutReveal.current.has(line) ? aboutReveal.current.get(line) : t;
+      c += (t - c) * 0.18;
+      if (Math.abs(t - c) < 0.002) c = t; else moving = true;
+      aboutReveal.current.set(line, c);
+      line.style.setProperty('--about-p', c.toFixed(3));
+    });
+    if (moving) aboutReveal.raf = requestAnimationFrame(paintAboutLines);
+  }
+  function updateAboutReveal(snap) {
+    if (!aboutReveal.lines.length) return;
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var start = vh * 0.70, end = vh * 0.24;
+    aboutReveal.lines.forEach(function (line) {
+      if (reduced) { aboutReveal.target.set(line, 1); return; }
+      var p = aboutClamp01((start - line.getBoundingClientRect().top) / (start - end));
+      aboutReveal.target.set(line, p * p * (3 - 2 * p));
+    });
+    if (snap || reduced) {
+      aboutReveal.lines.forEach(function (line) {
+        aboutReveal.current.set(line, aboutReveal.target.get(line) || 0);
+      });
+      aboutReveal.snapped = true;
+    }
+    if (!aboutReveal.raf) aboutReveal.raf = requestAnimationFrame(paintAboutLines);
+  }
+  function initAboutReveal(force) {
+    var section = byId('about'), text = byId('aboutText');
+    if (!section || !text) return;
+    if (!aboutReveal.bound) {
+      aboutReveal.bound = true;
+      var resizeTimer = 0;
+      window.addEventListener('scroll', function () {
+        if (byId('about').classList.contains('active')) updateAboutReveal(false);
+      }, { passive: true });
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () { initAboutReveal(true); }, 140);
+      }, { passive: true });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { initAboutReveal(true); });
+      }
+      var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (mq && mq.addEventListener) mq.addEventListener('change', function () { updateAboutReveal(true); });
+    }
+    if (!section.classList.contains('active')) return;
+    var changed = false;
+    text.querySelectorAll('p').forEach(function (p) {
+      var needs = force || !p.querySelector('.about-line') ||
+        p.dataset.aboutSplitWidth !== String(p.clientWidth);
+      if (needs && splitAboutParagraph(p)) changed = true;
+    });
+    aboutReveal.lines = Array.prototype.slice.call(text.querySelectorAll('.about-line'));
+    updateAboutReveal(changed || !aboutReveal.snapped);
+  }
+
   /* ================= Rendering ================= */
   var NAV = [
     ['home', '⌂'], ['about', '◉'], ['services', '▣'], ['projects', '▦'],
@@ -1040,13 +1155,15 @@
     var grid = byId('projectsGrid'); clear(grid);
     projects.forEach(function (project) {
       var card = el('article', 'project-card' + (project.featured ? ' featured' : ''));
+      var head = el('div', 'project-head');
+      if (pick(project.kicker)) head.appendChild(el('p', 'project-kicker', pick(project.kicker)));
+      var title = el('h3', 'project-title', pick(project.title));
+      if (/^[\x00-\x7F\s·&.-]+$/.test(pick(project.title))) { title.dir = 'ltr'; title.lang = 'en'; }
+      head.appendChild(title);
+      card.appendChild(head);
       var media = buildMedia(project);
       card.appendChild(media || buildMock(project));
       var info = el('div', 'project-info');
-      if (pick(project.kicker)) info.appendChild(el('p', 'project-kicker', pick(project.kicker)));
-      var title = el('h3', 'project-title', pick(project.title));
-      if (/^[\x00-\x7F\s·&.-]+$/.test(pick(project.title))) { title.dir = 'ltr'; title.lang = 'en'; }
-      info.appendChild(title);
       if (pick(project.desc)) info.appendChild(el('p', 'project-desc', pick(project.desc)));
       if (project.tags && project.tags.length) {
         var tags = el('div', 'project-tags');
@@ -1124,6 +1241,9 @@
       btn.textContent = '🌐 ' + u.langToggle;
       btn.setAttribute('aria-label', u.langLabel);
     });
+    document.querySelectorAll('.mobile-controls [data-lang-toggle]').forEach(function (btn) {
+      btn.textContent = lang === 'ar' ? 'EN' : 'عربي';
+    });
     document.querySelectorAll('[data-owner-open]').forEach(function (btn) { btn.textContent = '✎ ' + u.ownerEntry; });
     document.querySelectorAll('[data-youtube-link]').forEach(function (link) {
       link.setAttribute('aria-label', u.youtubeChannel);
@@ -1139,6 +1259,8 @@
 
     byId('heroGreeting').textContent = u.greeting;
     byId('heroRole').textContent = u.heroRole;
+    byId('heroValue').textContent = u.heroValue;
+    byId('heroValueSub').textContent = u.heroValueSub;
     byId('heroTagline').textContent = u.heroTagline;
     byId('typedRole').textContent = u.roles[0];
 
@@ -1147,14 +1269,14 @@
       var a = el('a', 'btn-action ' + cls);
       a.href = href;
       if (href.indexOf('http') === 0) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-      var i = el('i', '', icon); i.setAttribute('aria-hidden', 'true');
-      a.appendChild(i); a.appendChild(document.createTextNode(' ' + label));
+      a.innerHTML = ICONS[icon] || '';
+      a.appendChild(document.createTextNode(' ' + label));
       if (page) a.addEventListener('click', function (ev) { ev.preventDefault(); showPage(page, true); });
       actions.appendChild(a);
     }
-    action('https://wa.me/201146880558', 'btn-wa', '✆', u.whatsapp);
-    action('tel:01500029764', 'btn-call', '☎', u.call);
-    action('#projects', 'btn-projects', '▦', u.viewProjects, 'projects');
+    action('#projects', 'btn-projects', 'grid', u.viewProjects, 'projects');
+    action('https://wa.me/201146880558', 'btn-wa', 'whatsapp', u.whatsapp);
+    action('tel:01500029764', 'btn-call', 'phone', u.call);
 
     var points = byId('heroPoints'); clear(points);
     u.heroPoints.forEach(function (p) {
@@ -1216,19 +1338,19 @@
     byId('contactIntro').textContent = u.contactIntro;
     var cg = byId('contactGrid'); clear(cg);
     var contacts = [
-      { href: 'https://wa.me/201146880558', icon: '✆', cls: 'whatsapp', label: u.contact.whatsapp, value: '0114 688 0558', ltr: true },
-      { href: 'tel:01500029764', icon: '☎', cls: 'phone', label: u.contact.call, value: '0150 002 9764', ltr: true },
-      { href: 'mailto:raghebmostafa99@gmail.com', icon: '✉', cls: 'email', label: u.contact.email, value: 'raghebmostafa99@gmail.com', ltr: true },
-      { href: 'https://www.linkedin.com/in/ragheb-mostafa-', icon: 'in', cls: 'linkedin', label: 'LinkedIn', value: 'Ragheb Mostafa', ltr: true },
-      { href: 'https://www.youtube.com/@RaghebSystems', icon: '▶', cls: 'youtube', label: u.contact.youtube, value: 'Ragheb Systems', ltr: true },
-      { href: '', icon: '⚲', cls: 'location', label: u.contact.location, value: u.contact.locationValue, ltr: false }
+      { href: 'https://wa.me/201146880558', icon: 'whatsapp', cls: 'whatsapp', label: u.contact.whatsapp, value: '0114 688 0558', ltr: true },
+      { href: 'tel:01500029764', icon: 'phone', cls: 'phone', label: u.contact.call, value: '0150 002 9764', ltr: true },
+      { href: 'mailto:raghebmostafa99@gmail.com', icon: 'mail', cls: 'email', label: u.contact.email, value: 'raghebmostafa99@gmail.com', ltr: true },
+      { href: 'https://www.linkedin.com/in/ragheb-mostafa-', icon: 'linkedin', cls: 'linkedin', label: 'LinkedIn', value: 'Ragheb Mostafa', ltr: true },
+      { href: 'https://www.youtube.com/@RaghebSystems', icon: 'youtube', cls: 'youtube', label: u.contact.youtube, value: 'Ragheb Systems', ltr: true },
+      { href: '', icon: 'pin', cls: 'location', label: u.contact.location, value: u.contact.locationValue, ltr: false }
     ];
     contacts.forEach(function (c) {
       var card = c.href ? el('a', 'contact-card') : el('div', 'contact-card');
       if (c.href) { card.href = c.href; if (c.href.indexOf('http') === 0) { card.target = '_blank'; card.rel = 'noopener noreferrer'; } }
       var iconWrap = el('div', 'contact-icon ' + c.cls);
-      var icon = el('i', '', c.icon); icon.setAttribute('aria-hidden', 'true');
-      iconWrap.appendChild(icon); card.appendChild(iconWrap);
+      iconWrap.innerHTML = ICONS[c.icon] || '';
+      card.appendChild(iconWrap);
       var body = el('div');
       body.appendChild(el('div', 'contact-label', c.label));
       var value = el('div', 'contact-value', c.value);
@@ -1240,6 +1362,7 @@
     renderOwnerTexts();
     restartTyping();
     initReveal();
+    initAboutReveal(false);
   }
 
   function restartTyping() {
@@ -1284,6 +1407,7 @@
     closeSidebar();
     window.scrollTo(0, 0);
     initReveal();
+    requestAnimationFrame(function () { initAboutReveal(false); });
     if (updateHash && window.history && window.history.replaceState) {
       var qs = window.location.search || '';
       window.history.replaceState(null, '', qs + '#' + pageId);
@@ -1303,6 +1427,9 @@
     document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
       btn.textContent = currentTheme() === 'light' ? t().themeToDark : t().themeToLight;
       btn.setAttribute('aria-label', t().themeLabel);
+    });
+    document.querySelectorAll('.mobile-controls [data-theme-toggle]').forEach(function (btn) {
+      btn.textContent = currentTheme() === 'light' ? '☾' : '☀';
     });
   }
   document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
