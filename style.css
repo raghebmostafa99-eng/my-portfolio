@@ -585,3 +585,14 @@ body.viewer-mode .project-owner-media{display:none!important}
 @media (prefers-reduced-motion:reduce){
   .project-video-tab,.project-video-play{transition:none}
 }
+
+/* ===== Vanilla scroll reveal (IntersectionObserver) ===== */
+.reveal-init{opacity:0;transform:translateY(18px)}
+.reveal-init.reveal-in{
+  opacity:1;transform:translateY(0);
+  transition:opacity .55s ease var(--reveal-delay,0ms),transform .55s cubic-bezier(.22,.61,.36,1) var(--reveal-delay,0ms);
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal-init{opacity:1;transform:none}
+  .reveal-init.reveal-in{transition:none}
+}
