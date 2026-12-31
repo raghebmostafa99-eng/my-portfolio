@@ -1057,13 +1057,15 @@
     var grid = byId('projectsGrid'); clear(grid);
     projects.forEach(function (project) {
       var card = el('article', 'project-card' + (project.featured ? ' featured' : ''));
+      var head = el('div', 'project-head');
+      if (pick(project.kicker)) head.appendChild(el('p', 'project-kicker', pick(project.kicker)));
+      var title = el('h3', 'project-title', pick(project.title));
+      if (/^[\x00-\x7F\s·&.-]+$/.test(pick(project.title))) { title.dir = 'ltr'; title.lang = 'en'; }
+      head.appendChild(title);
+      card.appendChild(head);
       var media = buildMedia(project);
       card.appendChild(media || buildMock(project));
       var info = el('div', 'project-info');
-      if (pick(project.kicker)) info.appendChild(el('p', 'project-kicker', pick(project.kicker)));
-      var title = el('h3', 'project-title', pick(project.title));
-      if (/^[\x00-\x7F\s·&.-]+$/.test(pick(project.title))) { title.dir = 'ltr'; title.lang = 'en'; }
-      info.appendChild(title);
       if (pick(project.desc)) info.appendChild(el('p', 'project-desc', pick(project.desc)));
       if (project.tags && project.tags.length) {
         var tags = el('div', 'project-tags');
@@ -1140,6 +1142,9 @@
     document.querySelectorAll('[data-lang-toggle]').forEach(function (btn) {
       btn.textContent = '🌐 ' + u.langToggle;
       btn.setAttribute('aria-label', u.langLabel);
+    });
+    document.querySelectorAll('.mobile-controls [data-lang-toggle]').forEach(function (btn) {
+      btn.textContent = lang === 'ar' ? 'EN' : 'عربي';
     });
     document.querySelectorAll('[data-owner-open]').forEach(function (btn) { btn.textContent = '✎ ' + u.ownerEntry; });
     document.querySelectorAll('[data-youtube-link]').forEach(function (link) {
@@ -1322,6 +1327,9 @@
     document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
       btn.textContent = currentTheme() === 'light' ? t().themeToDark : t().themeToLight;
       btn.setAttribute('aria-label', t().themeLabel);
+    });
+    document.querySelectorAll('.mobile-controls [data-theme-toggle]').forEach(function (btn) {
+      btn.textContent = currentTheme() === 'light' ? '☾' : '☀';
     });
   }
   document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
