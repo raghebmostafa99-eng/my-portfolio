@@ -573,6 +573,21 @@
     return n;
   }
   function byId(id) { return document.getElementById(id); }
+  /* Real inline SVG icons (no icon font / external dependency) */
+  var PHONE_PATH = 'M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z';
+  function svgIcon(inner) {
+    return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">' + inner + '</svg>';
+  }
+  var ICONS = {
+    whatsapp: svgIcon('<path d="M12 2.2A9.8 9.8 0 0 0 3.6 17.3L2.2 21.8l4.6-1.3A9.8 9.8 0 1 0 12 2.2zm0 1.9a7.9 7.9 0 1 1-4 14.7l-.3-.2-2.7.8.8-2.6-.2-.3A7.9 7.9 0 0 1 12 4.1z"/><g transform="translate(6.4 6.4) scale(.47)"><path d="' + PHONE_PATH + '"/></g>'),
+    youtube: svgIcon('<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.5.4 7.8.4 7.8.4s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/>'),
+    phone: svgIcon('<path d="' + PHONE_PATH + '"/>'),
+    mail: svgIcon('<path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>'),
+    grid: svgIcon('<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>'),
+    linkedin: svgIcon('<path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/>'),
+    pin: svgIcon('<path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>')
+  };
+
   function clear(node) { while (node && node.firstChild) node.removeChild(node.firstChild); }
 
   /* YouTube video IDs are exactly 11 characters: letters, digits, - and _. */
@@ -1151,14 +1166,14 @@
       var a = el('a', 'btn-action ' + cls);
       a.href = href;
       if (href.indexOf('http') === 0) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-      var i = el('i', '', icon); i.setAttribute('aria-hidden', 'true');
-      a.appendChild(i); a.appendChild(document.createTextNode(' ' + label));
+      a.innerHTML = ICONS[icon] || '';
+      a.appendChild(document.createTextNode(' ' + label));
       if (page) a.addEventListener('click', function (ev) { ev.preventDefault(); showPage(page, true); });
       actions.appendChild(a);
     }
-    action('#projects', 'btn-projects', '▦', u.viewProjects, 'projects');
-    action('https://wa.me/201146880558', 'btn-wa', '✆', u.whatsapp);
-    action('tel:01500029764', 'btn-call', '☎', u.call);
+    action('#projects', 'btn-projects', 'grid', u.viewProjects, 'projects');
+    action('https://wa.me/201146880558', 'btn-wa', 'whatsapp', u.whatsapp);
+    action('tel:01500029764', 'btn-call', 'phone', u.call);
 
     var points = byId('heroPoints'); clear(points);
     u.heroPoints.forEach(function (p) {
@@ -1220,19 +1235,19 @@
     byId('contactIntro').textContent = u.contactIntro;
     var cg = byId('contactGrid'); clear(cg);
     var contacts = [
-      { href: 'https://wa.me/201146880558', icon: '✆', cls: 'whatsapp', label: u.contact.whatsapp, value: '0114 688 0558', ltr: true },
-      { href: 'tel:01500029764', icon: '☎', cls: 'phone', label: u.contact.call, value: '0150 002 9764', ltr: true },
-      { href: 'mailto:raghebmostafa99@gmail.com', icon: '✉', cls: 'email', label: u.contact.email, value: 'raghebmostafa99@gmail.com', ltr: true },
-      { href: 'https://www.linkedin.com/in/ragheb-mostafa-', icon: 'in', cls: 'linkedin', label: 'LinkedIn', value: 'Ragheb Mostafa', ltr: true },
-      { href: 'https://www.youtube.com/@RaghebSystems', icon: '▶', cls: 'youtube', label: u.contact.youtube, value: 'Ragheb Systems', ltr: true },
-      { href: '', icon: '⚲', cls: 'location', label: u.contact.location, value: u.contact.locationValue, ltr: false }
+      { href: 'https://wa.me/201146880558', icon: 'whatsapp', cls: 'whatsapp', label: u.contact.whatsapp, value: '0114 688 0558', ltr: true },
+      { href: 'tel:01500029764', icon: 'phone', cls: 'phone', label: u.contact.call, value: '0150 002 9764', ltr: true },
+      { href: 'mailto:raghebmostafa99@gmail.com', icon: 'mail', cls: 'email', label: u.contact.email, value: 'raghebmostafa99@gmail.com', ltr: true },
+      { href: 'https://www.linkedin.com/in/ragheb-mostafa-', icon: 'linkedin', cls: 'linkedin', label: 'LinkedIn', value: 'Ragheb Mostafa', ltr: true },
+      { href: 'https://www.youtube.com/@RaghebSystems', icon: 'youtube', cls: 'youtube', label: u.contact.youtube, value: 'Ragheb Systems', ltr: true },
+      { href: '', icon: 'pin', cls: 'location', label: u.contact.location, value: u.contact.locationValue, ltr: false }
     ];
     contacts.forEach(function (c) {
       var card = c.href ? el('a', 'contact-card') : el('div', 'contact-card');
       if (c.href) { card.href = c.href; if (c.href.indexOf('http') === 0) { card.target = '_blank'; card.rel = 'noopener noreferrer'; } }
       var iconWrap = el('div', 'contact-icon ' + c.cls);
-      var icon = el('i', '', c.icon); icon.setAttribute('aria-hidden', 'true');
-      iconWrap.appendChild(icon); card.appendChild(iconWrap);
+      iconWrap.innerHTML = ICONS[c.icon] || '';
+      card.appendChild(iconWrap);
       var body = el('div');
       body.appendChild(el('div', 'contact-label', c.label));
       var value = el('div', 'contact-value', c.value);
