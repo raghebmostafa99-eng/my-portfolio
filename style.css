@@ -108,25 +108,35 @@ body::after{bottom:-200px;inset-inline-end:-100px;width:500px;height:500px;backg
 .subsection-title{font-size:1.25rem;font-weight:800;margin:2.2rem 0 1rem}
 
 /* Hero */
-#home{padding-top:4vh}
+#home{padding-top:2.5vh}
 .hero-greeting{color:var(--accent);font-weight:700;font-size:1.05rem;margin-bottom:.5rem}
 .hero-name{
-  font-family:'Poppins','Cairo',sans-serif;font-size:clamp(2.8rem,6vw,4.5rem);font-weight:900;line-height:1.08;
-  margin-bottom:1rem;text-align:right;background:var(--hero-gradient);
+  font-family:'Poppins','Cairo',sans-serif;font-size:clamp(2.4rem,4.6vw,3.6rem);font-weight:900;line-height:1.08;
+  margin-bottom:.35rem;text-align:right;background:var(--hero-gradient);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
 }
-.hero-role{font-size:clamp(1.35rem,3vw,1.9rem);font-weight:800;margin-bottom:1rem}
-.hero-tagline{color:var(--text-muted);font-size:1.15rem;max-width:640px;line-height:1.9}
+.hero-role{font-size:1.05rem;color:var(--text-muted);font-weight:700;margin-bottom:1.6rem}
+.hero-value{max-width:760px;margin-bottom:1.1rem}
+.hero-value h2{
+  font-size:clamp(2rem,4.4vw,3.3rem);font-weight:900;line-height:1.35;
+  background:var(--accent-gradient);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+.hero-value p{font-size:clamp(1.1rem,2vw,1.35rem);font-weight:800;color:var(--text);margin-top:.35rem}
+.hero-tagline{color:var(--text-muted);font-size:1.02rem;max-width:620px;line-height:1.9}
+.hero-tagline br{display:none}
+.typed-role{display:block;width:fit-content;margin-bottom:.55rem}
 .typed-role{color:var(--accent);font-weight:800;border-inline-end:2px solid var(--accent);padding-inline-end:5px;animation:blink .8s step-end infinite}
 @keyframes blink{50%{border-color:transparent}}
-.action-buttons{display:flex;gap:14px;flex-wrap:wrap;margin-top:2rem}
-.btn-action{padding:12px 24px;border-radius:12px;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:10px;font-size:.95rem;transition:all .3s ease;cursor:pointer}
+.action-buttons{display:flex;gap:14px;flex-wrap:wrap;margin-top:1.7rem}
+.btn-action{padding:13px 26px;border-radius:14px;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:10px;font-size:.95rem;transition:all .3s ease;cursor:pointer}
 .btn-action:hover{transform:translateY(-3px);box-shadow:var(--glow)}
 .btn-wa{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff}
-.btn-call{background:var(--accent-gradient);color:#fff}
-.btn-projects{background:var(--bg-card);color:var(--text);border:1px solid var(--border)}
-.btn-projects:hover{border-color:var(--accent);color:var(--accent)}
-.hero-points{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2.6rem;max-width:920px}
+.btn-call{background:var(--bg-card);color:var(--text);border:1px solid var(--border)}
+.btn-call:hover{border-color:var(--accent);color:var(--accent)}
+.btn-projects{background:var(--accent-gradient);color:#fff;border:0;box-shadow:0 8px 26px rgba(0,210,255,.22)}
+.btn-projects:hover{color:#fff}
+.hero-points{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2.2rem;max-width:920px}
 .hero-points div{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem 1.3rem;backdrop-filter:blur(10px)}
 .hero-points strong{display:block;font-size:1.02rem;margin-bottom:.35rem}
 .hero-points span{color:var(--text-muted);font-size:.92rem;line-height:1.75}
@@ -237,14 +247,18 @@ a.contact-card:hover{border-color:rgba(0,210,255,.35);transform:translateY(-4px)
   html[dir="rtl"] .sidebar{transform:translateX(100%)}
   .sidebar.active{transform:translateX(0)}
   .main-content{margin-inline-start:0;padding:5.2rem 5% 3rem}
-  .hero-name{font-size:clamp(2.3rem,9vw,3.5rem)}
+  .hero-name{font-size:clamp(2rem,8.5vw,2.7rem)}
+  .hero-role{margin-bottom:1.25rem}
+  .hero-value h2{font-size:clamp(1.45rem,6.6vw,2rem);line-height:1.5;white-space:nowrap}
   .projects-grid{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr}
 }
 @media (max-width:480px){
   .main-content{padding:5.2rem 4% 2rem}
-  .action-buttons{flex-direction:column}
-  .btn-action{justify-content:center}
+  .action-buttons{flex-direction:row;flex-wrap:wrap}
+  .btn-action{flex:1 1 42%;justify-content:center;padding:12px 14px}
+  .btn-projects{flex-basis:100%}
+  .hero-points{grid-template-columns:1fr;margin-top:1.8rem}
   .theme-toggle-mobile span{display:none}
   .theme-toggle-mobile{padding:10px 12px}
   .section-title{font-size:1.8rem}

@@ -14,6 +14,7 @@
       langToggle: 'English', langLabel: 'Switch to English',
       ownerEntry: 'إدارة المشاريع', addMedia: 'إضافة صور وفيديو لهذا المشروع', adminBadge: 'وضع المالك', previewAsClient: 'معاينة كعميل', galleryPrev: 'الصورة السابقة', galleryNext: 'الصورة التالية', galleryOf: 'من', enlargeImage: 'تكبير الصورة', closeImage: 'إغلاق الصورة',
       greeting: 'أهلًا، أنا', heroRole: 'مقدم أنظمة وحلول رقمية',
+      heroValue: 'سيستم يسهّل عليك شغلك', heroValueSub: 'ابني شغلك وموقعك بالطريقة اللي تريحك',
       heroTagline: 'أقدم أنظمة عملية تحل مشكلة حقيقية في الشغل اليومي، بمنطق واضح وأمان ودقة، وتكون جاهزة للاستخدام الفعلي مش مجرد شكل حلو.',
       roles: ['أنظمة عيادات وأعمال', 'بوتات Telegram وأتمتة', 'تطبيقات عملية وآمنة', 'تقارير ولوحات متابعة'],
       whatsapp: 'واتساب', call: 'اتصال', viewProjects: 'شوف المشاريع',
@@ -108,6 +109,7 @@
       langToggle: 'العربية', langLabel: 'التبديل إلى العربية',
       ownerEntry: 'Manage projects', addMedia: 'Add images & video to this project', adminBadge: 'Owner mode', previewAsClient: 'Preview as client', galleryPrev: 'Previous image', galleryNext: 'Next image', galleryOf: 'of', enlargeImage: 'Enlarge image', closeImage: 'Close image',
       greeting: "Hello, I'm", heroRole: 'Digital Systems & Solutions Provider',
+      heroValue: 'A system that makes your work easier', heroValueSub: 'Build your work and website the way that suits you',
       heroTagline: 'I deliver practical systems that solve a real problem in daily work — with clear logic, security, and accuracy — ready for real use, not just a nice-looking screen.',
       roles: ['Clinic & business systems', 'Telegram bots & automation', 'Practical, secure apps', 'Reports & dashboards'],
       whatsapp: 'WhatsApp', call: 'Call', viewProjects: 'View projects',
@@ -1139,6 +1141,8 @@
 
     byId('heroGreeting').textContent = u.greeting;
     byId('heroRole').textContent = u.heroRole;
+    byId('heroValue').textContent = u.heroValue;
+    byId('heroValueSub').textContent = u.heroValueSub;
     byId('heroTagline').textContent = u.heroTagline;
     byId('typedRole').textContent = u.roles[0];
 
@@ -1152,9 +1156,9 @@
       if (page) a.addEventListener('click', function (ev) { ev.preventDefault(); showPage(page, true); });
       actions.appendChild(a);
     }
+    action('#projects', 'btn-projects', '▦', u.viewProjects, 'projects');
     action('https://wa.me/201146880558', 'btn-wa', '✆', u.whatsapp);
     action('tel:01500029764', 'btn-call', '☎', u.call);
-    action('#projects', 'btn-projects', '▦', u.viewProjects, 'projects');
 
     var points = byId('heroPoints'); clear(points);
     u.heroPoints.forEach(function (p) {
