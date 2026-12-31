@@ -370,7 +370,9 @@
   var PROJECT_VIDEOS = {
     'pediatric-clinic': [
       { youtubeVideoId: 'fnLME7VN1ps', type: 'promo', duration: '2:00',
-        title: bi('سيستم عيادة الأطفال | لسه ماشية بالورق؟', 'Pediatric Clinic System | Promo') }
+        title: bi('سيستم عيادة الأطفال | لسه ماشية بالورق؟', 'Pediatric Clinic System | Promo') },
+      { youtubeVideoId: 'pwby5Si0ZbM', type: 'explainer', duration: '6:41',
+        title: bi('شرح كامل | سيستم عيادة الأطفال', 'Pediatric Clinic System | Full explainer') }
     ],
     'neuro-clinic': [],
     'my-life': [],
