@@ -1046,9 +1046,10 @@
   }
 
 
-  /* About: lines start blurred and sharpen one by one while scrolling.
-     Progress follows each rendered line's viewport position, so scrolling
-     back up softly blurs the lower lines again. Reduced motion: all clear. */
+  /* About: sharp lines start barely visible and clarify one by one while
+     scrolling (opacity only). Progress follows each rendered line's viewport
+     position, so scrolling back up fades the lower lines again.
+     Reduced motion: all clear. */
   var aboutReveal = { lines: [], current: new WeakMap(), target: new WeakMap(), raf: 0, snapped: false, bound: false };
   function aboutClamp01(v) { return Math.max(0, Math.min(1, v)); }
   function splitAboutParagraph(p) {

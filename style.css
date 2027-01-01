@@ -51,15 +51,15 @@ body::after{bottom:-200px;inset-inline-end:-100px;width:500px;height:500px;backg
 @keyframes floatOrb{from{transform:translate(0,0) scale(1)}to{transform:translate(-60px,90px) scale(1.15)}}
 @keyframes floatOrb2{from{transform:translate(0,0) scale(1)}to{transform:translate(50px,-70px) scale(1.1)}}
 
-/* Intro brighten: text starts very faint/dark, gradually brightens into view.
-   Ends at full opacity/contrast; disabled for reduced motion. */
-.brighten{opacity:0;filter:brightness(.25) blur(3px);animation:brightenIn 1.35s ease forwards}
+/* Intro brighten: sharp text starts barely visible, opacity only.
+   Ends at full opacity; disabled for reduced motion. */
+.brighten{opacity:.1;animation:brightenIn 1.35s ease forwards}
 .brighten-1{animation-delay:.05s}.brighten-2{animation-delay:.18s}.brighten-3{animation-delay:.32s}
 .brighten-4{animation-delay:.46s}.brighten-5{animation-delay:.60s}.brighten-6{animation-delay:.74s}
 @keyframes brightenIn{
-  0%{opacity:0;filter:brightness(.2) blur(4px);transform:translateY(14px)}
-  55%{opacity:.45;filter:brightness(.65) blur(1.5px)}
-  100%{opacity:1;filter:brightness(1) blur(0);transform:translateY(0)}
+  0%{opacity:.1;transform:translateY(4px)}
+  55%{opacity:.55}
+  100%{opacity:1;transform:translateY(0)}
 }
 
 /* Sidebar */
@@ -281,7 +281,7 @@ a.contact-card:hover{border-color:rgba(0,210,255,.35);transform:translateY(-4px)
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .brighten{opacity:1;filter:none;transform:none}
+  .brighten{opacity:1;transform:none}
   .typed-role{animation:none}
 }
 
@@ -644,13 +644,13 @@ body.viewer-mode .project-owner-media{display:none!important}
 }
 @keyframes heroGradientShift{from{background-position:0% 50%}to{background-position:100% 50%}}
 @media (prefers-reduced-motion:reduce){
-  .hero-name{animation:none;opacity:1;filter:none;background-position:0% 50%}
+  .hero-name{animation:none;opacity:1;background-position:0% 50%}
 }
 
-/* ===== Home: lines sharpen one by one (chic blur reveal) ===== */
+/* ===== Home: sharp lines clarify one by one, opacity only ===== */
 @keyframes homeLineReveal{
-  from{opacity:.08;filter:blur(10px);transform:translateY(14px)}
-  to{opacity:1;filter:blur(0);transform:translateY(0)}
+  from{opacity:.1;transform:translateY(4px)}
+  to{opacity:1;transform:translateY(0)}
 }
 #home.active .hero-greeting,#home.active .hero-role,#home.active .hero-value,
 #home.active .hero-tagline,#home.active .action-buttons,#home.active .hero-points{
@@ -671,15 +671,14 @@ body.viewer-mode .project-owner-media{display:none!important}
 #about{padding-bottom:48vh}
 .about-line{
   display:block;
-  opacity:calc(.13 + (.87 * var(--about-p,0)));
-  filter:blur(calc((1 - var(--about-p,0)) * 6px));
-  transform:translateY(calc((1 - var(--about-p,0)) * 7px));
+  opacity:calc(.1 + (.9 * var(--about-p,0)));
+  transform:translateY(calc((1 - var(--about-p,0)) * 4px));
 }
 @media (prefers-reduced-motion:reduce){
   #home.active .hero-greeting,#home.active .hero-name,#home.active .hero-role,
   #home.active .hero-value,#home.active .hero-tagline,
   #home.active .action-buttons,#home.active .hero-points{
-    animation:none;filter:none;opacity:1;transform:none;
+    animation:none;opacity:1;transform:none;
   }
-  .about-line{opacity:1!important;filter:none!important;transform:none!important}
+  .about-line{opacity:1!important;transform:none!important}
 }
