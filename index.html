@@ -46,9 +46,11 @@
   <button class="control-toggle" type="button" data-theme-toggle></button>
 </div>
 
+<div class="sidebar-scrim" id="sidebarScrim" hidden></div>
 <nav class="sidebar" id="sidebar">
-  <div class="profile-img-container"><span class="profile-initials" dir="ltr" lang="en" aria-hidden="true">RM</span>
-    <img src="profile.jpg" alt="Ragheb Mostafa" width="110" height="110">
+  <div class="sidebar-brand" dir="ltr" lang="en">
+    <span class="sidebar-mark" aria-hidden="true">RS</span>
+    <span class="sidebar-wordmark">Ragheb <strong>Systems</strong></span>
   </div>
   <h2 class="sidebar-name" dir="ltr" lang="en">Ragheb Mostafa</h2>
   <p class="sidebar-role" id="sidebarRole"></p>
@@ -69,19 +71,20 @@
 
 <main class="main-content">
   <section id="home" class="page-section active" aria-labelledby="hero-name">
-    <p class="hero-greeting brighten brighten-1" id="heroGreeting"></p>
-    <h1 class="hero-name brighten brighten-2" id="hero-name" dir="ltr" lang="en">Ragheb Mostafa</h1>
-    <p class="hero-role brighten brighten-3" id="heroRole"></p>
-    <div class="hero-value brighten brighten-4">
+    <figure class="hero-photo"><img src="assets/profile-hero.svg" alt="Ragheb Mostafa" width="640" height="800" fetchpriority="high"></figure>
+    <p class="hero-greeting" id="heroGreeting"></p>
+    <h1 class="hero-name" id="hero-name" dir="ltr" lang="en">Ragheb Mostafa</h1>
+    <p class="hero-role" id="heroRole"></p>
+    <div class="hero-value">
       <h2 id="heroValue"></h2>
       <p id="heroValueSub"></p>
     </div>
-    <p class="hero-tagline brighten brighten-4">
+    <p class="hero-tagline">
       <span class="typed-role" id="typedRole"></span><br><br>
       <span id="heroTagline"></span>
     </p>
-    <div class="action-buttons brighten brighten-5" id="heroActions"></div>
-    <div class="hero-points brighten brighten-6" id="heroPoints"></div>
+    <div class="action-buttons" id="heroActions"></div>
+    <div class="hero-points" id="heroPoints"></div>
   </section>
 
   <section id="about" class="page-section" aria-labelledby="about-title">
