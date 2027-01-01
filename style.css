@@ -661,17 +661,15 @@ body.viewer-mode .project-owner-media{display:none!important}
   .sidebar-scrim[hidden]{display:none}
   .sidebar-scrim.visible{opacity:1}
   body.drawer-open{overflow:hidden}
-  .hero-photo{position:relative;inset:auto;float:inline-end;width:132px;aspect-ratio:1;border-radius:50%;padding:3px;margin:.2rem 0 .8rem 1rem}
+  .hero-photo{position:relative;inset:auto;float:inline-end;width:180px;aspect-ratio:1;border-radius:50%;padding:3px;margin:.2rem 0 .8rem 1rem}
   html[dir="rtl"] .hero-photo{margin:.2rem 1rem .8rem 0}
   .hero-photo img{border-radius:50%;object-position:center 12%}
   #home .hero-greeting,#home .hero-name,#home .hero-role,#home .hero-value,#home .hero-tagline,#home .action-buttons{max-width:none}
   #home .action-buttons{clear:both}
 }
 @media (max-width:480px){
-  .hero-photo{width:112px}
+  .hero-photo{width:168px}
 }
 
 .sidebar-brand{display:flex;flex-direction:column;align-items:center;gap:.65rem;margin-bottom:1.1rem;text-align:center}
 .sidebar-mark{width:64px;height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-family:'Poppins','Cairo',sans-serif;font-size:1.45rem;font-weight:800;letter-spacing:.04em;color:#fff;background:var(--accent-gradient);box-shadow:0 14px 34px rgba(0,210,255,.22)}
-.sidebar-wordmark{font-family:'Poppins','Cairo',sans-serif;font-size:1.02rem;font-weight:600;letter-spacing:.02em;color:var(--text)}
-.sidebar-wordmark strong{font-weight:800;background:var(--accent-gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
