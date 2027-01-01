@@ -723,3 +723,32 @@ body.viewer-mode .project-owner-media{display:none!important}
   .admin-tabs{gap:6px}
   .admin-tab{padding:8px 11px;font-size:.86rem}
 }
+
+/* Admin projects: list cards OR single editor, never both */
+.admin-projects-count{color:var(--text-muted);font-weight:800;align-self:center}
+.admin-projects-empty{margin-top:1rem}
+.admin-project-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;margin:1rem 0}
+.admin-project-card{display:flex;flex-direction:column;overflow:hidden;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.admin-project-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--glow)}
+.admin-project-card-media{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:var(--bg-main);cursor:pointer;overflow:hidden}
+.admin-project-card-img{width:100%;height:100%;object-fit:cover;display:block}
+.admin-project-card-noimg{display:flex;align-items:center;justify-content:center;height:100%;font-size:3rem;color:var(--accent)}
+.admin-project-badge{position:absolute;top:10px;inset-inline-start:10px;padding:4px 10px;border-radius:999px;background:var(--accent-gradient);color:#fff;font-size:.78rem;font-weight:900}
+.admin-project-card-body{padding:1rem 1rem .4rem}
+.admin-project-card-kicker{color:var(--accent);font-size:.82rem;font-weight:800;margin-bottom:.25rem}
+.admin-project-card-title{display:block;width:100%;padding:0;border:0;background:none;color:var(--text);font-family:inherit;font-size:1.05rem;font-weight:900;line-height:1.6;text-align:start;cursor:pointer}
+.admin-project-card-title:hover{color:var(--accent)}
+.admin-project-card-meta{color:var(--text-muted);font-size:.85rem;margin-top:.3rem}
+.admin-project-card-actions{display:flex;gap:6px;flex-wrap:wrap;padding:.8rem 1rem 1rem;margin-top:auto}
+.admin-project-card-actions .owner-btn:disabled{opacity:.35;cursor:not-allowed}
+.admin-editor-bar{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:1rem 0 .4rem}
+.admin-editor-current{font-weight:900;font-size:1.05rem}
+.admin-project-form{margin-top:.8rem}
+@media (max-width:640px){
+  .admin-project-cards{grid-template-columns:1fr}
+  .admin-project-card-actions .owner-btn{padding:9px 13px}
+  .admin-editor-bar{gap:.6rem}
+}
+@media (prefers-reduced-motion:reduce){.admin-project-card{transition:none}.admin-project-card:hover{transform:none}}
+.admin-section-text{margin-top:1.4rem;border-top:1px solid var(--border);padding-top:1rem}
+.admin-section-text>summary{cursor:pointer;font-weight:900;color:var(--accent);margin-bottom:1rem}

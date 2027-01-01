@@ -2208,6 +2208,15 @@
     });
     videosDraft = out;
   }
+  function scrollAdminTop() {
+    var overlay = byId('adminOverlay');
+    if (overlay) overlay.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function closeProjectEditor() {
+    editingSlug = null; originalSlug = null; projectFormOpen = false;
+    renderAdmin();
+    scrollAdminTop();
+  }
   function openProjectEditor(project) {
     projectFormOpen = true;
     editingSlug = project ? project.id : null;
@@ -2217,62 +2226,113 @@
     videosDraft = project ? clone(project.videos || []) : [];
     adminTab = 'projects';
     renderAdmin();
-    var form = byId('adminProjectForm');
-    if (form) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    scrollAdminTop();
   }
   function renderProjectsTab(panel) {
+    /* One view at a time: either the project list, or a single
+       project's editor. Never both stacked together. */
+    if (projectFormOpen) {
+      var project = draftProjects.filter(function (p) { return p.id === editingSlug; })[0] || null;
+      var backBar = el('div', 'admin-editor-bar');
+      var back = el('button', 'owner-btn', adminLang === 'ar' ? '→ رجوع لقائمة المشاريع' : '← Back to projects');
+      back.type = 'button';
+      back.addEventListener('click', closeProjectEditor);
+      backBar.appendChild(back);
+      backBar.appendChild(el('span', 'admin-editor-current',
+        project ? (pick(project.title) || project.id) : adminText('مشروع جديد', 'New project')));
+      panel.appendChild(backBar);
+      renderProjectForm(panel, project);
+      return;
+    }
+
     var intro = el('p', 'owner-notice', adminText(
-      'الحفظ بينشر فورًا للعملاء. البرومو بيظهر الأول، والشرح الكامل بعده حسب ترتيب الفيديوهات هنا.',
-      'Saving publishes instantly. Promo appears first, then the full explainer, in the video order here.'));
+      'اختار مشروع من القائمة عشان تعدله لوحده. الترتيب والتمييز والحذف من الكارت نفسه، وكل حفظ بينشر فورًا للعملاء.',
+      'Pick one project to edit it on its own. Reorder, feature and delete from its card; every save publishes instantly.'));
     panel.appendChild(intro);
     var toolbar = el('div', 'owner-toolbar');
     var add = el('button', 'owner-btn primary', adminText('＋ مشروع جديد', '＋ New project'));
     add.type = 'button';
     add.addEventListener('click', function () { openProjectEditor(null); });
     toolbar.appendChild(add);
+    toolbar.appendChild(el('span', 'admin-projects-count',
+      draftProjects.length + ' ' + adminText('مشروع', 'projects')));
     panel.appendChild(toolbar);
 
-    var list = el('div', 'owner-list admin-project-list');
+    if (!draftProjects.length) {
+      panel.appendChild(el('p', 'owner-notice admin-projects-empty',
+        adminText('مفيش مشاريع لسه. دوس «مشروع جديد» عشان تضيف أول مشروع.',
+                  'No projects yet. Use “New project” to add the first one.')));
+      return;
+    }
+
+    var list = el('div', 'admin-project-cards');
     draftProjects.forEach(function (project, index) {
-      var row = el('div', 'owner-row' + (editingSlug === project.id ? ' editing' : ''));
-      row.appendChild(el('span', 'owner-row-title',
-        (project.featured ? '★ ' : '') + (pick(project.title) || project.id)));
-      var actions = el('div', 'owner-row-actions');
-      function btn(label, fn, danger) {
-        var b = el('button', 'owner-btn small' + (danger ? ' danger-ghost' : ''), label);
-        b.type = 'button'; b.addEventListener('click', fn); actions.appendChild(b);
+      var card = el('article', 'admin-project-card');
+      var cover = orderedImages(project).filter(function (i) { return i.kind === 'url' && i.url; })[0];
+      var media = el('button', 'admin-project-card-media');
+      media.type = 'button';
+      media.setAttribute('aria-label', adminText('تعديل ', 'Edit ') + (pick(project.title) || project.id));
+      if (cover) {
+        var img = el('img', 'admin-project-card-img');
+        img.src = cover.url; img.alt = ''; img.loading = 'lazy';
+        media.appendChild(img);
+      } else {
+        media.appendChild(el('span', 'admin-project-card-noimg', '▦'));
       }
-      btn('↑', function () { moveDraftProject(index, -1); });
-      btn('↓', function () { moveDraftProject(index, 1); });
-      btn(project.featured ? adminText('إلغاء التمييز', 'Unfeature') : adminText('مميز', 'Feature'), function () {
+      if (project.featured) media.appendChild(el('span', 'admin-project-badge', '★ ' + adminText('مميز', 'Featured')));
+      media.addEventListener('click', function () { openProjectEditor(project); });
+      card.appendChild(media);
+
+      var body = el('div', 'admin-project-card-body');
+      if (pick(project.kicker)) body.appendChild(el('p', 'admin-project-card-kicker', pick(project.kicker)));
+      var titleBtn = el('button', 'admin-project-card-title', pick(project.title) || project.id);
+      titleBtn.type = 'button';
+      titleBtn.addEventListener('click', function () { openProjectEditor(project); });
+      body.appendChild(titleBtn);
+      var meta = [];
+      meta.push(adminText('الترتيب ', 'Order ') + (index + 1));
+      meta.push((project.images || []).length + ' ' + adminText('صورة', 'images'));
+      meta.push((project.videos || []).length + ' ' + adminText('فيديو', 'videos'));
+      body.appendChild(el('p', 'admin-project-card-meta', meta.join(' · ')));
+      card.appendChild(body);
+
+      var actions = el('div', 'admin-project-card-actions');
+      function btn(label, fn, opts) {
+        opts = opts || {};
+        var b = el('button', 'owner-btn small' + (opts.primary ? ' primary' : '') + (opts.danger ? ' danger-ghost' : ''), label);
+        b.type = 'button';
+        if (opts.title) { b.title = opts.title; b.setAttribute('aria-label', opts.title); }
+        if (opts.disabled) b.disabled = true;
+        b.addEventListener('click', fn);
+        actions.appendChild(b);
+        return b;
+      }
+      btn(adminText('✎ تعديل', '✎ Edit'), function () { openProjectEditor(project); }, { primary: true });
+      btn('↑', function () { moveDraftProject(index, -1); },
+        { title: adminText('تحريك لفوق', 'Move up'), disabled: index === 0 });
+      btn('↓', function () { moveDraftProject(index, 1); },
+        { title: adminText('تحريك لتحت', 'Move down'), disabled: index === draftProjects.length - 1 });
+      btn(project.featured ? '★' : '☆', function () {
         project.featured = !project.featured;
         publishDraftProjects(adminText('اتحدث المشروع المميز ✅', 'Featured updated ✅'));
-      });
-      btn(adminText('تعديل', 'Edit'), function () { openProjectEditor(project); });
+      }, { title: project.featured ? adminText('إلغاء التمييز', 'Unfeature') : adminText('تمييز المشروع', 'Feature project') });
       btn(adminText('حذف', 'Delete'), function () {
-        if (!window.confirm(adminText('حذف المشروع نهائيًا من الموقع؟', 'Delete this project from the site?'))) return;
+        if (!window.confirm(adminText('حذف «', 'Delete “') + (pick(project.title) || project.id) +
+            adminText('» نهائيًا من الموقع؟', '” from the site?'))) return;
         setAdminStatus(adminText('بنحذف…', 'Deleting…'));
         adminFetch('/rest/v1/projects?slug=eq.' + encodeURIComponent(project.id), { method: 'DELETE' })
           .then(function () {
             draftProjects.splice(index, 1);
             projects = clone(draftProjects);
-            if (editingSlug === project.id) { editingSlug = null; originalSlug = null; projectFormOpen = false; }
             renderAll(); showPage(currentPage, false);
             setAdminStatus(adminText('اتحذف المشروع ✅', 'Project deleted ✅'));
             renderAdmin();
           }).catch(function (err) { setAdminStatus(adminText('الحذف فشل: ', 'Delete failed: ') + err.message); });
-      }, true);
-      row.appendChild(actions);
-      list.appendChild(row);
+      }, { danger: true });
+      card.appendChild(actions);
+      list.appendChild(card);
     });
     panel.appendChild(list);
-
-    var project = draftProjects.filter(function (p) { return p.id === editingSlug; })[0] || null;
-    if (editingSlug === null && originalSlug === null && !byId('adminProjectForm')) {
-      /* editor appears after choosing edit/new */
-    }
-    if (!projectFormOpen) return;
-    renderProjectForm(panel, project);
   }
   function moveDraftProject(index, delta) {
     var target = index + delta;
@@ -2391,12 +2451,9 @@
     var save = el('button', 'owner-btn primary', adminText('حفظ ونشر المشروع', 'Save & publish project'));
     save.type = 'submit';
     actions.appendChild(save);
-    var cancel = el('button', 'owner-btn', adminText('إلغاء', 'Cancel'));
+    var cancel = el('button', 'owner-btn', adminText('رجوع من غير حفظ', 'Back without saving'));
     cancel.type = 'button';
-    cancel.addEventListener('click', function () {
-      editingSlug = null; originalSlug = null; projectFormOpen = false;
-      renderAdmin();
-    });
+    cancel.addEventListener('click', closeProjectEditor);
     actions.appendChild(cancel);
     form.appendChild(actions);
 
@@ -2449,10 +2506,9 @@
       }).then(function () {
         remoteState.projectsEmpty = false;
         projects = clone(draftProjects);
-        editingSlug = slug; originalSlug = slug;
         renderAll(); showPage(currentPage, false);
         setAdminStatus(adminText('اتنشر المشروع على الموقع ✅', 'Project published ✅'));
-        renderAdmin();
+        closeProjectEditor();
       }).catch(function (err) {
         setAdminStatus(adminText('النشر فشل: ', 'Publish failed: ') + err.message);
       });
@@ -2589,8 +2645,14 @@
 
     var panel = el('div', 'admin-panel');
     if (adminTab === 'projects') {
-      renderContentTab(panel);
       renderProjectsTab(panel);
+      if (!projectFormOpen) {
+        var sectionText = el('details', 'admin-section-text');
+        sectionText.appendChild(el('summary', '',
+          adminText('نصوص عنوان قسم المشاريع', 'Projects section heading text')));
+        renderContentTab(sectionText);
+        panel.appendChild(sectionText);
+      }
     } else {
       renderContentTab(panel);
     }
