@@ -1,0 +1,25 @@
+name: Supabase keepalive
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: supabase-keepalive
+  cancel-in-progress: false
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping Supabase REST (public read)
+        env:
+          SUPABASE_URL: https://xkqzabasatsuqprlowli.supabase.co
+          SUPABASE_PUBLISHABLE_KEY: sb_publishable_bRXjVNYxPgUu2NxEwUt5ig_sgArp9F9
+        run: |
+          for i in 1 2 3; do
+            curl --fail-with-body --silent --show-error --retry 3 --retry-delay 10 -H "apikey: ${SUPABASE_PUBLISHABLE_KEY}" -H "Authorization: Bearer ${SUPABASE_PUBLISHABLE_KEY}" "${SUPABASE_URL}/rest/v1/site_content?select=id&limit=1"
+            echo
+          done
+          echo "Supabase keepalive OK"
