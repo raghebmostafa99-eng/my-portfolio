@@ -195,6 +195,10 @@
     }
   };
 
+  UI.ar.heroName = 'Ragheb Mostafa';
+  UI.en.heroName = 'Ragheb Mostafa';
+  UI.ar.ownerEntry = 'إدارة الموقع';
+  UI.en.ownerEntry = 'Site admin';
   function bi(ar, en) { return { ar: ar, en: en }; }
   function proj(o) {
     o.images = Array.isArray(o.images) ? o.images : (o.image ? [o.image] : []);
@@ -426,6 +430,8 @@
   function uid() { return 'p-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8); }
   function safeUrl(u) {
     if (!u) return '';
+    var raw = String(u).trim();
+    if (/^(assets\/|profile\.jpg$|og-image\.jpg$|favicon\.svg$)/.test(raw)) return raw;
     try {
       var parsed = new URL(String(u).trim(), window.location.href);
       if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.href;
@@ -493,10 +499,8 @@
     } catch (e) { /* fall through to defaults */ }
     return clone(DEFAULT_PROJECTS);
   }
-  var projects = loadProjects();
-  function saveProjects() {
-    try { localStorage.setItem(LS_PROJECTS, JSON.stringify(projects)); } catch (e) { /* storage full/private */ }
-  }
+  var projects = clone(DEFAULT_PROJECTS);
+  function saveProjects() { /* publishing now happens through Supabase admin */ }
 
   /* IndexedDB for uploaded image/video blobs */
   var idbPromise = null;
@@ -1201,14 +1205,7 @@
       if (isAdmin) {
         var mediaBtn = el('button', 'project-owner-media', '＋ ' + t().addMedia);
         mediaBtn.type = 'button';
-        mediaBtn.addEventListener('click', function () {
-          openOwner();
-          openForm(project);
-          setTimeout(function () {
-            var galleryField = document.querySelector('.gallery-field');
-            if (galleryField) galleryField.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }, 80);
-        });
+        mediaBtn.addEventListener('click', function () { openAdminProject(project); });
         info.appendChild(mediaBtn);
       }
       card.appendChild(info);
@@ -1255,9 +1252,12 @@
     byId('adminBanner').hidden = !isAdmin;
     byId('adminBadge').textContent = '● ' + u.adminBadge;
     byId('previewAsClient').textContent = u.previewAsClient;
-    byId('ownerPreviewClient').textContent = u.previewAsClient;
     syncThemeButtons();
 
+    byId('sidebarName').textContent = u.heroName || 'Ragheb Mostafa';
+    byId('hero-name').textContent = u.heroName || 'Ragheb Mostafa';
+    var heroPhoto = byId('heroPhoto');
+    if (heroPhoto) heroPhoto.src = (typeof siteContent !== 'undefined' && siteContent.profilePhoto) || 'assets/profile-hero.svg';
     byId('heroGreeting').textContent = u.greeting;
     byId('heroRole').textContent = u.heroRole;
     byId('heroValue').textContent = u.heroValue;
@@ -1276,8 +1276,8 @@
       actions.appendChild(a);
     }
     action('#projects', 'btn-projects', 'grid', u.viewProjects, 'projects');
-    action('https://wa.me/201146880558', 'btn-wa', 'whatsapp', u.whatsapp);
-    action('tel:01500029764', 'btn-call', 'phone', u.call);
+    action('https://wa.me/' + siteContent.contactLinks.whatsappNumber, 'btn-wa', 'whatsapp', u.whatsapp);
+    action('tel:' + siteContent.contactLinks.callNumber, 'btn-call', 'phone', u.call);
 
     var points = byId('heroPoints'); clear(points);
     u.heroPoints.forEach(function (p) {
@@ -1338,12 +1338,13 @@
     byId('contact-title').textContent = u.contactTitle;
     byId('contactIntro').textContent = u.contactIntro;
     var cg = byId('contactGrid'); clear(cg);
+    var links = siteContent.contactLinks;
     var contacts = [
-      { href: 'https://wa.me/201146880558', icon: 'whatsapp', cls: 'whatsapp', label: u.contact.whatsapp, value: '0114 688 0558', ltr: true },
-      { href: 'tel:01500029764', icon: 'phone', cls: 'phone', label: u.contact.call, value: '0150 002 9764', ltr: true },
-      { href: 'mailto:raghebmostafa99@gmail.com', icon: 'mail', cls: 'email', label: u.contact.email, value: 'raghebmostafa99@gmail.com', ltr: true },
-      { href: 'https://www.linkedin.com/in/ragheb-mostafa-', icon: 'linkedin', cls: 'linkedin', label: 'LinkedIn', value: 'Ragheb Mostafa', ltr: true },
-      { href: 'https://www.youtube.com/@RaghebSystems', icon: 'youtube', cls: 'youtube', label: u.contact.youtube, value: 'Ragheb Systems', ltr: true },
+      { href: 'https://wa.me/' + links.whatsappNumber, icon: 'whatsapp', cls: 'whatsapp', label: u.contact.whatsapp, value: links.whatsappDisplay, ltr: true },
+      { href: 'tel:' + links.callNumber, icon: 'phone', cls: 'phone', label: u.contact.call, value: links.callDisplay, ltr: true },
+      { href: 'mailto:' + links.email, icon: 'mail', cls: 'email', label: u.contact.email, value: links.email, ltr: true },
+      { href: safeUrl(links.linkedin), icon: 'linkedin', cls: 'linkedin', label: 'LinkedIn', value: u.heroName || 'Ragheb Mostafa', ltr: true },
+      { href: safeUrl(links.youtube), icon: 'youtube', cls: 'youtube', label: u.contact.youtube, value: 'Ragheb Systems', ltr: true },
       { href: '', icon: 'pin', cls: 'location', label: u.contact.location, value: u.contact.locationValue, ltr: false }
     ];
     contacts.forEach(function (c) {
@@ -1360,7 +1361,6 @@
       cg.appendChild(card);
     });
     byId('footerText').textContent = u.footer;
-    renderOwnerTexts();
     restartTyping();
     initReveal();
     initAboutReveal(false);
@@ -1531,238 +1531,1101 @@
     });
   });
 
-  /* ================= Owner mode (local draft) ================= */
-  var overlay = byId('ownerOverlay');
-  var ownerForm = byId('ownerForm');
-  var editingId = null;
-  var formMedia = { video: null }; // current video while editing
-  var formImages = []; // gallery images while editing
-  var formCoverId = '';
-  var pendingImageFiles = {}; // temp image id -> File, saved to IndexedDB on submit
-  var pendingDeleteMediaIds = []; // uploaded media removed during this edit, deleted on save
+  /* ================= Supabase admin (full editor) =================
+     Public visitors read site_content/projects with the publishable key.
+     Row Level Security allows public SELECT only; writes require the
+     owner's Supabase Auth session. No service-role key exists in the site.
+     If Supabase is empty or unreachable, the exact static content above
+     remains on screen (fallback). */
+  var SUPABASE_URL = 'https://xkqzabasatsuqprlowli.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_bRXjVNYxPgUu2NxEwUt5ig_sgArp9F9';
+  var LS_SESSION = 'portfolio-admin-session-v1';
+  var DEFAULT_UI = clone(UI);
+  var DEFAULT_CONTACT_LINKS = {
+    whatsappNumber: '201146880558', whatsappDisplay: '0114 688 0558',
+    callNumber: '01500029764', callDisplay: '0150 002 9764',
+    email: 'raghebmostafa99@gmail.com',
+    linkedin: 'https://www.linkedin.com/in/ragheb-mostafa-',
+    youtube: 'https://www.youtube.com/@RaghebSystems'
+  };
+  var siteContent = { ui: null, profilePhoto: '', contactLinks: clone(DEFAULT_CONTACT_LINKS) };
+  var remoteState = { loaded: false, contentEmpty: true, projectsEmpty: true, error: '' };
+  var adminSession = null;
+  var adminLang = lang;
+  var adminTab = 'hero';
+  var draftContent = null;
+  var draftProjects = null;
+  var editingSlug = null;
+  var projectFormOpen = false;
+  var originalSlug = null;
+  var galleryDraft = [];
+  var coverDraft = '';
+  var videosDraft = [];
+  var adminStatusMsg = '';
+  var isLocalStub = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
+    params.get('stub') === '1';
 
-  function ownerStatus(msg) { byId('ownerStatus').textContent = msg || ''; }
-
-  function renderOwnerTexts() {
-    var o = t().owner;
-    byId('ownerTitle').textContent = o.title;
-    byId('ownerNotice').textContent = o.notice;
-    byId('ownerAdd').textContent = o.add;
-    byId('ownerExport').textContent = o.exportBtn;
-    byId('ownerImportLabel').textContent = o.importBtn;
-    byId('ownerReset').textContent = o.reset;
-    byId('ownerListTitle').textContent = o.listTitle;
-    byId('ownerSave').textContent = o.save;
-    byId('ownerCancel').textContent = o.cancel;
-    byId('galleryHelp').textContent = o.labels.galleryHelp;
-    byId('addGalleryUrl').textContent = o.labels.addGalleryUrl;
-    byId('galleryEmpty').textContent = o.labels.galleryEmpty;
-    byId('clearVideo').textContent = o.labels.clearVideo;
-    document.querySelectorAll('[data-label]').forEach(function (node) {
-      var key = node.getAttribute('data-label');
-      if (o.labels[key]) node.textContent = o.labels[key];
+  function deepMerge(target, source) {
+    if (!source || typeof source !== 'object') return target;
+    Object.keys(source).forEach(function (key) {
+      var value = source[key];
+      if (value && typeof value === 'object' && !Array.isArray(value) &&
+          target[key] && typeof target[key] === 'object' && !Array.isArray(target[key])) {
+        deepMerge(target[key], value);
+      } else if (value !== undefined) {
+        target[key] = clone(value);
+      }
     });
-    byId('ownerFormTitle').textContent = editingId ? o.editTitle : o.newTitle;
-    renderOwnerList();
+    return target;
+  }
+  function extractEditableUi(source) {
+    var skip = { dir: 1, menuOpen: 1, menuClose: 1, themeToLight: 1, themeToDark: 1,
+      themeLabel: 1, langToggle: 1, langLabel: 1, owner: 1, ownerEntry: 1, addMedia: 1,
+      adminBadge: 1, previewAsClient: 1, galleryPrev: 1, galleryNext: 1, galleryOf: 1,
+      enlargeImage: 1, closeImage: 1 };
+    var out = {};
+    Object.keys(source).forEach(function (key) { if (!skip[key]) out[key] = clone(source[key]); });
+    return out;
+  }
+  function currentContentData() {
+    return {
+      ui: { ar: extractEditableUi(UI.ar), en: extractEditableUi(UI.en) },
+      profilePhoto: siteContent.profilePhoto || '',
+      contactLinks: clone(siteContent.contactLinks || DEFAULT_CONTACT_LINKS)
+    };
+  }
+  function staticContentData() {
+    return {
+      ui: { ar: extractEditableUi(DEFAULT_UI.ar), en: extractEditableUi(DEFAULT_UI.en) },
+      profilePhoto: '',
+      contactLinks: clone(DEFAULT_CONTACT_LINKS)
+    };
+  }
+  function applySiteContent(data) {
+    UI = clone(DEFAULT_UI);
+    siteContent = { ui: null, profilePhoto: '', contactLinks: clone(DEFAULT_CONTACT_LINKS) };
+    if (data && typeof data === 'object' && Object.keys(data).length) {
+      if (data.ui) {
+        if (data.ui.ar) deepMerge(UI.ar, data.ui.ar);
+        if (data.ui.en) deepMerge(UI.en, data.ui.en);
+        siteContent.ui = clone(data.ui);
+      }
+      siteContent.profilePhoto = safeUrl(data.profilePhoto || '') || '';
+      if (data.contactLinks) deepMerge(siteContent.contactLinks, data.contactLinks);
+    }
+  }
+  function supabaseFetch(path, options, useAuth) {
+    options = options || {};
+    var headers = Object.assign({
+      apikey: SUPABASE_KEY,
+      Authorization: 'Bearer ' + (useAuth && adminSession ? adminSession.access_token : SUPABASE_KEY)
+    }, options.headers || {});
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, options.timeout || 12000) : null;
+    return fetch(SUPABASE_URL + path, Object.assign({}, options, {
+      headers: headers,
+      signal: controller ? controller.signal : undefined
+    })).then(function (res) {
+      if (timer) clearTimeout(timer);
+      return res.text().then(function (text) {
+        var body = null;
+        try { body = text ? JSON.parse(text) : null; } catch (e) { body = text; }
+        if (!res.ok) {
+          var msg = (body && (body.message || body.msg || body.error_description || body.error)) || ('HTTP ' + res.status);
+          var err = new Error(String(msg));
+          err.status = res.status; err.body = body;
+          throw err;
+        }
+        return body;
+      });
+    }).catch(function (err) { if (timer) clearTimeout(timer); throw err; });
+  }
+  function loadRemoteContent() {
+    if (isLocalStub) {
+      remoteState = { loaded: true, contentEmpty: true, projectsEmpty: true, error: '' };
+      return Promise.resolve(remoteState);
+    }
+    var contentReq = supabaseFetch('/rest/v1/site_content?id=eq.1&select=data', { timeout: 7000 })
+      .then(function (rows) {
+        var data = rows && rows[0] && rows[0].data;
+        remoteState.contentEmpty = !(data && Object.keys(data).length);
+        if (!remoteState.contentEmpty) applySiteContent(data);
+      });
+    var projectsReq = supabaseFetch('/rest/v1/projects?select=slug,sort,featured,data&order=sort.asc', { timeout: 7000 })
+      .then(function (rows) {
+        remoteState.projectsEmpty = !(rows && rows.length);
+        if (!remoteState.projectsEmpty) {
+          var list = rows.map(function (row) {
+            var p = normalizeProject(Object.assign({}, row.data || {}, {
+              id: row.slug, featured: !!row.featured
+            }));
+            return p;
+          }).filter(Boolean);
+          if (list.length) projects = list;
+          else remoteState.projectsEmpty = true;
+        }
+      });
+    return Promise.allSettled([contentReq, projectsReq]).then(function (results) {
+      remoteState.loaded = true;
+      var failed = results.filter(function (r) { return r.status === 'rejected'; });
+      remoteState.error = failed.length ? String(failed[0].reason && failed[0].reason.message || failed[0].reason) : '';
+      renderAll();
+      showPage(currentPage, false);
+      return remoteState;
+    });
   }
 
-  function renderOwnerList() {
-    var list = byId('ownerList'); if (!list) return; clear(list);
-    var layout = document.querySelector('.owner-layout');
-    if (layout) layout.classList.toggle('form-hidden', ownerForm.hidden);
-    projects.forEach(function (project, idx) {
-      var row = el('div', 'owner-row' + (project.id === editingId ? ' editing' : ''));
-      row.appendChild(el('span', 'owner-row-title', (idx + 1) + '. ' + (pick(project.title) || project.id)));
-      var actions = el('span', 'owner-row-actions');
-      function btn(label, title, fn, cls) {
-        var b = el('button', 'owner-btn small ' + (cls || ''), label);
-        b.type = 'button'; b.title = title; b.setAttribute('aria-label', title);
+  function saveSession(session) {
+    adminSession = session;
+    try {
+      if (session) localStorage.setItem(LS_SESSION, JSON.stringify(session));
+      else localStorage.removeItem(LS_SESSION);
+    } catch (e) { /* private mode */ }
+  }
+  function loadSession() {
+    if (isLocalStub) {
+      adminSession = { access_token: 'local-stub', refresh_token: 'local-stub',
+        expires_at: Math.floor(Date.now() / 1000) + 3600, user: { email: 'owner@local' } };
+      return Promise.resolve(adminSession);
+    }
+    try { adminSession = JSON.parse(localStorage.getItem(LS_SESSION) || 'null'); }
+    catch (e) { adminSession = null; }
+    if (!adminSession || !adminSession.access_token) { adminSession = null; return Promise.resolve(null); }
+    if (adminSession.expires_at && adminSession.expires_at * 1000 > Date.now() + 60000) {
+      return Promise.resolve(adminSession);
+    }
+    if (!adminSession.refresh_token) { saveSession(null); return Promise.resolve(null); }
+    return supabaseFetch('/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: adminSession.refresh_token })
+    }).then(function (data) {
+      saveSession(normalizeSession(data));
+      return adminSession;
+    }).catch(function () { saveSession(null); return null; });
+  }
+  function normalizeSession(data) {
+    return {
+      access_token: data.access_token,
+      refresh_token: data.refresh_token,
+      expires_at: data.expires_at || Math.floor(Date.now() / 1000) + (data.expires_in || 3600),
+      user: data.user || (adminSession && adminSession.user) || null
+    };
+  }
+  function adminFetch(path, options) {
+    if (isLocalStub) return Promise.resolve([]);
+    return loadSession().then(function (session) {
+      if (!session) throw new Error(lang === 'ar' ? 'سجل الدخول الأول' : 'Sign in first');
+      return supabaseFetch(path, options, true);
+    });
+  }
+  function uploadToStorage(file, folder) {
+    if (isLocalStub) return Promise.resolve(URL.createObjectURL(file));
+    var safeName = String(file.name || 'image').toLowerCase().replace(/[^a-z0-9._-]+/g, '-').slice(-80);
+    var path = folder + '/' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8) + '-' + safeName;
+    return adminFetch('/storage/v1/object/portfolio/' + path, {
+      method: 'POST',
+      headers: { 'Content-Type': file.type || 'application/octet-stream', 'x-upsert': 'true' },
+      body: file, timeout: 60000
+    }).then(function () {
+      return SUPABASE_URL + '/storage/v1/object/public/portfolio/' + path;
+    });
+  }
+  function deleteFromStorage(url) {
+    var marker = '/storage/v1/object/public/portfolio/';
+    var idx = String(url || '').indexOf(marker);
+    if (idx < 0 || isLocalStub) return Promise.resolve();
+    var path = String(url).slice(idx + marker.length);
+    return adminFetch('/storage/v1/object/portfolio/' + path, { method: 'DELETE' }).catch(function () {});
+  }
+
+  function adminText(ar, en) { return adminLang === 'ar' ? ar : en; }
+  function setAdminStatus(msg) {
+    adminStatusMsg = msg || '';
+    var node = byId('adminStatus');
+    if (node) node.textContent = adminStatusMsg;
+  }
+  function fieldWrap(label, input, full) {
+    var wrap = el('label', full ? 'full' : '');
+    wrap.appendChild(el('span', '', label));
+    wrap.appendChild(input);
+    return wrap;
+  }
+  function textInput(value, attrs) {
+    var input = el('input');
+    input.type = 'text'; input.value = value == null ? '' : value;
+    if (attrs) Object.keys(attrs).forEach(function (k) { input.setAttribute(k, attrs[k]); });
+    if (adminLang === 'en') input.dir = 'ltr';
+    return input;
+  }
+  function areaInput(value, rows, attrs) {
+    var input = el('textarea');
+    input.rows = rows || 3; input.value = value == null ? '' : value;
+    if (attrs) Object.keys(attrs).forEach(function (k) { input.setAttribute(k, attrs[k]); });
+    if (adminLang === 'en') input.dir = 'ltr';
+    return input;
+  }
+  function getPath(obj, path) {
+    return path.split('.').reduce(function (acc, key) { return acc == null ? acc : acc[key]; }, obj);
+  }
+  function setPath(obj, path, value) {
+    var parts = path.split('.');
+    var cur = obj;
+    parts.slice(0, -1).forEach(function (key) {
+      if (!cur[key] || typeof cur[key] !== 'object') cur[key] = {};
+      cur = cur[key];
+    });
+    cur[parts[parts.length - 1]] = value;
+  }
+  function valueToText(value, type) {
+    if (type === 'lines') return (value || []).join('\n');
+    if (type === 'paragraphs') return (value || []).join('\n\n');
+    if (type === 'pairs') return (value || []).map(function (p) { return (p[0] || '') + ' | ' + (p[1] || ''); }).join('\n');
+    return value == null ? '' : String(value);
+  }
+  function textToValue(text, type) {
+    text = String(text || '').trim();
+    if (type === 'lines') return text.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    if (type === 'paragraphs') return text.split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+    if (type === 'pairs') return text.split('\n').map(function (line) {
+      var idx = line.indexOf('|');
+      if (idx < 0) return [line.trim(), ''];
+      return [line.slice(0, idx).trim(), line.slice(idx + 1).trim()];
+    }).filter(function (p) { return p[0] || p[1]; });
+    return text;
+  }
+
+  var CONTENT_TABS = [
+    ['hero', 'الرئيسية', 'Hero'], ['about', 'عني', 'About'], ['services', 'خدماتي', 'Services'],
+    ['projects', 'المشاريع', 'Projects'], ['experience', 'الخبرة', 'Experience'],
+    ['process', 'طريقة الشغل', 'Process'], ['contact', 'تواصل', 'Contact']
+  ];
+  var CONTENT_FIELDS = {
+    hero: [
+      ['title', 'عنوان تبويب المتصفح', 'Browser title', 'text'],
+      ['meta', 'وصف محركات البحث', 'Meta description', 'textarea'],
+      ['heroName', 'الاسم', 'Name', 'text'],
+      ['sidebarRole', 'الدور في الشريط الجانبي', 'Sidebar role', 'textarea'],
+      ['greeting', 'التحية', 'Greeting', 'text'],
+      ['heroRole', 'الدور تحت الاسم', 'Role under name', 'text'],
+      ['heroValue', 'العنوان الرئيسي', 'Main headline', 'text'],
+      ['heroValueSub', 'السطر تحت العنوان', 'Sub-headline', 'text'],
+      ['heroTagline', 'النبذة', 'Tagline', 'textarea'],
+      ['roles', 'الأدوار المتحركة (سطر لكل دور)', 'Typing roles (one per line)', 'lines'],
+      ['viewProjects', 'زر المشاريع', 'Projects button', 'text'],
+      ['whatsapp', 'زر واتساب', 'WhatsApp button', 'text'],
+      ['call', 'زر الاتصال', 'Call button', 'text'],
+      ['heroPoints', 'نقاط القوة (العنوان | الشرح)', 'Hero points (title | text)', 'pairs'],
+      ['nav.home', 'قائمة: الرئيسية', 'Nav: Home', 'text'],
+      ['nav.about', 'قائمة: عني', 'Nav: About', 'text'],
+      ['nav.services', 'قائمة: خدماتي', 'Nav: Services', 'text'],
+      ['nav.projects', 'قائمة: المشاريع', 'Nav: Projects', 'text'],
+      ['nav.experience', 'قائمة: الخبرة', 'Nav: Experience', 'text'],
+      ['nav.process', 'قائمة: طريقة الشغل', 'Nav: Process', 'text'],
+      ['nav.contact', 'قائمة: تواصل', 'Nav: Contact', 'text']
+    ],
+    about: [
+      ['aboutTitle', 'عنوان القسم', 'Section title', 'text'],
+      ['about', 'الفقرات (سطر فاضي بين كل فقرة)', 'Paragraphs (blank line between)', 'paragraphs'],
+      ['skillsTitle', 'عنوان المهارات', 'Skills title', 'text'],
+      ['skills', 'المهارات (سطر لكل مهارة)', 'Skills (one per line)', 'lines']
+    ],
+    services: [
+      ['servicesTitle', 'عنوان القسم', 'Section title', 'text'],
+      ['servicesIntro', 'مقدمة القسم', 'Section intro', 'textarea']
+    ],
+    projects: [
+      ['projectsTitle', 'عنوان القسم', 'Section title', 'text'],
+      ['projectsIntro', 'مقدمة القسم', 'Section intro', 'textarea'],
+      ['details', 'زر التفاصيل', 'Details label', 'text'],
+      ['problem', 'عنوان المشكلة', 'Problem label', 'text'],
+      ['solution', 'عنوان الحل', 'Solution label', 'text'],
+      ['strengths', 'عنوان نقاط القوة', 'Strengths label', 'text'],
+      ['techLabel', 'عنوان التقنيات', 'Tech label', 'text'],
+      ['visit', 'رابط زيارة المشروع', 'Visit label', 'text'],
+      ['videosTitle', 'عنوان الفيديوهات', 'Videos title', 'text']
+    ],
+    experience: [
+      ['experienceTitle', 'عنوان القسم', 'Section title', 'text'],
+      ['experienceIntro', 'مقدمة القسم', 'Section intro', 'textarea'],
+      ['educationTitle', 'عنوان التعليم', 'Education title', 'text'],
+      ['education', 'التعليم', 'Education', 'textarea']
+    ],
+    process: [
+      ['processTitle', 'عنوان القسم', 'Section title', 'text'],
+      ['processIntro', 'مقدمة القسم', 'Section intro', 'textarea'],
+      ['process', 'الخطوات (العنوان | الشرح)', 'Steps (title | text)', 'pairs']
+    ],
+    contact: [
+      ['contactTitle', 'عنوان القسم', 'Section title', 'text'],
+      ['contactIntro', 'مقدمة القسم', 'Section intro', 'textarea'],
+      ['contact.whatsapp', 'عنوان واتساب', 'WhatsApp label', 'text'],
+      ['contact.call', 'عنوان الاتصال', 'Call label', 'text'],
+      ['contact.email', 'عنوان الإيميل', 'Email label', 'text'],
+      ['contact.youtube', 'عنوان يوتيوب', 'YouTube label', 'text'],
+      ['contact.location', 'عنوان المكان', 'Location label', 'text'],
+      ['contact.locationValue', 'المكان', 'Location value', 'text'],
+      ['footer', 'نص أسفل الموقع', 'Footer text', 'text']
+    ]
+  };
+
+  function ensureDrafts() {
+    if (!draftContent) draftContent = currentContentData();
+    if (!draftProjects) draftProjects = clone(projects);
+  }
+  function collectContentDraft() {
+    ensureDrafts();
+    document.querySelectorAll('[data-content-key]').forEach(function (input) {
+      var key = input.getAttribute('data-content-key');
+      var type = input.getAttribute('data-content-type') || 'text';
+      setPath(draftContent.ui[adminLang], key, textToValue(input.value, type));
+    });
+    document.querySelectorAll('[data-link-key]').forEach(function (input) {
+      draftContent.contactLinks[input.getAttribute('data-link-key')] = input.value.trim();
+    });
+    var photo = byId('adminProfilePhotoUrl');
+    if (photo) draftContent.profilePhoto = photo.value.trim();
+    var services = collectRepeater('services');
+    if (services) draftContent.ui[adminLang].services = services;
+    var experience = collectRepeater('experience');
+    if (experience) draftContent.ui[adminLang].experience = experience;
+  }
+  function collectRepeater(kind) {
+    var wrap = byId('adminRepeater-' + kind);
+    if (!wrap) return null;
+    var out = [];
+    wrap.querySelectorAll('[data-repeat-item]').forEach(function (item) {
+      var obj = {};
+      item.querySelectorAll('[data-repeat-key]').forEach(function (input) {
+        var key = input.getAttribute('data-repeat-key');
+        obj[key] = key === 'items' ? textToValue(input.value, 'lines') : input.value.trim();
+      });
+      if (Object.keys(obj).some(function (k) { return Array.isArray(obj[k]) ? obj[k].length : obj[k]; })) out.push(obj);
+    });
+    return out;
+  }
+  function saveContent() {
+    collectContentDraft();
+    setAdminStatus(adminText('بننشر المحتوى…', 'Publishing content…'));
+    return adminFetch('/rest/v1/site_content?on_conflict=id', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=representation' },
+      body: JSON.stringify({ id: 1, data: draftContent })
+    }).then(function () {
+      remoteState.contentEmpty = false;
+      applySiteContent(clone(draftContent));
+      renderAll(); showPage(currentPage, false);
+      setAdminStatus(adminText('اتنشر المحتوى على الموقع ✅', 'Content published ✅'));
+      renderAdmin();
+    }).catch(function (err) {
+      setAdminStatus(adminText('ما اتنشرش: ', 'Publish failed: ') + err.message);
+      throw err;
+    });
+  }
+  function projectRow(project, index) {
+    var data = clone(project);
+    delete data.image;
+    data.images = (data.images || []).filter(function (img) { return img.kind === 'url' && img.url; });
+    if (data.video && data.video.kind !== 'url') data.video = null;
+    return { slug: project.id, sort: index, featured: !!project.featured, data: data };
+  }
+  function saveProjectRows(list) {
+    return adminFetch('/rest/v1/projects?on_conflict=slug', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=representation' },
+      body: JSON.stringify(list.map(projectRow))
+    });
+  }
+  function importStaticContent() {
+    ensureDrafts();
+    var jobs = [];
+    if (remoteState.contentEmpty) {
+      draftContent = staticContentData();
+      jobs.push(adminFetch('/rest/v1/site_content?on_conflict=id', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=representation' },
+        body: JSON.stringify({ id: 1, data: draftContent })
+      }));
+    }
+    if (remoteState.projectsEmpty) {
+      draftProjects = clone(DEFAULT_PROJECTS);
+      jobs.push(saveProjectRows(draftProjects));
+    }
+    if (!jobs.length) { setAdminStatus(adminText('المحتوى موجود أصلًا في Supabase', 'Content already exists in Supabase')); return; }
+    setAdminStatus(adminText('بنستورد المحتوى الحالي…', 'Importing current content…'));
+    Promise.all(jobs).then(function () {
+      remoteState.contentEmpty = false; remoteState.projectsEmpty = false;
+      applySiteContent(clone(draftContent));
+      projects = clone(draftProjects);
+      renderAll(); showPage(currentPage, false);
+      setAdminStatus(adminText('تم الاستيراد والنشر ✅ دلوقتي أي تعديل هيظهر للعملاء فورًا', 'Imported and published ✅'));
+      renderAdmin();
+    }).catch(function (err) {
+      setAdminStatus(adminText('الاستيراد فشل: ', 'Import failed: ') + err.message);
+    });
+  }
+
+  function renderRepeater(kind, items, fields) {
+    var wrap = el('div', 'admin-repeater');
+    wrap.id = 'adminRepeater-' + kind;
+    (items || []).forEach(function (item, index) {
+      var box = el('div', 'admin-repeat-item');
+      box.setAttribute('data-repeat-item', '');
+      var head = el('div', 'admin-repeat-head');
+      head.appendChild(el('strong', '', (index + 1) + ''));
+      var remove = el('button', 'owner-btn small danger-ghost', adminText('حذف', 'Remove'));
+      remove.type = 'button';
+      remove.addEventListener('click', function () { box.remove(); });
+      head.appendChild(remove);
+      box.appendChild(head);
+      var grid = el('div', 'form-grid');
+      fields.forEach(function (field) {
+        var key = field[0], label = adminLang === 'ar' ? field[1] : field[2], type = field[3];
+        var value = type === 'lines' ? valueToText(item[key], 'lines') : (item[key] || '');
+        var input = type === 'textarea' || type === 'lines'
+          ? areaInput(value, type === 'lines' ? 3 : 4, { 'data-repeat-key': key })
+          : textInput(value, { 'data-repeat-key': key });
+        grid.appendChild(fieldWrap(label, input, type !== 'text'));
+      });
+      box.appendChild(grid);
+      wrap.appendChild(box);
+    });
+    var add = el('button', 'owner-btn', adminText('＋ إضافة', '＋ Add'));
+    add.type = 'button';
+    add.addEventListener('click', function () {
+      collectContentDraft();
+      var list = draftContent.ui[adminLang][kind] || [];
+      var blank = {};
+      fields.forEach(function (f) { blank[f[0]] = f[3] === 'lines' ? [] : ''; });
+      list.push(blank);
+      draftContent.ui[adminLang][kind] = list;
+      renderAdmin();
+    });
+    var section = el('div', 'admin-subsection');
+    section.appendChild(wrap);
+    section.appendChild(add);
+    return section;
+  }
+
+  function renderContentTab(panel) {
+    var data = draftContent.ui[adminLang];
+    var grid = el('div', 'form-grid');
+    (CONTENT_FIELDS[adminTab] || []).forEach(function (field) {
+      var key = field[0], label = adminLang === 'ar' ? field[1] : field[2], type = field[3];
+      var value = valueToText(getPath(data, key), type);
+      var input = type === 'text'
+        ? textInput(value, { 'data-content-key': key, 'data-content-type': type })
+        : areaInput(value, type === 'paragraphs' ? 10 : (type === 'pairs' || type === 'lines' ? 5 : 3),
+            { 'data-content-key': key, 'data-content-type': type });
+      grid.appendChild(fieldWrap(label, input, type !== 'text'));
+    });
+    panel.appendChild(grid);
+
+    if (adminTab === 'hero') {
+      var photoBox = el('div', 'admin-subsection');
+      photoBox.appendChild(el('h3', '', adminText('صورة البروفايل', 'Profile photo')));
+      var preview = el('img', 'admin-photo-preview');
+      preview.alt = 'Ragheb Mostafa';
+      preview.src = draftContent.profilePhoto || 'assets/profile-hero.svg';
+      photoBox.appendChild(preview);
+      var photoGrid = el('div', 'form-grid');
+      var urlInput = textInput(draftContent.profilePhoto || '', { id: 'adminProfilePhotoUrl', dir: 'ltr' });
+      urlInput.placeholder = 'https://…';
+      photoGrid.appendChild(fieldWrap(adminText('رابط الصورة (فاضي = الصورة الحالية)', 'Photo URL (empty = current)'), urlInput, true));
+      var fileInput = el('input'); fileInput.type = 'file'; fileInput.accept = 'image/*';
+      fileInput.addEventListener('change', function () {
+        var file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        collectContentDraft();
+        setAdminStatus(adminText('بنرفع الصورة…', 'Uploading photo…'));
+        uploadToStorage(file, 'profile').then(function (url) {
+          draftContent.profilePhoto = url;
+          return saveContent();
+        }).catch(function (err) {
+          setAdminStatus(adminText('رفع الصورة فشل: ', 'Photo upload failed: ') + err.message);
+        });
+      });
+      photoGrid.appendChild(fieldWrap(adminText('أو ارفع صورة جديدة', 'Or upload a new photo'), fileInput, true));
+      photoBox.appendChild(photoGrid);
+      panel.appendChild(photoBox);
+    }
+    if (adminTab === 'services') {
+      panel.appendChild(renderRepeater('services', data.services, [
+        ['icon', 'الأيقونة', 'Icon', 'text'], ['title', 'العنوان', 'Title', 'text'],
+        ['text', 'الشرح', 'Text', 'textarea'], ['items', 'النقاط (سطر لكل نقطة)', 'Items (one per line)', 'lines']
+      ]));
+    }
+    if (adminTab === 'experience') {
+      panel.appendChild(renderRepeater('experience', data.experience, [
+        ['date', 'الفترة', 'Date', 'text'], ['title', 'العنوان', 'Title', 'text'],
+        ['text', 'الشرح', 'Text', 'textarea']
+      ]));
+    }
+    if (adminTab === 'contact') {
+      var linksBox = el('div', 'admin-subsection');
+      linksBox.appendChild(el('h3', '', adminText('بيانات التواصل والروابط', 'Contact details & links')));
+      var linkGrid = el('div', 'form-grid');
+      [
+        ['whatsappNumber', 'رقم واتساب الدولي', 'WhatsApp international number'],
+        ['whatsappDisplay', 'رقم واتساب المعروض', 'WhatsApp display number'],
+        ['callNumber', 'رقم الاتصال', 'Call number'],
+        ['callDisplay', 'رقم الاتصال المعروض', 'Call display number'],
+        ['email', 'الإيميل', 'Email'],
+        ['linkedin', 'رابط LinkedIn', 'LinkedIn URL'],
+        ['youtube', 'رابط يوتيوب', 'YouTube URL']
+      ].forEach(function (field) {
+        var input = textInput(draftContent.contactLinks[field[0]] || '',
+          { 'data-link-key': field[0], dir: 'ltr' });
+        linkGrid.appendChild(fieldWrap(adminLang === 'ar' ? field[1] : field[2], input, false));
+      });
+      linksBox.appendChild(linkGrid);
+      panel.appendChild(linksBox);
+    }
+    var actions = el('div', 'owner-form-actions');
+    var save = el('button', 'owner-btn primary', adminText('حفظ ونشر المحتوى', 'Save & publish content'));
+    save.type = 'button';
+    save.addEventListener('click', function () { saveContent().catch(function () {}); });
+    actions.appendChild(save);
+    panel.appendChild(actions);
+  }
+
+  function projectField(labelAr, labelEn, value, type, id, full) {
+    var input = type === 'textarea' ? areaInput(value, 4, { id: id }) : textInput(value, { id: id });
+    if (id.indexOf('-en') > 0 || id === 'p-slug' || id === 'p-tags' || id === 'p-tech' || id === 'p-link') input.dir = 'ltr';
+    return fieldWrap(adminLang === 'ar' ? labelAr : labelEn, input, full);
+  }
+  function renderGalleryDraft(container) {
+    clear(container);
+    if (!galleryDraft.length) {
+      container.appendChild(el('p', 'gallery-empty', adminText('مفيش صور لسه', 'No images yet')));
+      return;
+    }
+    galleryDraft.forEach(function (image, index) {
+      var row = el('div', 'admin-media-row');
+      var thumb = el('img', 'admin-media-thumb');
+      thumb.src = image.url; thumb.alt = '';
+      row.appendChild(thumb);
+      var captionAr = textInput(image.caption && image.caption.ar || '', { placeholder: 'تعليق عربي' });
+      var captionEn = textInput(image.caption && image.caption.en || '', { placeholder: 'English caption', dir: 'ltr' });
+      captionAr.addEventListener('input', function () { image.caption = image.caption || bi('', ''); image.caption.ar = captionAr.value; });
+      captionEn.addEventListener('input', function () { image.caption = image.caption || bi('', ''); image.caption.en = captionEn.value; });
+      var captions = el('div', 'admin-media-captions');
+      captions.appendChild(captionAr); captions.appendChild(captionEn);
+      row.appendChild(captions);
+      var actions = el('div', 'owner-row-actions');
+      function btn(label, fn) {
+        var b = el('button', 'owner-btn small', label); b.type = 'button';
         b.addEventListener('click', fn); actions.appendChild(b);
       }
-      btn(t().owner.up, t().owner.up, function () { moveProject(idx, -1); });
-      btn(t().owner.down, t().owner.down, function () { moveProject(idx, 1); });
-      btn(t().owner.edit, t().owner.edit, function () { openForm(project); });
-      btn(t().owner.del, t().owner.del, function () { deleteProject(project); }, 'danger-ghost');
+      btn('↑', function () {
+        if (index > 0) { galleryDraft.splice(index - 1, 0, galleryDraft.splice(index, 1)[0]); renderGalleryDraft(container); }
+      });
+      btn('↓', function () {
+        if (index < galleryDraft.length - 1) { galleryDraft.splice(index + 1, 0, galleryDraft.splice(index, 1)[0]); renderGalleryDraft(container); }
+      });
+      btn(coverDraft === image.id ? '★ ' + adminText('الغلاف', 'Cover') : adminText('اجعله الغلاف', 'Set cover'), function () {
+        coverDraft = image.id; renderGalleryDraft(container);
+      });
+      btn(adminText('حذف', 'Delete'), function () {
+        var removed = galleryDraft.splice(index, 1)[0];
+        if (coverDraft === removed.id) coverDraft = galleryDraft[0] ? galleryDraft[0].id : '';
+        deleteFromStorage(removed.url);
+        renderGalleryDraft(container);
+      });
+      row.appendChild(actions);
+      container.appendChild(row);
+    });
+  }
+  function renderVideosDraft(container) {
+    clear(container);
+    if (!videosDraft.length) {
+      container.appendChild(el('p', 'gallery-empty', adminText('مفيش فيديوهات لسه', 'No videos yet')));
+      return;
+    }
+    videosDraft.forEach(function (video, index) {
+      var box = el('div', 'admin-repeat-item');
+      var head = el('div', 'admin-repeat-head');
+      head.appendChild(el('strong', '', adminText('فيديو ', 'Video ') + (index + 1)));
+      var actions = el('div', 'owner-row-actions');
+      [['↑', -1], ['↓', 1]].forEach(function (pair) {
+        var b = el('button', 'owner-btn small', pair[0]); b.type = 'button';
+        b.addEventListener('click', function () {
+          collectVideosDraft(container);
+          var target = index + pair[1];
+          if (target < 0 || target >= videosDraft.length) return;
+          videosDraft.splice(target, 0, videosDraft.splice(index, 1)[0]);
+          renderVideosDraft(container);
+        });
+        actions.appendChild(b);
+      });
+      var remove = el('button', 'owner-btn small danger-ghost', adminText('حذف', 'Delete'));
+      remove.type = 'button';
+      remove.addEventListener('click', function () {
+        collectVideosDraft(container);
+        videosDraft.splice(index, 1);
+        renderVideosDraft(container);
+      });
+      actions.appendChild(remove);
+      head.appendChild(actions);
+      box.appendChild(head);
+      var grid = el('div', 'form-grid');
+      var typeSelect = el('select');
+      typeSelect.setAttribute('data-video-key', 'type');
+      [['promo', 'برومو', 'Promo'], ['explainer', 'شرح كامل', 'Full explainer'], ['update', 'تحديث', 'Update']]
+        .forEach(function (opt) {
+          var option = el('option', '', adminLang === 'ar' ? opt[1] : opt[2]);
+          option.value = opt[0];
+          if (video.type === opt[0]) option.selected = true;
+          typeSelect.appendChild(option);
+        });
+      grid.appendChild(fieldWrap(adminText('النوع', 'Type'), typeSelect, false));
+      grid.appendChild(fieldWrap(adminText('المدة', 'Duration'),
+        textInput(video.duration || '', { 'data-video-key': 'duration', dir: 'ltr', placeholder: '2:00' }), false));
+      grid.appendChild(fieldWrap(adminText('رابط يوتيوب أو الرقم', 'YouTube URL or ID'),
+        textInput(video.youtubeVideoId || '', { 'data-video-key': 'youtubeVideoId', dir: 'ltr' }), true));
+      grid.appendChild(fieldWrap(adminText('العنوان عربي', 'Arabic title'),
+        textInput(video.title && video.title.ar || '', { 'data-video-key': 'titleAr' }), false));
+      grid.appendChild(fieldWrap(adminText('العنوان إنجليزي', 'English title'),
+        textInput(video.title && video.title.en || '', { 'data-video-key': 'titleEn', dir: 'ltr' }), false));
+      box.appendChild(grid);
+      container.appendChild(box);
+    });
+  }
+  function collectVideosDraft(container) {
+    if (!container) return;
+    var out = [];
+    container.querySelectorAll('.admin-repeat-item').forEach(function (box) {
+      var video = { type: 'promo', duration: '', youtubeVideoId: '', title: bi('', '') };
+      box.querySelectorAll('[data-video-key]').forEach(function (input) {
+        var key = input.getAttribute('data-video-key');
+        if (key === 'titleAr') video.title.ar = input.value.trim();
+        else if (key === 'titleEn') video.title.en = input.value.trim();
+        else video[key] = input.value.trim();
+      });
+      if (!isValidYouTubeId(video.youtubeVideoId)) {
+        video.youtubeVideoId = youtubeIdFromUrl(video.youtubeVideoId) || video.youtubeVideoId;
+      }
+      out.push(video);
+    });
+    videosDraft = out;
+  }
+  function openProjectEditor(project) {
+    projectFormOpen = true;
+    editingSlug = project ? project.id : null;
+    originalSlug = project ? project.id : null;
+    galleryDraft = project ? clone((project.images || []).filter(function (i) { return i.kind === 'url'; })) : [];
+    coverDraft = project ? (project.coverImageId || (galleryDraft[0] && galleryDraft[0].id) || '') : '';
+    videosDraft = project ? clone(project.videos || []) : [];
+    adminTab = 'projects';
+    renderAdmin();
+    var form = byId('adminProjectForm');
+    if (form) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function renderProjectsTab(panel) {
+    var intro = el('p', 'owner-notice', adminText(
+      'الحفظ بينشر فورًا للعملاء. البرومو بيظهر الأول، والشرح الكامل بعده حسب ترتيب الفيديوهات هنا.',
+      'Saving publishes instantly. Promo appears first, then the full explainer, in the video order here.'));
+    panel.appendChild(intro);
+    var toolbar = el('div', 'owner-toolbar');
+    var add = el('button', 'owner-btn primary', adminText('＋ مشروع جديد', '＋ New project'));
+    add.type = 'button';
+    add.addEventListener('click', function () { openProjectEditor(null); });
+    toolbar.appendChild(add);
+    panel.appendChild(toolbar);
+
+    var list = el('div', 'owner-list admin-project-list');
+    draftProjects.forEach(function (project, index) {
+      var row = el('div', 'owner-row' + (editingSlug === project.id ? ' editing' : ''));
+      row.appendChild(el('span', 'owner-row-title',
+        (project.featured ? '★ ' : '') + (pick(project.title) || project.id)));
+      var actions = el('div', 'owner-row-actions');
+      function btn(label, fn, danger) {
+        var b = el('button', 'owner-btn small' + (danger ? ' danger-ghost' : ''), label);
+        b.type = 'button'; b.addEventListener('click', fn); actions.appendChild(b);
+      }
+      btn('↑', function () { moveDraftProject(index, -1); });
+      btn('↓', function () { moveDraftProject(index, 1); });
+      btn(project.featured ? adminText('إلغاء التمييز', 'Unfeature') : adminText('مميز', 'Feature'), function () {
+        project.featured = !project.featured;
+        publishDraftProjects(adminText('اتحدث المشروع المميز ✅', 'Featured updated ✅'));
+      });
+      btn(adminText('تعديل', 'Edit'), function () { openProjectEditor(project); });
+      btn(adminText('حذف', 'Delete'), function () {
+        if (!window.confirm(adminText('حذف المشروع نهائيًا من الموقع؟', 'Delete this project from the site?'))) return;
+        setAdminStatus(adminText('بنحذف…', 'Deleting…'));
+        adminFetch('/rest/v1/projects?slug=eq.' + encodeURIComponent(project.id), { method: 'DELETE' })
+          .then(function () {
+            draftProjects.splice(index, 1);
+            projects = clone(draftProjects);
+            if (editingSlug === project.id) { editingSlug = null; originalSlug = null; projectFormOpen = false; }
+            renderAll(); showPage(currentPage, false);
+            setAdminStatus(adminText('اتحذف المشروع ✅', 'Project deleted ✅'));
+            renderAdmin();
+          }).catch(function (err) { setAdminStatus(adminText('الحذف فشل: ', 'Delete failed: ') + err.message); });
+      }, true);
       row.appendChild(actions);
       list.appendChild(row);
     });
-  }
+    panel.appendChild(list);
 
-  function moveProject(idx, delta) {
-    var next = idx + delta;
-    if (next < 0 || next >= projects.length) return;
-    var tmp = projects[idx]; projects[idx] = projects[next]; projects[next] = tmp;
-    saveProjects(); renderProjects(); renderOwnerList(); ownerStatus(t().owner.saved);
-  }
-
-  function deleteProject(project) {
-    if (!window.confirm(t().owner.confirmDelete)) return;
-    (project.images || []).concat([project.video]).forEach(function (m) {
-      if (m && m.kind === 'upload' && m.mediaId) idbDelete(m.mediaId);
-    });
-    projects = projects.filter(function (p) { return p.id !== project.id; });
-    if (editingId === project.id) { editingId = null; ownerForm.hidden = true; }
-    saveProjects(); renderProjects(); renderOwnerList(); ownerStatus(t().owner.deleted);
-  }
-
-  function setVal(id, v) { byId(id).value = v || ''; }
-  function getVal(id) { return byId(id).value.trim(); }
-  function lines(id) { return getVal(id).split('\n').map(function (s) { return s.trim(); }).filter(Boolean); }
-
-  function previewMedia(kind) {
-    if (kind !== 'video') return;
-    var box = byId('videoPreview');
-    clear(box);
-    var media = formMedia.video;
-    var urlInput = getVal('f-video-url');
-    var embed = media && media.kind === 'url' ? videoEmbedUrl(media.url) : videoEmbedUrl(urlInput);
-    if (embed) {
-      var frame = el('iframe', 'media-preview-frame');
-      frame.src = embed; frame.loading = 'lazy'; frame.title = t().watchVideo;
-      frame.setAttribute('allowfullscreen', '');
-      box.appendChild(frame); return;
+    var project = draftProjects.filter(function (p) { return p.id === editingSlug; })[0] || null;
+    if (editingSlug === null && originalSlug === null && !byId('adminProjectForm')) {
+      /* editor appears after choosing edit/new */
     }
-    var video = el('video', 'media-preview-video');
-    video.controls = true; video.preload = 'metadata'; video.playsInline = true;
-    if (media && media.kind === 'upload') mediaObjectUrl(media.mediaId).then(function (src) { if (src) video.src = src; });
-    else if (urlInput && isDirectVideo(urlInput) && safeUrl(urlInput)) video.src = safeUrl(urlInput);
-    else return;
-    box.appendChild(video);
+    if (!projectFormOpen) return;
+    renderProjectForm(panel, project);
   }
+  function moveDraftProject(index, delta) {
+    var target = index + delta;
+    if (target < 0 || target >= draftProjects.length) return;
+    draftProjects.splice(target, 0, draftProjects.splice(index, 1)[0]);
+    publishDraftProjects(adminText('اتحدث ترتيب المشاريع ✅', 'Project order published ✅'));
+  }
+  function publishDraftProjects(message) {
+    setAdminStatus(adminText('بننشر المشاريع…', 'Publishing projects…'));
+    return saveProjectRows(draftProjects).then(function () {
+      remoteState.projectsEmpty = false;
+      projects = clone(draftProjects);
+      renderAll(); showPage(currentPage, false);
+      setAdminStatus(message);
+      renderAdmin();
+    }).catch(function (err) {
+      setAdminStatus(adminText('النشر فشل: ', 'Publish failed: ') + err.message);
+    });
+  }
+  function renderProjectForm(panel, project) {
+    var form = el('form', 'owner-form admin-project-form');
+    form.id = 'adminProjectForm';
+    form.appendChild(el('h3', '', project ? adminText('تعديل مشروع', 'Edit project') : adminText('مشروع جديد', 'New project')));
+    var grid = el('div', 'form-grid');
+    grid.appendChild(projectField('المعرّف (slug)', 'Slug', project ? project.id : '', 'text', 'p-slug'));
+    var featuredInput = el('input'); featuredInput.type = 'checkbox'; featuredInput.id = 'p-featured';
+    featuredInput.checked = !!(project && project.featured);
+    var featuredWrap = el('label', 'check-label');
+    featuredWrap.appendChild(featuredInput);
+    featuredWrap.appendChild(el('span', '', adminText('مشروع مميز', 'Featured project')));
+    grid.appendChild(featuredWrap);
+    [
+      ['التصنيف عربي', 'Category (Arabic)', 'kicker', 'ar', 'p-kicker-ar', 'text', false],
+      ['التصنيف إنجليزي', 'Category (English)', 'kicker', 'en', 'p-kicker-en', 'text', false],
+      ['العنوان عربي', 'Title (Arabic)', 'title', 'ar', 'p-title-ar', 'text', false],
+      ['العنوان إنجليزي', 'Title (English)', 'title', 'en', 'p-title-en', 'text', false],
+      ['الوصف عربي', 'Description (Arabic)', 'desc', 'ar', 'p-desc-ar', 'textarea', true],
+      ['الوصف إنجليزي', 'Description (English)', 'desc', 'en', 'p-desc-en', 'textarea', true],
+      ['المشكلة عربي', 'Problem (Arabic)', 'problem', 'ar', 'p-problem-ar', 'textarea', true],
+      ['المشكلة إنجليزي', 'Problem (English)', 'problem', 'en', 'p-problem-en', 'textarea', true],
+      ['الحل عربي', 'Solution (Arabic)', 'solution', 'ar', 'p-solution-ar', 'textarea', true],
+      ['الحل إنجليزي', 'Solution (English)', 'solution', 'en', 'p-solution-en', 'textarea', true]
+    ].forEach(function (f) {
+      var value = project && project[f[2]] ? project[f[2]][f[3]] || '' : '';
+      grid.appendChild(projectField(f[0], f[1], value, f[5], f[4], f[6]));
+    });
+    grid.appendChild(projectField('نقاط القوة عربي (سطر لكل نقطة)', 'Strengths (Arabic, one per line)',
+      project ? (project.strengths.ar || []).join('\n') : '', 'textarea', 'p-strengths-ar', true));
+    grid.appendChild(projectField('نقاط القوة إنجليزي (سطر لكل نقطة)', 'Strengths (English, one per line)',
+      project ? (project.strengths.en || []).join('\n') : '', 'textarea', 'p-strengths-en', true));
+    grid.appendChild(projectField('الوسوم (بفاصلة)', 'Tags (comma separated)',
+      project ? (project.tags || []).join(', ') : '', 'text', 'p-tags', false));
+    grid.appendChild(projectField('التقنيات', 'Technologies', project ? project.tech : '', 'text', 'p-tech', false));
+    grid.appendChild(projectField('رابط المشروع', 'Project link', project ? project.link : '', 'text', 'p-link', true));
+    form.appendChild(grid);
 
-  function renderGalleryManager() {
-    var box = byId('galleryManager'); if (!box) return;
-    clear(box);
-    byId('galleryEmpty').hidden = formImages.length > 0;
-    var o = t().owner;
-    formImages.forEach(function (image, idx) {
-      var item = el('div', 'gallery-manager-item' + (image.id === formCoverId ? ' is-cover' : ''));
-      var thumbWrap = el('div', 'gallery-manager-thumb');
-      var img = el('img'); img.alt = pick(image.caption) || '';
-      if (pendingImageFiles[image.id]) img.src = URL.createObjectURL(pendingImageFiles[image.id]);
-      else imageSource(image, function (src) { if (src) img.src = src; });
-      thumbWrap.appendChild(img);
-      if (image.id === formCoverId) thumbWrap.appendChild(el('span', 'cover-badge', '★ ' + o.labels.cover));
-      item.appendChild(thumbWrap);
-
-      var fields = el('div', 'gallery-manager-fields');
-      function captionField(key, label) {
-        var labelEl = el('label');
-        labelEl.appendChild(el('span', '', label));
-        var input = el('input'); input.type = 'text'; input.value = image.caption[key] || '';
-        if (key === 'en') input.dir = 'ltr';
-        input.addEventListener('input', function () { image.caption[key] = input.value; });
-        labelEl.appendChild(input);
-        return labelEl;
-      }
-      fields.appendChild(captionField('ar', o.labels.captionAr));
-      fields.appendChild(captionField('en', o.labels.captionEn));
-      item.appendChild(fields);
-
-      var actions = el('div', 'gallery-manager-actions');
-      function actionBtn(label, title, fn, cls) {
-        var b = el('button', 'owner-btn small ' + (cls || ''), label);
-        b.type = 'button'; b.title = title; b.setAttribute('aria-label', title);
-        b.addEventListener('click', fn); actions.appendChild(b); return b;
-      }
-      actionBtn('↑', o.labels.moveImageUp, function () { moveGalleryImage(idx, -1); });
-      actionBtn('↓', o.labels.moveImageDown, function () { moveGalleryImage(idx, 1); });
-      if (image.id !== formCoverId) {
-        actionBtn('★ ' + o.labels.setCover, o.labels.setCover, function () {
-          formCoverId = image.id; renderGalleryManager();
+    var galleryBox = el('fieldset', 'media-field gallery-field');
+    galleryBox.appendChild(el('legend', '', adminText('صور المشروع', 'Project images')));
+    var galleryList = el('div', 'gallery-manager');
+    galleryBox.appendChild(galleryList);
+    renderGalleryDraft(galleryList);
+    var uploadInput = el('input'); uploadInput.type = 'file'; uploadInput.accept = 'image/*'; uploadInput.multiple = true;
+    uploadInput.addEventListener('change', function () {
+      var files = Array.prototype.slice.call(uploadInput.files || []);
+      if (!files.length) return;
+      var slug = (byId('p-slug').value.trim() || 'project');
+      setAdminStatus(adminText('بنرفع الصور…', 'Uploading images…'));
+      Promise.all(files.map(function (file) {
+        return uploadToStorage(file, 'projects/' + slug).then(function (url) {
+          return { id: uid(), kind: 'url', url: url, caption: bi('', '') };
         });
-      }
-      actionBtn(o.labels.removeImage, o.labels.removeImage, function () { removeGalleryImage(idx); }, 'danger-ghost');
-      item.appendChild(actions);
-      box.appendChild(item);
-    });
-  }
-  function moveGalleryImage(idx, delta) {
-    var next = idx + delta;
-    if (next < 0 || next >= formImages.length) return;
-    var tmp = formImages[idx]; formImages[idx] = formImages[next]; formImages[next] = tmp;
-    renderGalleryManager();
-  }
-  function removeGalleryImage(idx) {
-    var removed = formImages.splice(idx, 1)[0];
-    if (removed) {
-      delete pendingImageFiles[removed.id];
-      if (removed.kind === 'upload' && removed.mediaId) pendingDeleteMediaIds.push(removed.mediaId);
-      if (formCoverId === removed.id) formCoverId = formImages[0] ? formImages[0].id : '';
-    }
-    renderGalleryManager();
-  }
-  function addGalleryFiles(files) {
-    Array.prototype.forEach.call(files || [], function (file) {
-      if (!/^image\//.test(file.type || '')) return;
-      var image = { id: 'img-' + uid(), kind: 'upload', mediaId: '', name: file.name, type: file.type, caption: bi('', '') };
-      pendingImageFiles[image.id] = file;
-      formImages.push(image);
-      if (!formCoverId) formCoverId = image.id;
-    });
-    renderGalleryManager();
-  }
-  function addGalleryUrl() {
-    var url = getVal('f-gallery-url');
-    if (!url || !safeUrl(url)) { ownerStatus(t().owner.badUrl); return; }
-    var image = { id: 'img-' + uid(), kind: 'url', url: safeUrl(url), caption: bi('', '') };
-    formImages.push(image);
-    if (!formCoverId) formCoverId = image.id;
-    setVal('f-gallery-url', '');
-    renderGalleryManager();
-  }
-  function resolveGalleryImages() {
-    return Promise.all(formImages.map(function (image) {
-      var file = pendingImageFiles[image.id];
-      if (!file) return Promise.resolve(clone(image));
-      var mediaId = image.mediaId || ('media-' + uid());
-      return idbPut(mediaId, file).then(function () {
-        var saved = clone(image);
-        saved.kind = 'upload'; saved.mediaId = mediaId; saved.name = file.name; saved.type = file.type;
-        delete saved.url;
-        return saved;
+      })).then(function (images) {
+        galleryDraft = galleryDraft.concat(images);
+        if (!coverDraft && galleryDraft[0]) coverDraft = galleryDraft[0].id;
+        renderGalleryDraft(galleryList);
+        setAdminStatus(adminText('اترفعت الصور، دوس حفظ ونشر عشان تظهر', 'Images uploaded; save to publish'));
+      }).catch(function (err) {
+        setAdminStatus(adminText('رفع الصور فشل: ', 'Image upload failed: ') + err.message);
       });
-    }));
+      uploadInput.value = '';
+    });
+    galleryBox.appendChild(fieldWrap(adminText('رفع صور', 'Upload images'), uploadInput, true));
+    var urlRow = el('div', 'gallery-url-row');
+    var imageUrl = textInput('', { dir: 'ltr', placeholder: 'https://…/image.jpg' });
+    urlRow.appendChild(fieldWrap(adminText('أو رابط صورة', 'Or image URL'), imageUrl, false));
+    var addUrl = el('button', 'owner-btn', adminText('إضافة', 'Add'));
+    addUrl.type = 'button';
+    addUrl.addEventListener('click', function () {
+      var url = safeUrl(imageUrl.value);
+      if (!url) { setAdminStatus(adminText('رابط الصورة مش صحيح', 'Invalid image URL')); return; }
+      galleryDraft.push({ id: uid(), kind: 'url', url: url, caption: bi('', '') });
+      if (!coverDraft) coverDraft = galleryDraft[0].id;
+      imageUrl.value = '';
+      renderGalleryDraft(galleryList);
+    });
+    urlRow.appendChild(addUrl);
+    galleryBox.appendChild(urlRow);
+    form.appendChild(galleryBox);
+
+    var videosBox = el('fieldset', 'media-field');
+    videosBox.appendChild(el('legend', '', adminText('فيديوهات يوتيوب', 'YouTube videos')));
+    var videosList = el('div', 'admin-videos');
+    videosBox.appendChild(videosList);
+    renderVideosDraft(videosList);
+    var addVideo = el('button', 'owner-btn', adminText('＋ إضافة فيديو', '＋ Add video'));
+    addVideo.type = 'button';
+    addVideo.addEventListener('click', function () {
+      collectVideosDraft(videosList);
+      videosDraft.push({ type: videosDraft.length ? 'explainer' : 'promo', duration: '', youtubeVideoId: '', title: bi('', '') });
+      renderVideosDraft(videosList);
+    });
+    videosBox.appendChild(addVideo);
+    form.appendChild(videosBox);
+
+    var actions = el('div', 'owner-form-actions');
+    var save = el('button', 'owner-btn primary', adminText('حفظ ونشر المشروع', 'Save & publish project'));
+    save.type = 'submit';
+    actions.appendChild(save);
+    var cancel = el('button', 'owner-btn', adminText('إلغاء', 'Cancel'));
+    cancel.type = 'button';
+    cancel.addEventListener('click', function () {
+      editingSlug = null; originalSlug = null; projectFormOpen = false;
+      renderAdmin();
+    });
+    actions.appendChild(cancel);
+    form.appendChild(actions);
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      collectVideosDraft(videosList);
+      var slug = byId('p-slug').value.trim().toLowerCase();
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+        setAdminStatus(adminText('المعرّف لازم حروف إنجليزي صغيرة وأرقام وشرطات', 'Slug must be lowercase letters, numbers and dashes'));
+        return;
+      }
+      var titleAr = byId('p-title-ar').value.trim();
+      var titleEn = byId('p-title-en').value.trim();
+      if (!titleAr && !titleEn) { setAdminStatus(adminText('اكتب عنوان المشروع', 'Enter a project title')); return; }
+      var invalidVideo = videosDraft.some(function (v) { return !isValidYouTubeId(v.youtubeVideoId); });
+      if (invalidVideo) {
+        setAdminStatus(adminText('فيه رابط يوتيوب مش صحيح', 'One YouTube link is invalid'));
+        return;
+      }
+      var existing = draftProjects.filter(function (p) { return p.id === originalSlug; })[0] || null;
+      var duplicate = draftProjects.some(function (p) { return p.id === slug && p.id !== originalSlug; });
+      if (duplicate) { setAdminStatus(adminText('المعرّف ده مستخدم في مشروع تاني', 'Slug already used')); return; }
+      var updated = proj({
+        id: slug,
+        featured: byId('p-featured').checked,
+        visual: existing ? existing.visual : 'generic',
+        visualLabel: existing ? existing.visualLabel : bi(titleAr, titleEn),
+        kicker: bi(byId('p-kicker-ar').value.trim(), byId('p-kicker-en').value.trim()),
+        title: bi(titleAr, titleEn),
+        desc: bi(byId('p-desc-ar').value.trim(), byId('p-desc-en').value.trim()),
+        problem: bi(byId('p-problem-ar').value.trim(), byId('p-problem-en').value.trim()),
+        solution: bi(byId('p-solution-ar').value.trim(), byId('p-solution-en').value.trim()),
+        strengths: bi(textToValue(byId('p-strengths-ar').value, 'lines'),
+                      textToValue(byId('p-strengths-en').value, 'lines')),
+        tags: byId('p-tags').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+        tech: byId('p-tech').value.trim(),
+        link: safeUrl(byId('p-link').value.trim()),
+        images: clone(galleryDraft),
+        coverImageId: coverDraft,
+        video: existing ? existing.video : null,
+        videos: clone(videosDraft)
+      });
+      if (existing) draftProjects[draftProjects.indexOf(existing)] = updated;
+      else draftProjects.push(updated);
+      setAdminStatus(adminText('بننشر المشروع…', 'Publishing project…'));
+      saveProjectRows(draftProjects).then(function () {
+        if (originalSlug && originalSlug !== slug) {
+          return adminFetch('/rest/v1/projects?slug=eq.' + encodeURIComponent(originalSlug), { method: 'DELETE' });
+        }
+      }).then(function () {
+        remoteState.projectsEmpty = false;
+        projects = clone(draftProjects);
+        editingSlug = slug; originalSlug = slug;
+        renderAll(); showPage(currentPage, false);
+        setAdminStatus(adminText('اتنشر المشروع على الموقع ✅', 'Project published ✅'));
+        renderAdmin();
+      }).catch(function (err) {
+        setAdminStatus(adminText('النشر فشل: ', 'Publish failed: ') + err.message);
+      });
+    });
+    panel.appendChild(form);
   }
 
-  function openForm(project) {
-    editingId = project ? project.id : null;
-    formMedia = { video: project && project.video ? clone(project.video) : null };
-    formImages = project ? clone(project.images || []) : [];
-    formCoverId = project ? (project.coverImageId || (formImages[0] && formImages[0].id) || '') : '';
-    pendingImageFiles = {};
-    pendingDeleteMediaIds = [];
-    setVal('f-id', project ? project.id : '');
-    setVal('f-kicker-ar', project ? project.kicker.ar : '');
-    setVal('f-kicker-en', project ? project.kicker.en : '');
-    setVal('f-title-ar', project ? project.title.ar : '');
-    setVal('f-title-en', project ? project.title.en : '');
-    setVal('f-desc-ar', project ? project.desc.ar : '');
-    setVal('f-desc-en', project ? project.desc.en : '');
-    setVal('f-problem-ar', project ? project.problem.ar : '');
-    setVal('f-problem-en', project ? project.problem.en : '');
-    setVal('f-solution-ar', project ? project.solution.ar : '');
-    setVal('f-solution-en', project ? project.solution.en : '');
-    setVal('f-strengths-ar', project ? (project.strengths.ar || []).join('\n') : '');
-    setVal('f-strengths-en', project ? (project.strengths.en || []).join('\n') : '');
-    setVal('f-tags', project ? project.tags.join(', ') : '');
-    setVal('f-tech', project ? project.tech : '');
-    setVal('f-link', project ? project.link : '');
-    setVal('f-gallery-url', '');
-    setVal('f-video-url', formMedia.video && formMedia.video.kind === 'url' ? formMedia.video.url : '');
-    byId('f-gallery-files').value = '';
-    byId('f-video-file').value = '';
-    byId('f-featured').checked = !!(project && project.featured);
-    ownerForm.hidden = false;
-    byId('ownerFormTitle').textContent = project ? t().owner.editTitle : t().owner.newTitle;
-    renderGalleryManager(); previewMedia('video');
-    renderOwnerList();
-    ownerForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  function renderLogin(root) {
+    var box = el('div', 'admin-login');
+    box.appendChild(el('h2', '', adminText('دخول الأدمن', 'Admin sign in')));
+    box.appendChild(el('p', 'owner-notice', adminText(
+      'الرابط لوحده ما يفتحش التعديل. سجل دخول بحساب الأدمن عشان تعدل وتنشر فورًا.',
+      'The link alone does not unlock editing. Sign in with the admin account to edit and publish instantly.')));
+    var form = el('form', 'admin-login-form');
+    var email = textInput('', { type: 'email', autocomplete: 'username', dir: 'ltr', required: '' });
+    email.type = 'email';
+    var password = el('input');
+    password.type = 'password'; password.autocomplete = 'current-password'; password.required = true;
+    form.appendChild(fieldWrap(adminText('الإيميل', 'Email'), email, true));
+    form.appendChild(fieldWrap(adminText('الباسورد', 'Password'), password, true));
+    var submit = el('button', 'owner-btn primary', adminText('دخول', 'Sign in'));
+    submit.type = 'submit';
+    form.appendChild(submit);
+    var status = el('p', 'owner-status');
+    status.id = 'adminStatus';
+    status.setAttribute('role', 'status');
+    form.appendChild(status);
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      setAdminStatus(adminText('بنسجل الدخول…', 'Signing in…'));
+      supabaseFetch('/auth/v1/token?grant_type=password', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.value.trim(), password: password.value })
+      }).then(function (data) {
+        saveSession(normalizeSession(data));
+        draftContent = null; draftProjects = null;
+        return loadRemoteContent();
+      }).then(function () {
+        ensureDrafts();
+        setAdminStatus('');
+        renderAdmin();
+      }).catch(function () {
+        setAdminStatus(adminText('الإيميل أو الباسورد مش صح', 'Email or password is incorrect'));
+      });
+    });
+    box.appendChild(form);
+    root.appendChild(box);
   }
 
+  function renderAdmin() {
+    var root = byId('adminRoot');
+    if (!root) return;
+    clear(root);
+    root.dir = adminLang === 'ar' ? 'rtl' : 'ltr';
+    if (!adminSession) { renderLogin(root); return; }
+    ensureDrafts();
+
+    var head = el('div', 'owner-head');
+    var titleWrap = el('div');
+    titleWrap.appendChild(el('h2', '', adminText('إدارة الموقع', 'Site admin')));
+    titleWrap.appendChild(el('p', 'owner-notice', adminText(
+      'أي حفظ هنا بينشر فورًا لكل العملاء. الزوار يقدروا يقرأوا المحتوى بس، والتعديل لحسابك انت فقط.',
+      'Every save publishes instantly for all visitors. Visitors can only read; only your account can edit.')));
+    head.appendChild(titleWrap);
+    var close = el('button', 'owner-close', '✕');
+    close.type = 'button';
+    close.setAttribute('aria-label', adminText('إغلاق', 'Close'));
+    close.addEventListener('click', closeAdmin);
+    head.appendChild(close);
+    root.appendChild(head);
+
+    var toolbar = el('div', 'owner-toolbar admin-toolbar');
+    var langBtn = el('button', 'owner-btn', adminLang === 'ar' ? 'Edit English' : 'تعديل العربي');
+    langBtn.type = 'button';
+    langBtn.addEventListener('click', function () {
+      collectContentDraft();
+      adminLang = adminLang === 'ar' ? 'en' : 'ar';
+      renderAdmin();
+    });
+    toolbar.appendChild(langBtn);
+    if (remoteState.contentEmpty || remoteState.projectsEmpty) {
+      var importBtn = el('button', 'owner-btn primary',
+        adminText('استيراد المحتوى الحالي إلى Supabase', 'Import current content to Supabase'));
+      importBtn.type = 'button';
+      importBtn.addEventListener('click', importStaticContent);
+      toolbar.appendChild(importBtn);
+    }
+    var preview = el('button', 'owner-btn', adminText('معاينة كعميل', 'Preview as client'));
+    preview.type = 'button';
+    preview.addEventListener('click', function () { closeAdmin(); setAdminMode(false, true); });
+    toolbar.appendChild(preview);
+    var logout = el('button', 'owner-btn danger-ghost', adminText('تسجيل خروج', 'Sign out'));
+    logout.type = 'button';
+    logout.addEventListener('click', function () {
+      var done = function () {
+        saveSession(null);
+        draftContent = null; draftProjects = null;
+        editingSlug = null; originalSlug = null; projectFormOpen = false;
+        renderAdmin();
+      };
+      if (isLocalStub) { done(); return; }
+      adminFetch('/auth/v1/logout', { method: 'POST' }).then(done).catch(done);
+    });
+    toolbar.appendChild(logout);
+    root.appendChild(toolbar);
+
+    var status = el('p', 'owner-status', adminStatusMsg);
+    status.id = 'adminStatus';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    root.appendChild(status);
+    if (remoteState.error) {
+      root.appendChild(el('p', 'owner-notice', adminText(
+        'Supabase مش متاح دلوقتي، والموقع شغال بالمحتوى الثابت. حاول تاني بعد شوية.',
+        'Supabase is unavailable right now; the site is using static fallback content.')));
+    }
+
+    var tabs = el('div', 'admin-tabs');
+    tabs.setAttribute('role', 'tablist');
+    CONTENT_TABS.forEach(function (tab) {
+      var b = el('button', 'admin-tab' + (adminTab === tab[0] ? ' active' : ''),
+        adminLang === 'ar' ? tab[1] : tab[2]);
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', adminTab === tab[0] ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        collectContentDraft();
+        adminTab = tab[0];
+        renderAdmin();
+      });
+      tabs.appendChild(b);
+    });
+    root.appendChild(tabs);
+
+    var panel = el('div', 'admin-panel');
+    if (adminTab === 'projects') {
+      renderContentTab(panel);
+      renderProjectsTab(panel);
+    } else {
+      renderContentTab(panel);
+    }
+    root.appendChild(panel);
+  }
+  function renderAdminTexts() { /* admin panel is built on open */ }
+  function openAdmin() {
+    if (!isAdmin) return;
+    var overlay = byId('adminOverlay');
+    overlay.hidden = false;
+    document.body.classList.add('owner-open');
+    adminLang = lang;
+    loadSession().then(function () {
+      return loadRemoteContent();
+    }).then(function () {
+      if (!draftContent) draftContent = currentContentData();
+      if (!draftProjects) draftProjects = clone(projects);
+      renderAdmin();
+      var first = overlay.querySelector('input, button');
+      if (first) first.focus();
+    });
+  }
+  function openOwner() { openAdmin(); }
+  function openAdminProject(project) {
+    openAdmin();
+    setTimeout(function () { openProjectEditor(project); }, 350);
+  }
+  function closeAdmin() {
+    byId('adminOverlay').hidden = true;
+    document.body.classList.remove('owner-open');
+  }
+  function closeOwner() { closeAdmin(); }
   function setAdminMode(enabled, push) {
     isAdmin = !!enabled;
-    if (!isAdmin) closeOwner();
+    if (!isAdmin) closeAdmin();
     var url = new URL(window.location.href);
     if (isAdmin) url.searchParams.set('admin', '1');
     else url.searchParams.delete('admin');
@@ -1773,177 +2636,20 @@
     }
     renderAll();
     showPage(currentPage, false);
+    if (isAdmin) openAdmin();
   }
   function previewAsClient() { setAdminMode(false, true); }
-
-  function openOwner() {
-    if (!isAdmin) return;
-    overlay.hidden = false;
-    document.body.classList.add('owner-open');
-    renderOwnerTexts();
-    byId('ownerClose').focus();
-  }
-  function closeOwner() {
-    overlay.hidden = true;
-    document.body.classList.remove('owner-open');
-  }
   document.querySelectorAll('[data-owner-open]').forEach(function (btn) {
-    btn.addEventListener('click', openOwner);
-  });
-  byId('ownerClose').addEventListener('click', closeOwner);
-  overlay.addEventListener('click', function (ev) { if (ev.target === overlay) closeOwner(); });
-  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !overlay.hidden) closeOwner(); });
-  byId('ownerAdd').addEventListener('click', function () { openForm(null); });
-  byId('ownerCancel').addEventListener('click', function () { editingId = null; ownerForm.hidden = true; renderOwnerList(); });
-  byId('f-video-url').addEventListener('input', function () { previewMedia('video'); });
-  byId('addGalleryUrl').addEventListener('click', addGalleryUrl);
-  byId('f-gallery-url').addEventListener('keydown', function (ev) {
-    if (ev.key === 'Enter') { ev.preventDefault(); addGalleryUrl(); }
-  });
-  byId('f-gallery-files').addEventListener('change', function (ev) {
-    addGalleryFiles(ev.target.files);
-    ev.target.value = '';
+    btn.addEventListener('click', openAdmin);
   });
   byId('previewAsClient').addEventListener('click', previewAsClient);
-  byId('ownerPreviewClient').addEventListener('click', previewAsClient);
-  byId('clearVideo').addEventListener('click', function () {
-    formMedia.video = null; setVal('f-video-url', ''); byId('f-video-file').value = ''; previewMedia('video');
+  byId('adminOverlay').addEventListener('click', function (ev) {
+    if (ev.target === byId('adminOverlay')) closeAdmin();
   });
-  byId('f-video-file').addEventListener('change', function (ev) {
-    var file = ev.target.files && ev.target.files[0];
-    if (!file) return;
-    var box = byId('videoPreview');
-    clear(box);
-    var v = el('video', 'media-preview-video');
-    v.controls = true; v.preload = 'metadata'; v.src = URL.createObjectURL(file);
-    box.appendChild(v);
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && !byId('adminOverlay').hidden) closeAdmin();
   });
 
-  function resolveMedia(kind) {
-    var fileInput = byId('f-' + kind + '-file');
-    var file = fileInput.files && fileInput.files[0];
-    var url = getVal('f-video-url');
-    if (file) {
-      var mediaId = 'media-' + uid();
-      return idbPut(mediaId, file).then(function () {
-        return { kind: 'upload', mediaId: mediaId, name: file.name, type: file.type };
-      });
-    }
-    if (url) {
-      if (!safeUrl(url)) return Promise.reject(new Error('bad-url'));
-      return Promise.resolve({ kind: 'url', url: safeUrl(url) });
-    }
-    // Keep existing upload if the owner did not clear/replace it.
-    if (formMedia[kind] && formMedia[kind].kind === 'upload') return Promise.resolve(formMedia[kind]);
-    return Promise.resolve(null);
-  }
-
-  ownerForm.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var titleAr = getVal('f-title-ar'), titleEn = getVal('f-title-en');
-    if (!titleAr && !titleEn) { ownerStatus(t().owner.needTitle); return; }
-    var link = getVal('f-link');
-    if (link && !safeUrl(link)) { ownerStatus(t().owner.badUrl); return; }
-    Promise.all([resolveGalleryImages(), resolveMedia('video')]).then(function (media) {
-      var existing = editingId ? projects.filter(function (p) { return p.id === editingId; })[0] : null;
-      var project = proj({
-        id: editingId || uid(),
-        featured: byId('f-featured').checked,
-        visual: existing ? existing.visual : 'generic',
-        visualLabel: existing ? existing.visualLabel : bi(titleAr, titleEn),
-        kicker: bi(getVal('f-kicker-ar'), getVal('f-kicker-en')),
-        title: bi(titleAr, titleEn),
-        desc: bi(getVal('f-desc-ar'), getVal('f-desc-en')),
-        problem: bi(getVal('f-problem-ar'), getVal('f-problem-en')),
-        solution: bi(getVal('f-solution-ar'), getVal('f-solution-en')),
-        strengths: bi(lines('f-strengths-ar'), lines('f-strengths-en')),
-        tags: getVal('f-tags').split(',').map(function (s) { return s.trim(); }).filter(Boolean),
-        tech: getVal('f-tech'), link: link ? safeUrl(link) : '',
-        images: media[0], coverImageId: formCoverId, video: media[1],
-        videos: existing ? clone(existing.videos || []) : []
-      });
-      if (existing) projects[projects.indexOf(existing)] = project;
-      else projects.push(project);
-      editingId = project.id;
-      formMedia = { video: project.video };
-      formImages = clone(project.images);
-      formCoverId = project.coverImageId;
-      pendingImageFiles = {};
-      pendingDeleteMediaIds.forEach(function (mediaId) { idbDelete(mediaId); });
-      pendingDeleteMediaIds = [];
-      renderGalleryManager();
-      saveProjects(); renderProjects(); renderOwnerList();
-      ownerStatus(t().owner.saved);
-    }).catch(function (err) {
-      ownerStatus(err && err.message === 'bad-url' ? t().owner.badUrl : String(err && err.message || err));
-    });
-  });
-
-  byId('ownerReset').addEventListener('click', function () {
-    if (!window.confirm(t().owner.confirmReset)) return;
-    projects = clone(DEFAULT_PROJECTS);
-    editingId = null; ownerForm.hidden = true;
-    try { localStorage.removeItem(LS_PROJECTS); } catch (e) { /* ignore */ }
-    renderProjects(); renderOwnerList(); ownerStatus(t().owner.resetDone);
-  });
-
-  function exportProjects() {
-    var copies = clone(projects);
-    var jobs = [];
-    copies.forEach(function (p) {
-      (p.images || []).concat([p.video]).forEach(function (m) {
-        if (m && m.kind === 'upload' && m.mediaId) {
-          jobs.push(idbGet(m.mediaId).then(function (blob) {
-            if (blob) return blobToDataUrl(blob).then(function (dataUrl) { m.mediaData = dataUrl; });
-          }));
-        }
-      });
-      // Keep a cover image alias for older importers; images[] is authoritative.
-      p.image = (p.images || []).filter(function (img) { return img.id === p.coverImageId; })[0] || (p.images || [])[0] || null;
-    });
-    Promise.all(jobs).then(function () {
-      var payload = { app: 'ragheb-portfolio', version: 2, exportedAt: new Date().toISOString(), projects: copies };
-      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      var a = el('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'portfolio-projects.json';
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-      ownerStatus(t().owner.exported);
-    });
-  }
-  byId('ownerExport').addEventListener('click', exportProjects);
-
-  byId('ownerImport').addEventListener('change', function (ev) {
-    var file = ev.target.files && ev.target.files[0];
-    ev.target.value = '';
-    if (!file) return;
-    file.text().then(function (text) {
-      var data = JSON.parse(text);
-      var list = Array.isArray(data) ? data : data.projects;
-      if (!Array.isArray(list)) throw new Error('bad-import');
-      var normalized = list.map(normalizeProject).filter(Boolean);
-      if (!normalized.length) throw new Error('bad-import');
-      var jobs = [];
-      normalized.forEach(function (p) {
-        (p.images || []).concat([p.video]).forEach(function (m) {
-          if (m && m.mediaData) {
-            if (!m.mediaId) m.mediaId = 'media-' + uid();
-            m.kind = 'upload';
-            var blob = dataUrlToBlob(m.mediaData);
-            delete m.mediaData;
-            jobs.push(idbPut(m.mediaId, blob));
-          }
-        });
-      });
-      return Promise.all(jobs).then(function () { return normalized; });
-    }).then(function (normalized) {
-      projects = normalized;
-      editingId = null; ownerForm.hidden = true;
-      saveProjects(); renderProjects(); renderOwnerList();
-      ownerStatus(t().owner.imported);
-    }).catch(function () { ownerStatus(t().owner.importError); });
-  });
 
   /* Lightbox events */
   byId('lightboxClose').addEventListener('click', closeLightbox);
@@ -1970,6 +2676,6 @@
   var initial = (window.location.hash || '').replace('#', '');
   if (initial && byId(initial)) showPage(initial, false);
   else showPage('home', false);
-  if (isAdmin && params.get('open') === '1') openOwner();
-  if (isAdmin && params.get('edit') === '1' && projects.length) { openOwner(); openForm(projects[0]); }
+  loadRemoteContent();
+  if (isAdmin) openAdmin();
 })();

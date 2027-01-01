@@ -673,3 +673,53 @@ body.viewer-mode .project-owner-media{display:none!important}
 
 .sidebar-brand{display:flex;flex-direction:column;align-items:center;gap:.65rem;margin-bottom:1.1rem;text-align:center}
 .sidebar-mark{width:64px;height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-family:'Poppins','Cairo',sans-serif;font-size:1.45rem;font-weight:800;letter-spacing:.04em;color:#fff;background:var(--accent-gradient);box-shadow:0 14px 34px rgba(0,210,255,.22)}
+
+/* ===== Supabase full admin ===== */
+.admin-panel{max-width:1180px}
+.admin-login{max-width:520px;margin:4vh auto}
+.admin-login h2{font-size:1.6rem;font-weight:900;margin-bottom:.8rem}
+.admin-login-form{display:grid;gap:1rem;margin-top:1.2rem}
+.admin-login-form label{display:grid;gap:.4rem;font-weight:700;color:var(--text-muted)}
+.admin-login-form input,.admin-panel select{
+  width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--border);
+  background:var(--bg-main);color:var(--text);font-family:inherit;font-size:.95rem;
+}
+.admin-login-form input:focus,.admin-panel select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:1rem 0}
+.admin-tab{
+  padding:9px 15px;border-radius:999px;border:1px solid var(--border);background:var(--bg-card);
+  color:var(--text);font-family:inherit;font-weight:800;cursor:pointer;
+}
+.admin-tab.active{background:var(--accent-gradient);color:#fff;border-color:transparent}
+.admin-panel .form-grid label{display:grid;gap:.4rem;font-size:.88rem;font-weight:700;color:var(--text-muted)}
+.admin-panel .form-grid input[type="text"],.admin-panel .form-grid input[type="email"],
+.admin-panel .form-grid input[type="password"],.admin-panel .form-grid textarea{
+  width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);
+  background:var(--bg-main);color:var(--text);font-family:inherit;font-size:.95rem;line-height:1.7;resize:vertical;
+}
+.admin-subsection{margin-top:1.4rem;border-top:1px solid var(--border);padding-top:1.2rem}
+.admin-subsection>h3{font-size:1.05rem;font-weight:900;margin-bottom:1rem}
+.admin-photo-preview{width:150px;aspect-ratio:4/5;object-fit:cover;border-radius:16px;border:2px solid var(--accent);margin-bottom:1rem}
+.admin-repeater{display:grid;gap:1rem;margin-bottom:1rem}
+.admin-repeat-item{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1rem}
+.admin-repeat-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.8rem}
+.admin-project-list{margin:1rem 0}
+.admin-project-form{margin-top:1.2rem}
+.admin-media-row{
+  display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;
+  background:var(--bg-main);border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:10px;
+}
+.admin-media-thumb{width:110px;aspect-ratio:16/9;object-fit:cover;border-radius:9px;background:#000}
+.admin-media-captions{display:grid;gap:8px}
+.admin-media-captions input{
+  width:100%;padding:8px 10px;border-radius:9px;border:1px solid var(--border);
+  background:var(--bg-card);color:var(--text);font-family:inherit;
+}
+.admin-videos{display:grid;gap:1rem;margin-bottom:1rem}
+.gallery-manager{display:grid;gap:0}
+@media (max-width:640px){
+  .admin-media-row{grid-template-columns:1fr}
+  .admin-media-thumb{width:100%}
+  .admin-tabs{gap:6px}
+  .admin-tab{padding:8px 11px;font-size:.86rem}
+}
