@@ -1,6 +1,6 @@
 # Security
 
-This repository is public and serves a static site. There is no server, no database, no form endpoint and no secret of any kind in it.
+This repository is public and serves a static site backed by Supabase (`ragheb-portfolio`). The only key in the site is the Supabase publishable (anon) key, which is designed to be public; Row Level Security allows public reads and owner-only writes. There is no service-role key, password or other secret in this repository.
 
 ## Secrets
 
@@ -17,9 +17,9 @@ This repository is public and serves a static site. There is no server, no datab
 ## The page itself
 
 - No analytics, no tracking pixels, no advertising scripts, and no third-party JavaScript. Icons are plain text glyphs; there is no icon-font or Font Awesome dependency.
-- The browser stores only display choices and the owner-mode local draft: `localStorage` keys `portfolio-theme`, `portfolio-lang` and `portfolio-projects-v1`, plus uploaded owner media blobs in the IndexedDB database `portfolio-owner-media`. The site itself sets no cookies.
-- Owner mode (`?admin=1`) is a local draft editor, not a security gate and not a publishing path: anyone who knows the link can open the editor, but their edits stay in their own browser and are never published to other visitors. Publishing still means committing files to this repository.
-- External requests the page itself makes: Google Fonts (Cairo and Poppins CSS from `fonts.googleapis.com`, font files from `fonts.gstatic.com`). Google serves that CSS per user agent, so it cannot carry a stable SRI hash; the CSP below restricts styles and fonts to those two origins instead.
+- The browser stores display choices (`portfolio-theme`, `portfolio-lang`) and, after admin sign-in, the Supabase Auth session (`portfolio-admin-session-v1`) in `localStorage`. The site itself sets no cookies.
+- Admin (`?admin=1`) requires Supabase Auth email/password sign-in; sign-ups are disabled and RLS/storage policies only allow writes from the owner account. Knowing the link or the publishable key only allows reading public content. Never add a service-role key to the frontend.
+- External requests the page itself makes: Google Fonts, YouTube thumbnails/players on click, and Supabase (`xkqzabasatsuqprlowli.supabase.co`) for content, auth and image storage. The CSP allows `connect-src` to that Supabase origin only.
 - Project videos are YouTube lite embeds. A project with videos loads only the thumbnail image from `i.ytimg.com` up front; the player itself loads from `www.youtube-nocookie.com` only after the visitor clicks Play, and plays inside the page. Video IDs are validated (exactly 11 characters) before any URL is built. See `docs/README.md` for how to add a video.
 - Owner-mode drafts can additionally reference external image/video URLs or a Vimeo embed that Ragheb pastes in; those load only in that browser's draft. That is why the CSP allows `img-src`/`media-src` over `https:` and frames from `player.vimeo.com`, while scripts stay locked to this site.
 - All outbound links that open a new tab use `rel="noopener noreferrer"` with `target="_blank"`. That includes LinkedIn, WhatsApp, the YouTube channel (Ragheb Systems, https://www.youtube.com/@RaghebSystems) and project links.

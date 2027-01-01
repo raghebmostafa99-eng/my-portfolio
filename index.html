@@ -51,7 +51,7 @@
   <div class="sidebar-brand" dir="ltr" lang="en">
     <span class="sidebar-mark" aria-hidden="true">RM</span>
   </div>
-  <h2 class="sidebar-name" dir="ltr" lang="en">Ragheb Mostafa</h2>
+  <h2 class="sidebar-name" id="sidebarName" dir="ltr" lang="en">Ragheb Mostafa</h2>
   <p class="sidebar-role" id="sidebarRole"></p>
   <ul class="nav-menu" id="navMenu"></ul>
   <div class="sidebar-controls">
@@ -70,7 +70,7 @@
 
 <main class="main-content">
   <section id="home" class="page-section active" aria-labelledby="hero-name">
-    <figure class="hero-photo"><img src="assets/profile-hero.svg" alt="Ragheb Mostafa" width="640" height="800" fetchpriority="high"></figure>
+    <figure class="hero-photo"><img id="heroPhoto" src="assets/profile-hero.svg" alt="Ragheb Mostafa" width="640" height="800" fetchpriority="high"></figure>
     <p class="hero-greeting" id="heroGreeting"></p>
     <h1 class="hero-name" id="hero-name" dir="ltr" lang="en">Ragheb Mostafa</h1>
     <p class="hero-role" id="heroRole"></p>
@@ -132,83 +132,10 @@
   </section>
 </main>
 
-<!-- Owner mode: local draft editor. Not a security gate; see notice inside. -->
-<div class="owner-overlay" id="ownerOverlay" hidden>
-  <div class="owner-panel" role="dialog" aria-modal="true" aria-labelledby="ownerTitle">
-    <div class="owner-head">
-      <div>
-        <h2 id="ownerTitle"></h2>
-        <p class="owner-notice" id="ownerNotice"></p>
-      </div>
-      <button class="owner-close" type="button" id="ownerClose" aria-label="Close">✕</button>
-    </div>
-
-    <div class="owner-toolbar">
-      <button type="button" class="owner-btn primary" id="ownerAdd"></button>
-      <button type="button" class="owner-btn" id="ownerExport"></button>
-      <label class="owner-btn owner-import-label">
-        <span id="ownerImportLabel"></span>
-        <input type="file" id="ownerImport" accept="application/json,.json" hidden>
-      </label>
-      <button type="button" class="owner-btn danger-ghost" id="ownerReset"></button>
-      <button type="button" class="owner-btn" id="ownerPreviewClient"></button>
-    </div>
-    <p class="owner-status" id="ownerStatus" role="status" aria-live="polite"></p>
-
-    <div class="owner-layout">
-      <div class="owner-list-wrap">
-        <h3 id="ownerListTitle"></h3>
-        <div class="owner-list" id="ownerList"></div>
-      </div>
-
-      <form class="owner-form" id="ownerForm" hidden>
-        <h3 id="ownerFormTitle"></h3>
-        <input type="hidden" id="f-id">
-        <div class="form-grid">
-          <label><span data-label="kickerAr"></span><input id="f-kicker-ar" type="text"></label>
-          <label><span data-label="kickerEn"></span><input id="f-kicker-en" type="text" dir="ltr"></label>
-          <label><span data-label="titleAr"></span><input id="f-title-ar" type="text" required></label>
-          <label><span data-label="titleEn"></span><input id="f-title-en" type="text" dir="ltr"></label>
-          <label class="full"><span data-label="descAr"></span><textarea id="f-desc-ar" rows="3"></textarea></label>
-          <label class="full"><span data-label="descEn"></span><textarea id="f-desc-en" rows="3" dir="ltr"></textarea></label>
-          <label class="full"><span data-label="problemAr"></span><textarea id="f-problem-ar" rows="3"></textarea></label>
-          <label class="full"><span data-label="problemEn"></span><textarea id="f-problem-en" rows="3" dir="ltr"></textarea></label>
-          <label class="full"><span data-label="solutionAr"></span><textarea id="f-solution-ar" rows="4"></textarea></label>
-          <label class="full"><span data-label="solutionEn"></span><textarea id="f-solution-en" rows="4" dir="ltr"></textarea></label>
-          <label class="full"><span data-label="strengthsAr"></span><textarea id="f-strengths-ar" rows="4"></textarea></label>
-          <label class="full"><span data-label="strengthsEn"></span><textarea id="f-strengths-en" rows="4" dir="ltr"></textarea></label>
-          <label><span data-label="tags"></span><input id="f-tags" type="text"></label>
-          <label><span data-label="tech"></span><input id="f-tech" type="text" dir="ltr"></label>
-          <label class="full"><span data-label="link"></span><input id="f-link" type="url" dir="ltr" placeholder="https://..."></label>
-
-          <fieldset class="full media-field gallery-field">
-            <legend data-label="gallery"></legend>
-            <p class="gallery-help" id="galleryHelp"></p>
-            <label><span data-label="galleryUpload"></span><input id="f-gallery-files" type="file" accept="image/*" multiple></label>
-            <div class="gallery-url-row">
-              <label><span data-label="galleryUrl"></span><input id="f-gallery-url" type="url" dir="ltr" placeholder="https://.../image.jpg"></label>
-              <button type="button" class="owner-btn" id="addGalleryUrl"></button>
-            </div>
-            <div class="gallery-manager" id="galleryManager"></div>
-            <p class="gallery-empty" id="galleryEmpty"></p>
-          </fieldset>
-
-          <fieldset class="full media-field">
-            <legend data-label="video"></legend>
-            <label><span data-label="videoUrl"></span><input id="f-video-url" type="url" dir="ltr" placeholder="YouTube / Vimeo / https://.../video.mp4"></label>
-            <label><span data-label="videoUpload"></span><input id="f-video-file" type="file" accept="video/mp4,video/webm,video/*"></label>
-            <div class="media-preview" id="videoPreview"></div>
-            <button type="button" class="owner-btn small danger-ghost" id="clearVideo"></button>
-          </fieldset>
-
-          <label class="check-label"><input id="f-featured" type="checkbox"> <span data-label="featured"></span></label>
-        </div>
-        <div class="owner-form-actions">
-          <button type="submit" class="owner-btn primary" id="ownerSave"></button>
-          <button type="button" class="owner-btn" id="ownerCancel"></button>
-        </div>
-      </form>
-    </div>
+<!-- Supabase admin: login required; RLS allows public read, owner-only write. -->
+<div class="owner-overlay" id="adminOverlay" hidden>
+  <div class="owner-panel admin-panel" role="dialog" aria-modal="true" aria-label="Site admin">
+    <div id="adminRoot"></div>
   </div>
 </div>
 

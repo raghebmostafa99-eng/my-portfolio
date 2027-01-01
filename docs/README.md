@@ -1,6 +1,6 @@
 # ragheb-mostafa-portfolio
 
-The one-page portfolio of Ragheb Mostafa: static HTML, CSS and JavaScript with no build step and no backend, served by Vercel from `main`. Arabic (RTL) by default with an English toggle, dark/light themes, per-project image galleries, optional per-project YouTube videos, and a local owner-mode draft editor (`?admin=1`, browser-only, never publishes by itself).
+The one-page portfolio of Ragheb Mostafa: static HTML, CSS and JavaScript with no build step, served by Vercel from `main`, with Supabase as the content backend. Arabic (RTL) by default with an English toggle, dark/light themes, per-project image galleries, optional per-project YouTube videos, and a full owner admin (`?admin=1`, Supabase Auth login required, saves publish instantly). If Supabase is empty or unreachable, the exact static content in `script.js` is the fallback.
 
 Live: https://my-portfolio-lake-five-42.vercel.app/
 
@@ -28,7 +28,8 @@ Live: https://my-portfolio-lake-five-42.vercel.app/
 
 ## Editing
 
-- Copy and project data live in `script.js` (the `UI` object and `DEFAULT_PROJECTS`). Structure lives in `index.html`, styling in `style.css`. There is no build step, no framework and no dependency to install.
+- Day-to-day editing happens in the admin at `?admin=1` (hero/about/services/projects/experience/process/contact in Arabic and English, profile photo, project galleries and multiple YouTube videos per project). Saving publishes instantly through Supabase. On first login, use “Import current content to Supabase” once to seed the database from the static fallback.
+- The static fallback copy and project data live in `script.js` (the `UI` object and `DEFAULT_PROJECTS`). Structure lives in `index.html`, styling in `style.css`. There is no build step, no framework and no dependency to install.
 - Colours, type, spacing and radii are CSS custom properties at the top of `style.css`. Change them there, never inline.
 - Read `docs/DESIGN.md` before changing anything visual and `docs/CONTENT.md` before changing any words.
 - Read `docs/SECURITY.md` before adding a link, an image, or a new section.
@@ -64,7 +65,7 @@ Two designed themes. Light is warm paper, dark is the same ramp inverted.
 4. `type` واحدة من `promo` (تعريفي) أو `explainer` (شرح كامل) أو `update` (تحديث)، و`duration` و`title` اختياريين. كرر السطر لكل فيديو إضافي.
 5. القائمة الفاضية `[]` معناها إن المشروع مش هيظهر له قسم فيديو خالص. لما يبقى فيه أكتر من فيديو، الزائر بيبدّل بينهم من أزرار صغيرة فوق المشغل.
 
-ملحوظة: تعديلات وضع المالك (`?admin=1`) مسودة محلية في المتصفح بس. إضافة فيديو للنشر الفعلي بتتعمل بتعديل `PROJECT_VIDEOS` في الكود زي ما هو موضح فوق.
+ملحوظة: الفيديوهات دلوقتي بتتعدل من الأدمن (`?admin=1`) بعد تسجيل الدخول وبتتنشر فورًا. تعديل `PROJECT_VIDEOS` في الكود بيغيّر النسخة الثابتة الاحتياطية بس.
 
 ## Local preview
 
