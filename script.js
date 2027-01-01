@@ -1046,9 +1046,9 @@
   }
 
 
-  /* About: sharp lines start barely visible and clarify one by one while
-     scrolling (opacity only). Progress follows each rendered line's viewport
-     position, so scrolling back up fades the lower lines again.
+  /* About: sequential reveal. Each sharp line stays barely visible
+     (opacity .06, no blur) until it crosses a narrow viewport band, then
+     clarifies fully before the next line starts. Reversible on scroll up.
      Reduced motion: all clear. */
   var aboutReveal = { lines: [], current: new WeakMap(), target: new WeakMap(), raf: 0, snapped: false, bound: false };
   function aboutClamp01(v) { return Math.max(0, Math.min(1, v)); }
@@ -1089,7 +1089,7 @@
     aboutReveal.lines.forEach(function (line) {
       var t = aboutReveal.target.get(line) || 0;
       var c = aboutReveal.current.has(line) ? aboutReveal.current.get(line) : t;
-      c += (t - c) * 0.18;
+      c += (t - c) * 0.35;
       if (Math.abs(t - c) < 0.002) c = t; else moving = true;
       aboutReveal.current.set(line, c);
       line.style.setProperty('--about-p', c.toFixed(3));
@@ -1100,7 +1100,7 @@
     if (!aboutReveal.lines.length) return;
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var vh = window.innerHeight || document.documentElement.clientHeight;
-    var start = vh * 0.70, end = vh * 0.24;
+    var start = vh * 0.32, end = vh * 0.275;
     aboutReveal.lines.forEach(function (line) {
       if (reduced) { aboutReveal.target.set(line, 1); return; }
       var p = aboutClamp01((start - line.getBoundingClientRect().top) / (start - end));
