@@ -1730,6 +1730,192 @@
       return SUPABASE_URL + '/storage/v1/object/public/portfolio/' + path;
     });
   }
+  /* Image cropper: owner previews, zooms and pans before upload.
+     Output is resized/compressed in the browser, so Supabase storage
+     receives a right-sized JPEG instead of the original camera file. */
+  var IMAGE_PRESETS = {
+    profile: { width: 800, height: 1000 },
+    project: { width: 1280, height: 800 }
+  };
+  function loadImageSource(file) {
+    if (window.createImageBitmap) {
+      return createImageBitmap(file, { imageOrientation: 'from-image' }).catch(function () {
+        return createImageBitmap(file);
+      });
+    }
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      var url = URL.createObjectURL(file);
+      img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('image')); };
+      img.src = url;
+    });
+  }
+  function cropImageFile(file, presetName) {
+    var preset = IMAGE_PRESETS[presetName] || IMAGE_PRESETS.project;
+    return loadImageSource(file).then(function (source) {
+      return new Promise(function (resolve) {
+        var iw = source.width || source.naturalWidth;
+        var ih = source.height || source.naturalHeight;
+        var zoom = 1, offsetX = 0, offsetY = 0;
+        var overlay = el('div', 'crop-overlay');
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-label', adminText('قص الصورة', 'Crop image'));
+        var box = el('div', 'crop-box');
+        box.appendChild(el('h3', '', adminText('ظبط الصورة قبل الرفع', 'Adjust image before upload')));
+        box.appendChild(el('p', 'owner-notice', adminText(
+          'اسحب الصورة لتحريكها، وكبّر أو صغّر بالشريط. المقاس النهائي ' + preset.width + '×' + preset.height + ' وبيتضغط تلقائيًا.',
+          'Drag to move, use the slider to zoom. Final size ' + preset.width + '×' + preset.height + ', compressed automatically.')));
+        var canvas = el('canvas', 'crop-canvas');
+        canvas.width = 640;
+        canvas.height = Math.round(640 * preset.height / preset.width);
+        canvas.style.maxWidth = 'min(100%, ' + Math.round(600 * preset.width / preset.height) + 'px)';
+        box.appendChild(canvas);
+        var zoomRow = el('label', 'crop-zoom');
+        zoomRow.appendChild(el('span', '', adminText('تكبير', 'Zoom')));
+        var zoomInput = el('input');
+        zoomInput.type = 'range'; zoomInput.min = '1'; zoomInput.max = '3'; zoomInput.step = '0.01'; zoomInput.value = '1';
+        zoomRow.appendChild(zoomInput);
+        box.appendChild(zoomRow);
+        var actions = el('div', 'owner-form-actions crop-actions');
+        var cancel = el('button', 'owner-btn', adminText('إلغاء', 'Cancel'));
+        cancel.type = 'button';
+        var reset = el('button', 'owner-btn', adminText('رجوع للوضع الأصلي', 'Reset'));
+        reset.type = 'button';
+        var confirm = el('button', 'owner-btn primary', adminText('استخدم الصورة دي', 'Use this image'));
+        confirm.type = 'button';
+        actions.appendChild(cancel); actions.appendChild(reset); actions.appendChild(confirm);
+        box.appendChild(actions);
+        overlay.appendChild(box);
+        document.body.appendChild(overlay);
+        function geometry(w, h) {
+          var scale = Math.max(w / iw, h / ih) * zoom;
+          var dw = iw * scale, dh = ih * scale;
+          var maxX = Math.max(0, (dw - w) / 2), maxY = Math.max(0, (dh - h) / 2);
+          var ox = Math.max(-maxX, Math.min(maxX, offsetX * w / canvas.width));
+          var oy = Math.max(-maxY, Math.min(maxY, offsetY * h / canvas.height));
+          return { dw: dw, dh: dh, x: (w - dw) / 2 + ox, y: (h - dh) / 2 + oy };
+        }
+        function draw(target, w, h) {
+          var ctx = target.getContext('2d');
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+          var g = geometry(w, h);
+          ctx.drawImage(source, g.x, g.y, g.dw, g.dh);
+        }
+        function render() { draw(canvas, canvas.width, canvas.height); }
+        render();
+        zoomInput.addEventListener('input', function () { zoom = Number(zoomInput.value) || 1; render(); });
+        var dragging = null;
+        canvas.addEventListener('pointerdown', function (ev) {
+          dragging = { x: ev.clientX, y: ev.clientY, ox: offsetX, oy: offsetY };
+          canvas.setPointerCapture(ev.pointerId);
+        });
+        canvas.addEventListener('pointermove', function (ev) {
+          if (!dragging) return;
+          var rect = canvas.getBoundingClientRect();
+          offsetX = dragging.ox + (ev.clientX - dragging.x) * canvas.width / rect.width;
+          offsetY = dragging.oy + (ev.clientY - dragging.y) * canvas.height / rect.height;
+          render();
+        });
+        ['pointerup', 'pointercancel'].forEach(function (name) {
+          canvas.addEventListener(name, function () { dragging = null; });
+        });
+        function close(value) {
+          overlay.remove();
+          if (source.close) source.close();
+          resolve(value);
+        }
+        cancel.addEventListener('click', function () { close(null); });
+        reset.addEventListener('click', function () {
+          zoom = 1; offsetX = 0; offsetY = 0; zoomInput.value = '1'; render();
+        });
+        confirm.addEventListener('click', function () {
+          var out = document.createElement('canvas');
+          out.width = preset.width; out.height = preset.height;
+          draw(out, preset.width, preset.height);
+          out.toBlob(function (blob) {
+            if (!blob) { close(null); return; }
+            var base = String(file.name || 'image').replace(/\.[^.]+$/, '');
+            close(new File([blob], base + '.jpg', { type: 'image/jpeg' }));
+          }, 'image/jpeg', 0.82);
+        });
+        confirm.focus();
+      });
+    });
+  }
+  function uploadCroppedImage(file, folder, presetName) {
+    return cropImageFile(file, presetName).then(function (cropped) {
+      if (!cropped) return null;
+      return uploadToStorage(cropped, folder);
+    });
+  }
+
+  /* Backup: one JSON file with site content + every project.
+     Restore replaces the published content after an explicit confirm. */
+  function downloadBackup() {
+    collectContentDraft(); ensureDrafts();
+    var backup = {
+      app: 'ragheb-portfolio', version: 1,
+      exportedAt: new Date().toISOString(),
+      site_content: clone(draftContent),
+      projects: clone(draftProjects)
+    };
+    var blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ragheb-portfolio-backup-' + backup.exportedAt.slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    setAdminStatus(adminText('اتنزلت النسخة الاحتياطية ✅', 'Backup downloaded ✅'));
+  }
+  function restoreBackup(file) {
+    return file.text().then(function (text) {
+      var backup = JSON.parse(text);
+      if (!backup || backup.app !== 'ragheb-portfolio' || !backup.site_content ||
+          !Array.isArray(backup.projects)) throw new Error('invalid');
+      var restoredProjects = backup.projects.map(function (p) { return normalizeProject(clone(p)); }).filter(Boolean);
+      if (!restoredProjects.length && backup.projects.length) throw new Error('invalid');
+      var when = backup.exportedAt ? String(backup.exportedAt).slice(0, 10) : '';
+      var ok = window.confirm(adminText(
+        'استرجاع النسخة دي هيبدل المحتوى والمشاريع المنشورة حاليًا (' + restoredProjects.length + ' مشروع' + (when ? '، نسخة ' + when : '') + '). متأكد؟',
+        'Restoring will replace the currently published content and projects (' + restoredProjects.length + ' projects' + (when ? ', backup ' + when : '') + '). Continue?'));
+      if (!ok) return null;
+      setAdminStatus(adminText('بنسترجع النسخة الاحتياطية…', 'Restoring backup…'));
+      var nextContent = clone(backup.site_content);
+      return adminFetch('/rest/v1/projects?select=slug', {}).then(function (rows) {
+        var keep = {};
+        restoredProjects.forEach(function (p) { keep[p.id] = true; });
+        var deletions = (rows || []).filter(function (r) { return !keep[r.slug]; }).map(function (r) {
+          return adminFetch('/rest/v1/projects?slug=eq.' + encodeURIComponent(r.slug), { method: 'DELETE' });
+        });
+        return Promise.all(deletions);
+      }).then(function () {
+        return Promise.all([
+          adminFetch('/rest/v1/site_content?on_conflict=id', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=representation' },
+            body: JSON.stringify({ id: 1, data: nextContent })
+          }),
+          restoredProjects.length ? saveProjectRows(restoredProjects) : Promise.resolve()
+        ]);
+      }).then(function () {
+        draftContent = nextContent;
+        draftProjects = restoredProjects;
+        remoteState.contentEmpty = false; remoteState.projectsEmpty = !restoredProjects.length;
+        applySiteContent(clone(draftContent));
+        projects = clone(draftProjects);
+        editingSlug = null; projectFormOpen = false;
+        renderAll(); showPage(currentPage, false);
+        setAdminStatus(adminText('اتسترجعت النسخة الاحتياطية واتنشرت ✅', 'Backup restored and published ✅'));
+        renderAdmin();
+      });
+    }).catch(function (err) {
+      setAdminStatus(adminText('الاسترجاع فشل، اتأكد إن الملف نسخة احتياطية من الأدمن ده. ', 'Restore failed; check the backup file. ') +
+        (err && err.message !== 'invalid' ? err.message : ''));
+    });
+  }
+
   function deleteFromStorage(url) {
     var marker = '/storage/v1/object/public/portfolio/';
     var idx = String(url || '').indexOf(marker);
@@ -2036,15 +2222,16 @@
         var file = fileInput.files && fileInput.files[0];
         if (!file) return;
         collectContentDraft();
-        setAdminStatus(adminText('بنرفع الصورة…', 'Uploading photo…'));
-        uploadToStorage(file, 'profile').then(function (url) {
+        uploadCroppedImage(file, 'profile', 'profile').then(function (url) {
+          if (!url) return;
           draftContent.profilePhoto = url;
+          setAdminStatus(adminText('بنرفع الصورة…', 'Uploading photo…'));
           return saveContent();
         }).catch(function (err) {
           setAdminStatus(adminText('رفع الصورة فشل: ', 'Photo upload failed: ') + err.message);
         });
       });
-      photoGrid.appendChild(fieldWrap(adminText('أو ارفع صورة جديدة', 'Or upload a new photo'), fileInput, true));
+      photoGrid.appendChild(fieldWrap(adminText('أو ارفع صورة جديدة (هتظبط قصها ومقاسها قبل الرفع)', 'Or upload a new photo (crop/resize before upload)'), fileInput, true));
       photoBox.appendChild(photoGrid);
       panel.appendChild(photoBox);
     }
@@ -2399,12 +2586,17 @@
       var files = Array.prototype.slice.call(uploadInput.files || []);
       if (!files.length) return;
       var slug = (byId('p-slug').value.trim() || 'project');
-      setAdminStatus(adminText('بنرفع الصور…', 'Uploading images…'));
-      Promise.all(files.map(function (file) {
-        return uploadToStorage(file, 'projects/' + slug).then(function (url) {
-          return { id: uid(), kind: 'url', url: url, caption: bi('', '') };
+      var chain = Promise.resolve([]);
+      files.forEach(function (file) {
+        chain = chain.then(function (images) {
+          return uploadCroppedImage(file, 'projects/' + slug, 'project').then(function (url) {
+            if (url) images.push({ id: uid(), kind: 'url', url: url, caption: bi('', '') });
+            return images;
+          });
         });
-      })).then(function (images) {
+      });
+      chain.then(function (images) {
+        if (!images.length) { setAdminStatus(''); return; }
         galleryDraft = galleryDraft.concat(images);
         if (!coverDraft && galleryDraft[0]) coverDraft = galleryDraft[0].id;
         renderGalleryDraft(galleryList);
@@ -2414,7 +2606,7 @@
       });
       uploadInput.value = '';
     });
-    galleryBox.appendChild(fieldWrap(adminText('رفع صور', 'Upload images'), uploadInput, true));
+    galleryBox.appendChild(fieldWrap(adminText('رفع صور (قص ومقاس 1280×800 لكل صورة)', 'Upload images (crop to 1280×800 each)'), uploadInput, true));
     var urlRow = el('div', 'gallery-url-row');
     var imageUrl = textInput('', { dir: 'ltr', placeholder: 'https://…/image.jpg' });
     urlRow.appendChild(fieldWrap(adminText('أو رابط صورة', 'Or image URL'), imageUrl, false));
@@ -2596,6 +2788,22 @@
       importBtn.addEventListener('click', importStaticContent);
       toolbar.appendChild(importBtn);
     }
+    var backupBtn = el('button', 'owner-btn', adminText('⬇ نسخة احتياطية', '⬇ Backup'));
+    backupBtn.type = 'button';
+    backupBtn.addEventListener('click', downloadBackup);
+    toolbar.appendChild(backupBtn);
+    var restoreInput = el('input');
+    restoreInput.type = 'file'; restoreInput.accept = 'application/json,.json'; restoreInput.hidden = true;
+    restoreInput.addEventListener('change', function () {
+      var file = restoreInput.files && restoreInput.files[0];
+      restoreInput.value = '';
+      if (file) restoreBackup(file);
+    });
+    var restoreBtn = el('button', 'owner-btn', adminText('⬆ استرجاع نسخة', '⬆ Restore'));
+    restoreBtn.type = 'button';
+    restoreBtn.addEventListener('click', function () { restoreInput.click(); });
+    toolbar.appendChild(restoreBtn);
+    toolbar.appendChild(restoreInput);
     var preview = el('button', 'owner-btn', adminText('معاينة كعميل', 'Preview as client'));
     preview.type = 'button';
     preview.addEventListener('click', function () { closeAdmin(); setAdminMode(false, true); });
