@@ -304,7 +304,7 @@
                     ['A clear message and a short path to requesting the service.', 'Fast and responsive on every screen.']),
       tags: ['HTML/CSS/JS', 'Lead Requests', 'Vercel'],
       tech: 'HTML · CSS · JavaScript · Vercel',
-      link: 'https://eco-med-group.netlify.app/#contact'
+      link: 'https://eco-med-site.vercel.app/'
     }),
     proj({
       id: 'sales-analysis', visual: 'data',
