@@ -302,8 +302,8 @@
                    'I built a fast, mobile-responsive commercial website with content ordered to lead the visitor from understanding the service to requesting contact, connected to receive customer leads, with careful review of content and presentation before publishing.'),
       strengths: bi(['رسالة واضحة وطريق قصير لطلب الخدمة.', 'سريع ومتجاوب مع كل الشاشات.'],
                     ['A clear message and a short path to requesting the service.', 'Fast and responsive on every screen.']),
-      tags: ['HTML/CSS/JS', 'Lead Requests', 'Netlify'],
-      tech: 'HTML · CSS · JavaScript · Netlify',
+      tags: ['HTML/CSS/JS', 'Lead Requests', 'Vercel'],
+      tech: 'HTML · CSS · JavaScript · Vercel',
       link: 'https://eco-med-group.netlify.app/#contact'
     }),
     proj({
