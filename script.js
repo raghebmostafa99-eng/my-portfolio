@@ -384,8 +384,8 @@
     'my-life': [],
     'deals-bot': [],
     'telecom-bundles': [
-      { youtubeVideoId: 'BBljSCS89sA', type: 'promo', duration: '2:00',
-        title: bi('سيستم تجار باقات المحمول | ودّع الحسابات اليدوية', 'Mobile Bundle Merchant System | Promo') },
+      { youtubeVideoId: 'KugAiNJIHA8', type: 'promo', duration: '3:01',
+        title: bi('سيستم تجار باقات المحمول | كل شغلك في نظام واحد', 'Mobile Bundle Merchant System | Promo') },
       { youtubeVideoId: '4Zsuw3xMJJQ', type: 'explainer', duration: '5:46',
         title: bi('شرح كامل | سيستم تجار باقات المحمول — جولة خطوة بخطوة', 'Full Explainer | Mobile Bundle Merchant System') }
     ],
