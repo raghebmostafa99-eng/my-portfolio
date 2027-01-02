@@ -392,7 +392,10 @@
       { youtubeVideoId: '4Zsuw3xMJJQ', type: 'explainer', duration: '5:46',
         title: bi('شرح كامل | سيستم تجار باقات المحمول — جولة خطوة بخطوة', 'Full Explainer | Mobile Bundle Merchant System') }
     ],
-    'eco-med': [],
+    'eco-med': [
+      { youtubeVideoId: 'PGe1BIMl_ck', type: 'promo', duration: '1:18',
+        title: bi('موقع Eco Med | بيئة نظيفة وآمنة', 'Eco Med Website | Promo') }
+    ],
     'sales-analysis': []
   };
 
