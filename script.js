@@ -381,7 +381,10 @@
         title: bi('شرح كامل | سيستم عيادة الأطفال', 'Pediatric Clinic System | Full explainer') }
     ],
     'neuro-clinic': [],
-    'my-life': [],
+    'my-life': [
+      { youtubeVideoId: 'dxTo2_7TEi0', type: 'explainer', duration: '5:47',
+        title: bi('شرح كامل | تطبيق My Life — حياتي كلها في تطبيق واحد', 'My Life App | Full Explainer') }
+    ],
     'deals-bot': [],
     'telecom-bundles': [
       { youtubeVideoId: 'KugAiNJIHA8', type: 'promo', duration: '3:01',
